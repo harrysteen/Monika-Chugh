@@ -32,7 +32,7 @@ export default function NinthSection() {
               maxWidth: '820px'
             }}
           >
-            Gatherings, conversations, and experiences<br className="d-none d-md-inline" /> created to connect, reflect, and inspire.
+            Gatherings, conversations, and experiences<br className="d-none d-md-inline" /> created to connect, reflect, and inspire
           </h2>
         </div>
 

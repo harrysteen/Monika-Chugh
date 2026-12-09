@@ -1,6 +1,6 @@
 'use client';
 
-// "Within A Quiet Zone With Affirmations" - same layout as the Quote Café "Within" section
+// "Within A Quiet Zone With Affirmations" - same layout as the Quote Cafè "Within" section
 export default function BookWithinQuietZone() {
   return (
     <section className="pt-5 pb-0 bg-cream position-relative" style={{ backgroundColor: '#FFFDF9' }}>

@@ -11,7 +11,7 @@ const QUOTE_CAFE_TEXT = (
   </>
 );
 
-// "Why …?" paper card over a soft background. Defaults are the Quote Café content;
+// "Why …?" paper card over a soft background. Defaults are the Quote Cafè content;
 // other books pass their own title, images and text (children).
 export default function BookWhatInspiredMe({
   title = 'Why Quote Cafè ?',

@@ -81,8 +81,8 @@ export default function MyStoryMilestones() {
         },
         {
           id: 'arogini-2026',
-          image: '/images/mystory/milestones/milestone_2026_arogini.png',
-          imagePosition: 'center top', // keep the head inside the frame
+          image: '/images/mystory/milestones/milestone_2026_arogini.webp',
+          imagePosition: 'center 20%', // keep the face inside the short frame
           title: '2026 — Ārogini — Purpose in Action',
           text: 'I founded Ārogini to bring vision care, holistic wellness, and empowerment to children and women in rural India.'
         }
@@ -120,7 +120,7 @@ export default function MyStoryMilestones() {
             }}
           >
             The moments, choices, and humble beginnings<br />
-            that shaped who I am today.
+            that shaped who I am today
           </h2>
         </div>
 

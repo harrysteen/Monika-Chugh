@@ -9,7 +9,7 @@ const launches = [
     label: 'THE ELEMENTS',
     title: 'Introducing',
     titleLine2: 'Pañcha',
-    status: 'launching soon...',
+    status: 'launching soon',
     cover: '/images/press%20room/launch_pancha.webp',
     description:
       'Before I studied Ayurveda, I wrote from raw emotions. Later, I discovered the five elements had been there all along. Pañcha is that silent opening: five elements, five poems each, one whole.',
@@ -20,7 +20,7 @@ const launches = [
     label: 'THE JOURNAL',
     title: 'Introducing',
     titleLine2: 'Mindset Mentor',
-    status: 'launching soon...',
+    status: 'launching soon',
     cover: '/images/press%20room/launch_mindset_mentor.webp',
     description:
       'Mindset mentor is a living collection of affirmation words that shaped my own journey and now belong to you. Let them meet you in your uncertain moments and walk with you toward the person you aspire to be.',
@@ -31,7 +31,7 @@ const launches = [
     label: 'THE NIGHT',
     title: 'its 12:01 am',
     titleLine2: 'whispers of the night',
-    status: 'launching soon...',
+    status: 'launching soon',
     cover: '/images/press%20room/launch_whispers.webp',
     description:
       'My silent conversation with myself, before I close my eyes to sleep at night. I have my favorites, simple yet powerful. And here they are for you.',

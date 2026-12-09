@@ -15,7 +15,7 @@ export default function MyStoryMantras() {
         <div className="w-100 mx-auto d-flex justify-content-center align-items-center">
           <img 
             src="/images/mystory/my_story_section7_mantras.png" 
-            alt="My mantra: Be affectionately detached to all. My tagline: Life is simple; why complicate? My happy pill: Coffee. And: I believe in miracles..!"
+            alt="My mantra: Be affectionately detached to all. My tagline: Life is simple; why complicate? My happy pill: Coffee. And: I believe in miracles.."
             className="w-100 h-auto d-block"
             style={{ 
               maxWidth: '1380px',

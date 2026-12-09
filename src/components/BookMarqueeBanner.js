@@ -1,6 +1,6 @@
 'use client';
 
-export default function BookMarqueeBanner({ text = 'quote cafe . thoughts in a cup . ' }) {
+export default function BookMarqueeBanner({ text = 'quote cafè . thoughts in a cup . ' }) {
   // One set is wider than the screen; two identical sets side by side scroll by exactly one set,
   // so the text loops forever with no jump or gap
   const marqueeText = text.repeat(Math.max(6, Math.ceil(220 / text.length)));

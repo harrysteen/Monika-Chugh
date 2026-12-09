@@ -42,7 +42,7 @@ export default function MyStoryPurpose() {
                   lineHeight: 1.25
                 }}
               >
-                Why I do what I do.
+                Why I do what I do
               </h2>
             </div>
 
@@ -89,7 +89,8 @@ export default function MyStoryPurpose() {
                 fontWeight: 300
               }}
             >
-              Much of who I am began with my parents. My father always says, &ldquo;There is no substitute for hard work,&rdquo; and he gave me the courage to dream beyond boundaries. My mother, a calm pillar of few words, taught me more about grace than words ever could. They believed in me long before I knew what I was capable of. Their love gave me roots, and their trust gave me wings. Wherever life takes me, a part of everything I do will always belong to them.
+              Much of who I am began with my parents. My father always says, &ldquo;There is no substitute for hard work,&rdquo; and he gave me the courage to dream beyond boundaries. My mother, a calm pillar of few words, taught me more about grace than words ever could. They believed in me long before I knew what I was capable of. Their love gave me roots, and their trust gave me wings. Wherever life takes me, a part of everything I do will always belong to them.<br />
+              And through every chapter of my life, my husband and children have been my constant source of love, strength, and belonging.
             </p>
 
             {/* Quote / Accent Block */}

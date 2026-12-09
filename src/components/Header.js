@@ -47,7 +47,7 @@ export default function Header({ activePage = 'home' }) {
               <a href="/poems-articles" className={`figma-nav-item ${activePage === 'poems-articles' ? 'active' : ''}`}>Poems & Articles</a>
               <a href="/press-room" className={`figma-nav-item ${activePage === 'press-room' ? 'active' : ''}`}>Press Room</a>
               <a href="/events" className={`figma-nav-item ${activePage === 'events' ? 'active' : ''}`}>Events</a>
-              <a href="https://www.aarogini.com/arogini-in-action/" target="_blank" rel="noopener noreferrer" className="figma-nav-item">Arogini</a>
+              <a href="https://www.aarogini.com/arogini-in-action/" target="_blank" rel="noopener noreferrer" className="figma-nav-item">Ārogini</a>
               <a href="/contact" className={`figma-nav-item ${activePage === 'contact' ? 'active' : ''}`}>Contact</a>
             </nav>
             {/* Horizontal Divider Line extending under Right Menu */}
@@ -83,7 +83,7 @@ export default function Header({ activePage = 'home' }) {
               <a href="/poems-articles" className={`figma-nav-item py-1 ${activePage === 'poems-articles' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Poems & Articles</a>
               <a href="/press-room" className={`figma-nav-item py-1 ${activePage === 'press-room' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Press Room</a>
               <a href="/events" className={`figma-nav-item py-1 ${activePage === 'events' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Events</a>
-              <a href="https://www.aarogini.com/arogini-in-action/" target="_blank" rel="noopener noreferrer" className="figma-nav-item py-1" onClick={() => setMobileMenuOpen(false)}>Arogini</a>
+              <a href="https://www.aarogini.com/arogini-in-action/" target="_blank" rel="noopener noreferrer" className="figma-nav-item py-1" onClick={() => setMobileMenuOpen(false)}>Ārogini</a>
               <a href="/contact" className={`figma-nav-item py-1 ${activePage === 'contact' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Contact</a>
             </div>
           </div>

@@ -5,10 +5,10 @@ export const fallbackBooks = [
     id: 'quote-cafe',
     status: 'published',
     order: 1,
-    title: 'Quote Café - Thoughts In a Cup',
+    title: 'Quote Cafè - Thoughts In a Cup',
     flatlay: '/images/books/book_quote_cafe_flatlay.png',
     cover: '/images/home_section4_book1.svg',
-    description: 'What is Quote Café– Thoughts in a Cup? Life throws us surprise curve balls. We all go through the stings and spasms to escape the nerve-wracking circle. No exception; my life took a 360-degree turn with two major life-changing incidents. I was an emotionally shaken wreck with physical wounds...',
+    description: 'What is Quote Cafè– Thoughts in a Cup? Life throws us surprise curve balls. We all go through the stings and spasms to escape the nerve-wracking circle. No exception; my life took a 360-degree turn with two major life-changing incidents. I was an emotionally shaken wreck with physical wounds...',
     learnMoreLink: '/books/quote-cafe',
     amazonLink: 'https://www.amazon.com/dp/B0CPZ1TYVL'
   },
@@ -39,7 +39,7 @@ export const fallbackBooks = [
     status: 'upcoming',
     order: 1,
     title: 'Pañcha',
-    flatlay: '/images/books/book_pancha_flatlay.png',
+    flatlay: '/images/books/book_pancha_flatlay.webp',
     cover: '/images/home_section3_pancha_big.svg',
     description: 'Before I studied Ayurveda, I wrote from raw emotions. Later, I discovered the five elements had been there all along. Pañcha is that silent opening: five elements, five poems each, one whole.'
   },
@@ -56,7 +56,7 @@ export const fallbackBooks = [
     id: 'whispers-of-the-night',
     status: 'upcoming',
     order: 3,
-    title: "It's 12:01 am, Whispers of the Night.",
+    title: "It's 12:01 am, Whispers of the Night",
     flatlay: '/images/books/book_whispers_flatlay.png',
     cover: '/images/home_section3_whispers_1201_big.svg',
     description: 'My silent conversation with myself, before I close my eyes to sleep at night. I have my favorites, simple yet powerful. And here they are for you.'

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import BellIcon from './BellIcon';
+import { headingText } from './HeadingText';
 
 export default function ThirdSection() {
   const books = [
@@ -23,7 +24,7 @@ export default function ThirdSection() {
     },
     {
       id: 3,
-      title: "It's 12:01 am, Whispers of the Night.",
+      title: "It's 12:01 am, Whispers of the Night",
       cover: "/images/home_section3_whispers_1201_small.svg",
       bigBook: "/images/home_section3_whispers_1201_big.svg",
       description: "My silent conversation with myself, before I close my eyes to sleep at night.\nI have my favorites, simple yet powerful.\nAnd here they are for you.",
@@ -81,7 +82,7 @@ export default function ThirdSection() {
         {/* Content Row */}
         <div className="row align-items-center g-4 g-lg-5 max-w-1400 mx-auto">
 
-          {/* Left Column: Big Book Image with "launching soon..." label */}
+          {/* Left Column: Big Book Image with "launching soon" label */}
           <div className="col-12 col-lg-6">
             <div className="w-100 mx-auto" style={{ maxWidth: '590px' }}>
               <div
@@ -94,7 +95,7 @@ export default function ThirdSection() {
                   letterSpacing: '0.01em'
                 }}
               >
-                launching soon...
+                launching soon
               </div>
               <div className="w-100 overflow-hidden text-center">
                 <img
@@ -173,7 +174,7 @@ export default function ThirdSection() {
                   lineHeight: '1.2'
                 }}
               >
-                {currentBook.title}
+                {headingText(currentBook.title)}
               </h3>
 
               {/* Description Paragraph */}
@@ -255,7 +256,7 @@ export default function ThirdSection() {
               className="mb-2"
               style={{ fontFamily: "'Beautique Display', 'Cormorant Garamond', serif", color: '#422207' }}
             >
-              {currentBook.title}
+              {headingText(currentBook.title)}
             </h4>
             <p
               className="small mb-4"
@@ -266,7 +267,7 @@ export default function ThirdSection() {
 
             {notifySubmitted ? (
               <div className="alert alert-success py-2 mb-0" style={{ backgroundColor: '#F4EEE5', color: '#62350A', borderColor: '#E2D5C3' }}>
-                Thank you! We&apos;ll notify you when <strong>{currentBook.title}</strong> is released.
+                Thank you! We&apos;ll notify you when <strong>{headingText(currentBook.title)}</strong> is released.
               </div>
             ) : (
               <form onSubmit={handleNotifySubmit}>

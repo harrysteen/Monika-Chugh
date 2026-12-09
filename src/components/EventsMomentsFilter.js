@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 
 const CATEGORIES = [
-  { id: 'quote-cafe', label: 'Quote Cafe & Affirmations- Book launch' },
+  { id: 'quote-cafe', label: 'Quote Cafè & Affirmations- Book launch' },
   { id: 'arogini', label: 'Ārogini' },
   { id: 'canvas-quotations', label: 'Canvas & quotations launch' },
   { id: 'wellness', label: 'Wellness' },

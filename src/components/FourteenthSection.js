@@ -192,7 +192,7 @@ export default function FourteenthSection() {
               fontWeight: 300
             }}
           >
-            What they felt. What they found. What they carry forward.
+            What they felt. What they found. What they carry forward
           </p>
         </div>
 

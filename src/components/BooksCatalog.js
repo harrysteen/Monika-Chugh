@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import BellIcon from './BellIcon';
+import { headingText } from './HeadingText';
 
 export default function BooksCatalog({ publishedBooks = [], upcomingBooks = [] }) {
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'upcoming'
@@ -136,7 +137,7 @@ export default function BooksCatalog({ publishedBooks = [], upcomingBooks = [] }
                             letterSpacing: '0.01em'
                           }}
                         >
-                          {book.title}
+                          {headingText(book.title)}
                         </h2>
 
                         {/* Description */}
@@ -257,7 +258,7 @@ export default function BooksCatalog({ publishedBooks = [], upcomingBooks = [] }
                             letterSpacing: '0.01em'
                           }}
                         >
-                          {item.title}
+                          {headingText(item.title)}
                         </h2>
 
                         {/* Description */}
@@ -367,7 +368,7 @@ export default function BooksCatalog({ publishedBooks = [], upcomingBooks = [] }
                     color: '#422207'
                   }}
                 >
-                  {activeModalBook.title}
+                  {headingText(activeModalBook.title)}
                 </h3>
                 <p className="text-muted small mb-3">By Monika Chugh • {activeModalBook.pages || 'Author Edition'}</p>
 
@@ -447,7 +448,7 @@ export default function BooksCatalog({ publishedBooks = [], upcomingBooks = [] }
                 color: '#422207'
               }}
             >
-              {buyModalBook.title}
+              {headingText(buyModalBook.title)}
             </h3>
             <p className="text-muted small mb-4">Choose your preferred reading format and retailer</p>
 
@@ -559,7 +560,7 @@ export default function BooksCatalog({ publishedBooks = [], upcomingBooks = [] }
                 color: '#422207'
               }}
             >
-              {notifyModalBook.title}
+              {headingText(notifyModalBook.title)}
             </h3>
 
             <p 

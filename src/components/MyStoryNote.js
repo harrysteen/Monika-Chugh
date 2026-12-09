@@ -78,7 +78,7 @@ export default function MyStoryNote() {
                 letterSpacing: '0.02em'
               }}
             >
-              with the magic of my pen.
+              with the magic of my pen
             </span>
             <div 
               style={{ 
@@ -112,7 +112,7 @@ export default function MyStoryNote() {
                 padding: '0 2px'
               }}
             >
-              One blessed Soul.
+              One blessed Soul
             </span>
           </div>
 

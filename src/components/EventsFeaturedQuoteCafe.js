@@ -4,7 +4,7 @@
 // and the photo takes whatever height is left; otherwise the photo uses `height`.
 function CameraFrame({
   src,
-  alt = 'Quote Café & Affirmations book launch',
+  alt = 'Quote Cafè & Affirmations book launch',
   frameNum = '22',
   tag = 'BOOKLAUNCH',
   timestamp = '23.03.2025 11:04:20',
@@ -65,10 +65,10 @@ const ARROWS = {
 // percentages so the collage scales with the screen.
 const EVENTS = {
   'quote-cafe': {
-    title: 'QUOTE CAFÉ & AFFIRMATIONS',
+    title: 'QUOTE CAFÈ & AFFIRMATIONS',
     meta: 'Fremont California · JAN 2025',
     text: 'A day very close to my heart: seeing my words, thoughts, and years of writing come together as books, and sharing that moment with people I love. What began with just me, a pen, and a thought became something I could finally hold in my hands. A beautiful reminder of how far one small beginning can take you.',
-    alt: 'Quote Café & Affirmations book launch',
+    alt: 'Quote Cafè & Affirmations book launch',
     timestamp: '23.03.2025 11:04:20',
     size: [827, 338],
     caption: { text: 'A gathering filled with stories', at: [333, 42] },

@@ -26,26 +26,30 @@ export default function FifthSection({ quote }) {
               </span>
             </div>
 
-            {/* Quotation Poem Body Text (Center aligned poem) */}
-            <div className="quote-body mx-auto text-center">
-              <p className="mb-0">
-                {lines.map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i < lines.length - 1 && <br />}
-                  </span>
-                ))}
-              </p>
-            </div>
-
-            {/* Author Signature aligned to the right of poem */}
-            {author && (
-              <div className="text-end quote-author-container">
-                <span className="quote-author">
-                  ~ {author}
-                </span>
+            {/* Poem + signature share one box as wide as the longest line,
+                so the signature lines up with the poem's right edge whatever the quote is */}
+            <div className="quote-poem">
+              <div className="quote-body text-center">
+                <p className="mb-0">
+                  {lines.map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < lines.length - 1 && <br />}
+                    </span>
+                  ))}
+                </p>
               </div>
-            )}
+
+              {author && (
+                <div className="text-end quote-author-container">
+                  <span className="quote-author">
+                    {/* The script font draws "~" as a tiny dot, so use the body font for it */}
+                    <span className="quote-tilde" aria-hidden="true">~</span>
+                    {author}
+                  </span>
+                </div>
+              )}
+            </div>
 
           </div>
         </div>
@@ -103,8 +107,20 @@ export default function FifthSection({ quote }) {
           margin-bottom: 8px;
         }
 
+        .quote-poem {
+          display: inline-block;
+          max-width: 100%;
+        }
+
         .quote-author-container {
-          padding-right: 6px;
+          padding-right: 0;
+        }
+
+        .quote-tilde {
+          font-family: 'Larken-Light', 'Larken', 'Lora', serif;
+          font-size: 0.6em;
+          margin-right: 0.25em;
+          vertical-align: 0.15em;
         }
 
         .quote-author {
@@ -148,7 +164,7 @@ export default function FifthSection({ quote }) {
           }
 
           .quote-author-container {
-            padding-right: 8px;
+            padding-right: 0;
           }
 
           .quote-author {

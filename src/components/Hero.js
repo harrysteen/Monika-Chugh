@@ -10,13 +10,16 @@ export default function Hero() {
           <div className="col-12 col-lg-7 ps-lg-4 pe-lg-3 pt-2 pt-lg-3 pb-3 pb-lg-4">
             <div className="w-100 overflow-hidden text-start">
               <img 
-                src="/images/home_hero_image_version_0.1.svg" 
-                alt="Monika Chugh sitting in armchair writing in journal" 
-                className="w-100 d-block"
-                style={{ 
-                  maxHeight: '560px', 
-                  objectFit: 'cover', 
-                  objectPosition: 'left center' 
+                src="/images/home_hero_monika.webp"
+                alt="Monika Chugh seated in a wooden armchair by the fireplace, holding a pen and journal"
+                width={1800}
+                height={1199}
+                fetchPriority="high"
+                className="w-100 h-auto d-block"
+                style={{
+                  maxHeight: '560px',
+                  objectFit: 'cover',
+                  objectPosition: 'center 30%'
                 }}
               />
             </div>
@@ -49,8 +52,9 @@ export default function Hero() {
                 maxWidth: '460px'
               }}
             >
-              Hi, I’m Monika. A fellow<br />
-              traveler. <span className="hero-italic-accent" style={{ fontSize: '27px', fontStyle: 'italic', color: '#A44E0E' }}>Learning to slow</span><br />
+              Hi, I’m Monika. Doctor.<br />
+              Writer. Seeker. A fellow<br />
+              traveler.<span className="hero-italic-accent" style={{ fontSize: '27px', fontStyle: 'italic', color: '#A44E0E' }}>Learning to slow</span><br />
               <span className="hero-italic-accent" style={{ fontSize: '27px', fontStyle: 'italic', color: '#A44E0E' }}>down and live</span> with intention.<br />
               Sharing a little of what I know.<br />
               What I’ve lived. What I’ve<br />

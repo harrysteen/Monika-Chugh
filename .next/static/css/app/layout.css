@@ -1511,6 +1511,21 @@ body {
   color: #FFFDF9 !important;
 }
 
+/* "ñ" for the heading font, which has no ñ: an "n" with the font's own "˜" on top (see components/HeadingText.js) */
+.tilde-n {
+  position: relative;
+  display: inline-block;
+}
+.tilde-n::after {
+  content: '\02DC';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  line-height: inherit;
+}
+
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[3]!./node_modules/bootstrap/dist/css/bootstrap.min.css ***!
   \***********************************************************************************************************************************************************************************************************************************************************************************************/

@@ -116,7 +116,7 @@ export default function MyStoryExpressions() {
               lineHeight: 1.25
             }}
           >
-            The pen. The practice. The presence. All one calling.
+            The pen. The practice. The presence. All one calling
           </h2>
         </div>
 

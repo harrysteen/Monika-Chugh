@@ -68,7 +68,7 @@ export default function BookWhatYoullDiscover() {
               </p>
 
               <p className="mb-4">
-                That was when <strong style={{ fontFamily: "'Larken-Medium', 'Larken', serif", color: '#8B4715', fontWeight: 400 }}>Quote Café was born.</strong> I decided to be bold and share my story with the world, weaved with a blend of affirmations and short poems. Quote café is my sanctuary to express, emote, and write. Writing has taught me the power of silence, self-love, forgiveness, and letting go to heal at a deeper level. Every human has a story to share from their galaxy of vast experiences. Will you be brave enough to share it with the world?
+                That was when <strong style={{ fontFamily: "'Larken-Medium', 'Larken', serif", color: '#8B4715', fontWeight: 400 }}>Quote Cafè was born.</strong> I decided to be bold and share my story with the world, weaved with a blend of affirmations and short poems. Quote cafè is my sanctuary to express, emote, and write. Writing has taught me the power of silence, self-love, forgiveness, and letting go to heal at a deeper level. Every human has a story to share from their galaxy of vast experiences. Will you be brave enough to share it with the world?
               </p>
 
               <p 
@@ -80,7 +80,7 @@ export default function BookWhatYoullDiscover() {
                   lineHeight: '1.6'
                 }}
               >
-                Quote Café ~ my sanctuary to express, emote, and write a story weaved with affirmations and poems.
+                Quote Cafè ~ my sanctuary to express, emote, and write a story weaved with affirmations and poems.
               </p>
 
             </div>
@@ -90,7 +90,7 @@ export default function BookWhatYoullDiscover() {
           <div className="col-12 col-lg-5 d-flex justify-content-center justify-content-lg-end">
             <img
               src="/images/books/within_quote_cafe.webp"
-              alt="Open copy of Quote Cafe – Thoughts In a Cup"
+              alt="Open copy of Quote Cafè – Thoughts In a Cup"
               className="within-book-img d-block h-auto"
             />
           </div>

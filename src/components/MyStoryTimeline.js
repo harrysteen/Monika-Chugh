@@ -35,7 +35,7 @@ export default function MyStoryTimeline() {
             }}
           >
             Before it all, there was a girl who felt<br />
-            everything but said nothing.
+            everything but said nothing
           </h2>
         </div>
 

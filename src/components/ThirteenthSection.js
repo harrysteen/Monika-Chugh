@@ -153,7 +153,7 @@ export default function ThirteenthSection() {
             letterSpacing: '0.02em'
           }}
         >
-          More reflections, more stories, more of the walk.
+          More reflections, more stories, more of the walk
         </h2>
       </div>
 

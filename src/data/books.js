@@ -5,13 +5,13 @@ export const BOOKS = [
   {
     slug: 'quote-cafe',
     amazonLink: 'https://www.amazon.com/dp/B0CPZ1TYVL',
-    title: 'Quote Cafe – Thoughts In a Cup',
-    shortTitle: 'Quote Café - Thoughts In a Cup',
+    title: 'Quote Cafè – Thoughts In a Cup',
+    shortTitle: 'Quote Cafè - Thoughts In a Cup',
     heroImage: '/images/books/quote_cafe_3d_stack.webp',
     heroMaxWidth: '460px',
     description:
-      'Some stories wait until we find the courage to share them. Quote Café began when I found mine. A sanctuary of reflections, affirmations, and short poems on self-love, forgiveness, and letting go. This is my story. Perhaps you’ll find a little of yours here.',
-    marquee: 'quote cafe . thoughts in a cup . ',
+      'Some stories wait until we find the courage to share them. Quote Cafè began when I found mine. A sanctuary of reflections, affirmations, and short poems on self-love, forgiveness, and letting go. This is my story. Perhaps you’ll find a little of yours here.',
+    marquee: 'quote cafè . thoughts in a cup . ',
     cover: '/images/home_section4_book1.svg',
     coverSvg: { w: 246, y: 0 }
   },

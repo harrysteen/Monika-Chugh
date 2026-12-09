@@ -19,7 +19,7 @@ export default function EighthSection() {
                 letterSpacing: '0.03em'
               }}
             >
-              The Story Within the Poem.
+              The Story Within The Poem
             </h2>
           </div>
 

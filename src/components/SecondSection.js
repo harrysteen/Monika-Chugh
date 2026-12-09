@@ -46,7 +46,7 @@ export default function SecondSection() {
                   Our Etsy Collection
                 </span>
 
-                {/* Title: Everyone's favorite journal */}
+                {/* Title: More than just a journal */}
                 <h2
                   className="mb-0"
                   style={{
@@ -58,7 +58,7 @@ export default function SecondSection() {
                     letterSpacing: '0.02em'
                   }}
                 >
-                  Everyone&apos;s favorite journal
+                  More than just a journal
                 </h2>
               </div>
 

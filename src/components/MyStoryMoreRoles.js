@@ -4,7 +4,7 @@ export default function MyStoryMoreRoles() {
   const moreRoles = [
     {
       title: 'Rotarian',
-      image: '/images/mystory/about_section4_rotarian.png',
+      image: '/images/mystory/role_rotarian.webp',
       alt: 'Rotarian - Dr. Monika Chugh',
       colClass: 'col-12 col-md-6 col-lg-4'
     },
@@ -34,7 +34,7 @@ export default function MyStoryMoreRoles() {
     },
     {
       title: 'Doctor',
-      image: '/images/mystory/doctor_medicine.png',
+      image: '/images/mystory/role_doctor.webp',
       alt: 'Doctor - Dr. Monika Chugh',
       colClass: 'col-12 col-md-6 col-lg-3'
     }
@@ -56,7 +56,7 @@ export default function MyStoryMoreRoles() {
               lineHeight: 1.25
             }}
           >
-            and there&apos;s more...
+            and there&apos;s more
           </h2>
         </div>
 
@@ -95,10 +95,10 @@ export default function MyStoryMoreRoles() {
                 style={{ height: '260px', width: '100%' }}
               >
                 <img 
-                  src="/images/mystory/about_section4_rotarian.png" 
-                  alt="Rotarian" 
+                  src="/images/mystory/role_rotarian.webp" 
+                  alt="Monika beside the Rotary Club of Mendocino Coast sign" 
                   className="w-100 h-100"
-                  style={{ objectFit: 'cover', display: 'block' }}
+                  style={{ objectFit: 'cover', objectPosition: 'center 18%', display: 'block' }}
                 />
               </div>
             </div>
@@ -263,6 +263,47 @@ export default function MyStoryMoreRoles() {
                   alt="Art Board Commissioner" 
                   className="w-100 h-100"
                   style={{ objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2 - Card 6: Doctor */}
+          <div className="col-12 col-sm-6 col-lg-4 mt-lg-2">
+            <div 
+              className="d-flex flex-column text-center h-100"
+              style={{
+                backgroundColor: '#FFFAF2',
+                border: '1px solid #EADBCC',
+                padding: '20px 16px 16px',
+                borderRadius: '2px',
+                boxShadow: '0 2px 10px rgba(66,34,7,0.03)'
+              }}
+            >
+              <h3 
+                className="mb-3 d-flex align-items-center justify-content-center text-center" 
+                style={{ 
+                  fontFamily: "'Larken-Light', 'Larken', 'Lora', serif", 
+                  fontSize: '18px', 
+                  fontWeight: 400,
+                  fontStyle: 'normal',
+                  color: '#422407',
+                  lineHeight: '100%',
+                  letterSpacing: '0.01em',
+                  minHeight: '28px'
+                }}
+              >
+                Doctor
+              </h3>
+              <div 
+                className="position-relative overflow-hidden" 
+                style={{ height: '260px', width: '100%' }}
+              >
+                <img 
+                  src="/images/mystory/role_doctor.webp" 
+                  alt="Monika in a white coat in her eye clinic" 
+                  className="w-100 h-100"
+                  style={{ objectFit: 'cover', objectPosition: 'center 45%', display: 'block' }}
                 />
               </div>
             </div>

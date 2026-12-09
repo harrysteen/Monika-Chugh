@@ -7,13 +7,13 @@ const QUOTE_CAFE_CARDS = {
   },
   large: {
     src: '/images/books/praise_hannah.webp',
-    alt: 'Words from Hannah: “I loved how the author shared her thoughts so openly and fearlessly to create a powerful connection with the readers. The book serves as a gentle reminder that pain, though inevitable, need not define us. Instead, it can become the catalyst for growth & transformation. In ‘Quote Cafe - The Silent Soul’, the author delicately explores the profound human experience of loneliness, pain, and betrayal, and how these experiences can serve as stepping stones toward personal growth and self discovery. It challenges readers to embrace their vulnerabilities, confront their pain, and embark on the transformative journey toward self-acceptance and inner peace.” 08.23.2024'
+    alt: 'Words from Hannah: “I loved how the author shared her thoughts so openly and fearlessly to create a powerful connection with the readers. The book serves as a gentle reminder that pain, though inevitable, need not define us. Instead, it can become the catalyst for growth & transformation. In ‘Quote Cafè - The Silent Soul’, the author delicately explores the profound human experience of loneliness, pain, and betrayal, and how these experiences can serve as stepping stones toward personal growth and self discovery. It challenges readers to embrace their vulnerabilities, confront their pain, and embark on the transformative journey toward self-acceptance and inner peace.” 08.23.2024'
   }
 };
 
-// Two review cards (finished design images). Defaults are Quote Café's.
+// Two review cards (finished design images). Defaults are Quote Cafè's.
 export default function BookPraiseTestimonials({
-  title = 'Praise for Quote Cafe - Thoughts In a Cup',
+  title = 'Praise for Quote Cafè - Thoughts In a Cup',
   small = QUOTE_CAFE_CARDS.small,
   large = QUOTE_CAFE_CARDS.large,
   // 'center' lowers the large card to the middle of a taller small card (Rebirth design)

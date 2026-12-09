@@ -45,7 +45,11 @@ export default function MyStoryAbout() {
                 color: '#4A423B', 
                 lineHeight: '1.6',
                 fontWeight: 300,
-                textAlign: 'justify'
+                textAlign: 'justify',
+                // Split long words at line ends so justified lines don't get wide gaps
+                hyphens: 'auto',
+                WebkitHyphens: 'auto',
+                textWrap: 'pretty'
               }}
             >
               Hello there, if we were sitting together over coffee, we'd probably be talking about how beautifully messy life can be. Born in New Delhi, raised across the Middle East, I now call California home. Living across cultures taught me that every story deserves kindness. For years, I've helped people see more clearly as an ophthalmic doctor but the deepest kind of seeing was never about eyesight. It's about perspective and awareness. Today, I still care for patients, but I also write, create, speak, and share what life has taught me and what I'm still figuring out.
@@ -75,7 +79,11 @@ export default function MyStoryAbout() {
                 color: '#4A423B', 
                 lineHeight: '1.6',
                 fontWeight: 300,
-                textAlign: 'justify'
+                textAlign: 'justify',
+                // Split long words at line ends so justified lines don't get wide gaps
+                hyphens: 'auto',
+                WebkitHyphens: 'auto',
+                textWrap: 'pretty'
               }}
             >
               My work spans books and journals, Ārogini, Canvas &amp; Quotations, and YouTube - alongside recognition as a Pushcart Prize nominee, Rotary International's 2025 Poet of the Year, and service on Fremont's Art Review Board. Away from the clinic, you'll find me on a nature trail, doing yoga, reading, or sitting with a notebook and coffee, learning to slow down and live with intention.<br />

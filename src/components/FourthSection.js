@@ -10,15 +10,15 @@ export default function FourthSection() {
   const books = [
     {
       id: 1,
-      title: "quote cafe",
+      title: "quote cafè",
       cover: "/images/home_section4_book1.svg",
       shopLink: "https://www.amazon.com/dp/B0CPZ1TYVL",
       frame: { svgW: 246, svgH: 355, x: 0, y: 0, w: 245.8, h: 354.3 },
-      description: "Some stories wait until we find the courage to share them. Quote Café began when I found mine. A sanctuary of reflections, affirmations, and short poems on self-love, forgiveness, and letting go. This is my story. Perhaps you’ll find a little of yours here."
+      description: "Some stories wait until we find the courage to share them. Quote Cafè began when I found mine. A sanctuary of reflections, affirmations, and short poems on self-love, forgiveness, and letting go. This is my story. Perhaps you’ll find a little of yours here."
     },
     {
       id: 2,
-      title: "a quote zone with affirmations",
+      title: "a quiet zone with affirmations",
       cover: "/images/home_section4_book2.svg",
       shopLink: "https://www.amazon.com/dp/B0DH3YGXX3",
       frame: { svgW: 277, svgH: 385, x: 24.2, y: 12.2, w: 245.8, h: 354.3 },
@@ -96,7 +96,7 @@ export default function FourthSection() {
                 letterSpacing: '0.01em'
               }}
             >
-              Sip slowly. Read deeper.
+              Sip slowly. Read deeper
             </h2>
           </div>
 

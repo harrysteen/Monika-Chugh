@@ -1493,3 +1493,18 @@ body {
 .circle-arrow-btn:hover:not(:disabled) i {
   color: #FFFDF9 !important;
 }
+
+/* "ñ" for the heading font, which has no ñ: an "n" with the font's own "˜" on top (see components/HeadingText.js) */
+.tilde-n {
+  position: relative;
+  display: inline-block;
+}
+.tilde-n::after {
+  content: '\02DC';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  line-height: inherit;
+}
