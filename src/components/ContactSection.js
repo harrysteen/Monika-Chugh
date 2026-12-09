@@ -108,11 +108,11 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: "Let's Connect!" & Contact Form */}
+          {/* Right Column: "Let's Connect" & Contact Form */}
           <div className="col-12 col-md-7 col-lg-7 ps-md-4 ps-lg-5">
             <div className="pe-lg-3">
 
-              {/* Heading: Let's Connect! */}
+              {/* Heading: Let's Connect */}
               <h2 
                 className="mb-4 mb-md-5"
                 style={{ 
@@ -124,7 +124,7 @@ export default function ContactSection() {
                   letterSpacing: '0.02em'
                 }}
               >
-                Let’s <span style={{ color: '#A44E0E' }}>Connect!</span>
+                Let’s <span style={{ color: '#A44E0E' }}>Connect</span>
               </h2>
 
               {/* Success Notification Alert */}
@@ -241,7 +241,7 @@ export default function ContactSection() {
 
         </div>
 
-        {/* "Be the first to Know!" Newsletter Banner Card */}
+        {/* "Be the first to Know" Newsletter Banner Card */}
 
         <div className="position-relative w-100 my-5 pt-2">
           <div 
@@ -273,7 +273,7 @@ export default function ContactSection() {
                     letterSpacing: '0.04em'
                   }}
                 >
-                  Be the <span style={{ fontStyle: 'italic', color: '#A44E0E', fontWeight: 700 }}>first</span> to Know!
+                  Be the <span style={{ fontStyle: 'italic', color: '#A44E0E', fontWeight: 700 }}>first</span> to Know
                 </h3>
                 <p 
                   className="mb-0"

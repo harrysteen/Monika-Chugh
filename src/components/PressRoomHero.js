@@ -62,7 +62,7 @@ export default function PressRoomHero() {
               color: '#592B08' 
             }}
           >
-            Where my words have been noticed, remembered, and celebrated.
+            Where my words have been noticed, remembered, and celebrated
           </h2>
           
           {/* Second Content Exactly In Two Lines */}

@@ -40,7 +40,7 @@ export default function PressRoomQuoteBanner() {
                 color: '#62350A' 
               }}
             >
-              ~ Monika
+              ~ monika
             </span>
           </p>
         </div>

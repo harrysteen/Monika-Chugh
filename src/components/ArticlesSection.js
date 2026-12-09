@@ -88,7 +88,7 @@ export default function ArticlesSection() {
                 lineHeight: '1.2'
               }}
             >
-              Reflections on the moments that shape us.
+              Reflections on the moments that shape us
             </h2>
           </div>
 

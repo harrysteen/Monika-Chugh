@@ -76,7 +76,7 @@ export default function Footer() {
                   fontWeight: 400
                 }}
               >
-                for new releases, subscribe now.
+                for new releases, subscribe now
               </span>
 
               {/* Inline Email Subscribe Box */}

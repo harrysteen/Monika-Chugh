@@ -35,7 +35,7 @@ export default function EventsMomentsFilter({ activeTab = 'quote-cafe', onTabCha
             className="font-beautique fw-normal mb-0" 
             style={{ color: '#422207', fontSize: 'clamp(21px, 2.2vw, 26px)', letterSpacing: '0.01em' }}
           >
-            Where stories become shared experiences.
+            Where stories become shared experiences
           </h2>
         </div>
 

@@ -61,7 +61,7 @@ export default function BlogGridSection({ posts = [], searchQuery = '' }) {
               letterSpacing: '0.03em'
             }}
           >
-            Finding meaning in the little moments of life.
+            Finding meaning in the little moments of life
           </h2>
         </div>
 

@@ -11,7 +11,7 @@ export default function PressRoomIntro() {
             
             {/* Elegant Sub-heading */}
             <h2 className="press-intro-heading mb-4">
-              Where my words have been noticed, remembered, and celebrated.
+              Where my words have been noticed, remembered, and celebrated
             </h2>
             
             {/* Divider Dot */}

@@ -30,7 +30,7 @@ export default function EventsMoreMoments() {
             className="font-beautique fw-normal mb-0"
             style={{ color: '#422207', fontSize: 'clamp(21px, 2.2vw, 26px)', letterSpacing: '0.01em' }}
           >
-            More moments are waiting to unfold.
+            More moments are waiting to unfold
           </h2>
         </div>
 

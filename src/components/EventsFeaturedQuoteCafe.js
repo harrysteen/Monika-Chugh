@@ -155,7 +155,7 @@ const EVENTS = {
 
   arogini: {
     title: 'Ārogini',
-    meta: 'Hyderabad · SEP 2025 & MAR 2026',
+    meta: 'SEP 2025 & MAR 2026',
     text: 'Ārogini’s journey in India began with visits to Swami Dayananda Saraswati Vidyalaya in Roorkee and Sai Dham in Faridabad in September 2025, followed by Mano Vikas and NAB Delhi in March 2026. Stepping into these spaces, meeting the children, educators, and teams, and understanding their needs firsthand gave deeper meaning to our vision. Each visit continues to shape Ārogini’s journey building meaningful connections and finding ways to bring vision care, wellness, and support to children in underserved communities.',
     alt: 'Ārogini school visit',
     timestamp: '09.2025 AND 03.2026',
