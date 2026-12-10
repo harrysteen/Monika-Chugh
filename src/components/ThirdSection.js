@@ -17,8 +17,8 @@ export default function ThirdSection() {
     {
       id: 2,
       title: "Pañcha",
-      cover: "/images/home_section3_pancha_small.svg",
-      bigBook: "/images/home_section3_pancha_big.svg",
+      cover: "/images/home_section3_pancha_small.webp",
+      bigBook: "/images/home_section3_pancha_big.webp",
       description: "Before I studied Ayurveda, I wrote from raw emotions. Later, I discovered the five elements had been there all along. Pañcha is that silent opening: five elements, five poems each, one whole.",
       cta: "Notify Me"
     },

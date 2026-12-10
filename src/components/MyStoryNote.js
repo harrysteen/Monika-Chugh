@@ -8,8 +8,10 @@ export default function MyStoryNote() {
         {/* High-Resolution "A Note From Me" Banner */}
         <div className="w-100 mx-auto d-flex justify-content-center align-items-center py-2 mb-4">
           <img 
-            src="/images/mystory/a_note_from_me_v4.webp" 
-            alt="A note from me - I am Monika." 
+            src="/images/mystory/a_note_from_me_v5.webp"
+            width={2000}
+            height={2148}
+            alt="A note from me. Photo of Monika standing beside a Buddha statue and abstract paintings, next to a handwritten note: I am Monika. Life has taken me through many different worlds, and each one has left something profound with me. A medical professional who believes well-being extends beyond medicine. A writer who finds meaning in words. A poet who finds wisdom in ordinary moments. A student of Ayurveda with a deep respect for traditional healing. An immigrant who understands the courage it takes to begin again. A Rotarian who believes in showing up for the community. A lifelong learner who knows we never really stop evolving. I like that there isn't just one introduction. I've never wanted to be defined by a single title, and I don't see these as separate parts of who I am. Together, they have taught me to look at life from different angles and to find common ground between science and soul, medicine and mindfulness, creativity and well-being. Much of what I do comes back to one simple intention: to help people see more clearly, not only with their eyes, but with greater awareness of themselves, their relationships, and the lives they are creating. My work lives where intentional living, holistic well-being, creativity, and the power of words meet. I want self-reflection to feel human and accessible, never clinical or out of reach. I hope what I share makes you question, smile, reflect, and see something you've looked at a hundred times in an entirely new way. That is the impact I want to create: one person, one word, one moment at a time. A little more connection to ourselves, to one another, and to the life unfolding right in front of us. And if there's one thing I'd love someone to say after spending time with my work, it's this: She made me think, but she also made me feel comfortable being exactly where I am. See clearly. Live consciously. Stay curious. With heart, monika"
             className="w-100 h-auto d-block"
             style={{ 
               maxWidth: '1000px',

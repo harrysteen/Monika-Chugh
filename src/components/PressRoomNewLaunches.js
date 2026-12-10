@@ -10,7 +10,7 @@ const launches = [
     title: 'Introducing',
     titleLine2: 'Pañcha',
     status: 'launching soon',
-    cover: '/images/press%20room/launch_pancha.webp',
+    cover: '/images/press%20room/launch_pancha_v2.webp',
     description:
       'Before I studied Ayurveda, I wrote from raw emotions. Later, I discovered the five elements had been there all along. Pañcha is that silent opening: five elements, five poems each, one whole.',
     cta: 'notify'

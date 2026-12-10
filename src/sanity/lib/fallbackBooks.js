@@ -40,7 +40,7 @@ export const fallbackBooks = [
     order: 1,
     title: 'Pañcha',
     flatlay: '/images/books/book_pancha_flatlay.webp',
-    cover: '/images/home_section3_pancha_big.svg',
+    cover: '/images/home_section3_pancha_small.webp',
     description: 'Before I studied Ayurveda, I wrote from raw emotions. Later, I discovered the five elements had been there all along. Pañcha is that silent opening: five elements, five poems each, one whole.'
   },
   {
