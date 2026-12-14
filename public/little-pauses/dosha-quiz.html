@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Your Dosha?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Caveat:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* VOICE: warm, playful, reflective. A friend inviting you to notice yourself.
+   IDEA: a little hand-printed card from an Ayurveda kitchen; the quiz is the card.
+   PICTURE: the quiz card itself, with three drawn element marks (breeze, flame, stone).
+   COLOUR and TYPE: sage green field, deep plum support, lotus pink accent. Yeseva One + Nunito Sans.
+   LAYOUT: turmeric band with title, quiz card overlapping it, result card below. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1e1817);--ink:light-dark(#3b2a2a,#f5ede6);--soft:light-dark(#7a6660,#c9b8ad);
+--turm:light-dark(#fbeedb,#6e5a4c);--plum:light-dark(#5c3a3f,#e6cfc2);--pink:#d0603a;
+--card:light-dark(#fffcf8,#2a2220);--line:light-dark(#eee2d6,#433836);--tint:light-dark(#f8f0e3,#33292a);
+--v:#5b8fb0;--p:#d0603a;--k:#4f8a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--turm);color:#3b2a2a;padding:clamp(28px,5vw,56px) max(5vw,16px) 120px}
+.top .in{max-width:760px;margin:0 auto;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;max-width:44ch;font-size:17px}
+.marks{display:flex;gap:10px}.marks svg{width:54px;height:54px}
+.wrap{max-width:760px;margin:-92px auto 0;padding:0 max(4vw,12px) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -22px rgba(92,58,63,.45);padding:clamp(20px,4vw,40px)}
+.prog{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin-bottom:10px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:8px;transition:width .35s ease}
+h2{font:400 clamp(24px,3.6vw,32px)/1.15 "Yeseva One",Georgia,serif;margin:0 0 20px;color:var(--plum);text-wrap:balance}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--pink);background:var(--tint)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.opt.sel{border-color:var(--pink);background:var(--tint)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--plum);font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.btn.solid{background:var(--plum);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.note{font-size:13.5px;color:var(--soft);margin:18px 0 0;text-align:center}
+/* result */
+.res{display:none}.res.on{display:block}
+.rhead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.rhead svg{width:84px;height:84px;flex:none}
+.kicker{font-size:15px;color:var(--soft);margin:0}
+.rname{font:400 clamp(36px,6vw,50px)/1.05 "Yeseva One",Georgia,serif;margin:2px 0 0;color:var(--plum)}
+.elem{font-weight:700;color:var(--pink);margin:2px 0 0}
+.lede{font-size:17.5px;margin:18px 0}
+.mix{display:grid;gap:8px;margin:20px 0 24px}
+.mrow{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.mrow .t{height:12px;border-radius:12px;background:var(--line);overflow:hidden}
+.mrow .t i{display:block;height:100%;border-radius:12px}
+.mrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+h3{font:700 17px "Nunito Sans",sans-serif;margin:0 0 8px;color:var(--plum)}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.quote{margin:26px 0 0;padding:18px 20px;border-radius:16px;background:var(--tint);font:400 19px/1.35 "Yeseva One",Georgia,serif;color:var(--plum);text-align:center}
+.sign{text-align:center;font-size:14px;color:var(--soft);margin:12px 0 0}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.msg{text-align:center;font-size:14px;color:var(--soft);min-height:20px;margin-top:10px}
+@media(max-width:600px){.top{padding-bottom:108px}.marks svg{width:42px;height:42px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i,.opt{transition:none}}
+@media print{.top,.quiz,.actions,.msg,.note.screen{display:none!important}.wrap{margin:0;max-width:none;padding:0}
+ .card{box-shadow:none;border:2px solid #5c3a3f}body{background:#fff;color:#3b2a2a}:root{color-scheme:light}}
+
+/* Dinacharya builder, shown after the result */
+#dina[hidden]{display:none}
+#dina{margin-top:22px}
+#dina .dh{border-radius:22px;padding:clamp(20px,4vw,32px);background:linear-gradient(100deg,#f7ebd3 0%,#fce6da 30%,#e4f0f4 65%,#eee9f7 100%);color:#3b2a2a;margin-bottom:16px}
+#dina .dh h2{font:400 clamp(28px,4.6vw,38px)/1.1 "Yeseva One",Georgia,serif;color:#5c3a3f;margin:0 0 4px}
+#dina .dh .sub{font-weight:700;margin:0 0 8px;color:#5c3a3f}
+#dina .dh p{margin:0;color:#665550;max-width:62ch}
+#dina .dg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+#dina .band{border-radius:20px;padding:18px 18px 10px;background:var(--w);color:#3b2a2a;margin-bottom:14px}
+#dina .band .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#dina .band h3{font:400 22px/1.15 "Yeseva One",Georgia,serif;color:var(--d);margin:0}
+#dina .band .t{font-weight:700;font-size:13.5px;color:var(--d)}
+#dina .band .why{margin:4px 0 10px;font-size:14.5px;color:#665550}
+#dina .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.65);margin-bottom:8px;cursor:pointer}
+#dina .item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--d);cursor:pointer}
+#dina .item b{font-size:15.5px}
+#dina .item span{display:block;font-size:14px;color:#665550}
+#dina .item .tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#fff;background:var(--d);border-radius:999px;padding:1px 9px;vertical-align:2px}
+#dina .item input[type=time]{font:600 14px "Nunito Sans",sans-serif;color:#3b2a2a;border:1.5px solid rgba(59,42,42,.15);border-radius:10px;padding:6px 8px;background:#fff;min-height:40px}
+#dina .item.off{opacity:.55}
+#dina input:focus-visible{outline:3px solid #d0603a;outline-offset:2px}
+#dina .mine{position:sticky;top:16px;border-radius:22px;padding:clamp(20px,3.5vw,28px);background:linear-gradient(160deg,#f8f1ea,#faf1e9 60%,#f5efe8);color:#3b2a2a;box-shadow:0 20px 44px -26px rgba(92,58,63,.45)}
+#dina .mine h3{font:400 25px/1.15 "Yeseva One",Georgia,serif;color:#5c3a3f;margin:0 0 2px}
+#dina .mine .k{margin:0 0 12px;font-size:14px;color:#7a6660}
+#dina .rows{list-style:none;margin:0;padding:0}
+#dina .rows li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed rgba(92,58,63,.18);align-items:baseline}
+#dina .rows li:last-child{border-bottom:0}
+#dina .rows time{font-weight:700;font-size:14.5px;color:var(--d);white-space:nowrap}
+#dina .rows span{font-size:15.5px}
+#dina .rows .e{color:#7a6660;font-size:15px}
+#dina .line{margin:14px 0 0;text-align:center;font:400 18px/1.3 "Yeseva One",Georgia,serif;color:#5c3a3f}
+#dina .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#dina .msg{text-align:left}
+#dina .care{margin-top:6px;border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,#f8f1ea,#faf1e9);color:#4a3a36;font-size:14.5px}
+#dina .care p{margin:0 0 6px}
+@media(max-width:760px){#dina .dg{grid-template-columns:minmax(0,1fr)}#dina .mine{position:static}}
+@media print{#dina{display:none!important}
+ body.pd>*:not(main),body.pd main>*:not(#dina),body.pd #dina>*:not(.dg),body.pd #dina .bands{display:none!important}
+ body.pd #dina{display:block!important}body.pd #dina .dg{display:block}body.pd #dina .mine{box-shadow:none;border:2px solid #5c3a3f}body.pd #dina .acts,body.pd #dina .msg{display:none!important}}
+
+.pcs{max-width:var(--pcw,820px);margin:22px auto 0;padding:0 max(4vw,14px)}
+.pcs .pc{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3.4vw,26px) clamp(20px,4vw,30px);background:#5c3a3f;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+.pcs .pc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 20%,rgba(215,170,140,.22),transparent 45%),radial-gradient(circle at 8% 110%,rgba(240,220,200,.12),transparent 45%);pointer-events:none}
+.pcs .pc>*{position:relative}
+.pcs .lbl{display:inline-block;font:700 13px "Nunito Sans",sans-serif;color:#5c3a3f;background:#fce6da;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.pcs h2{font:400 clamp(30px,5vw,40px)/1 "Yeseva One",Georgia,serif;margin:0;color:#fff}
+.pcs .st{font:700 15px "Nunito Sans",sans-serif;color:#ecd3c2;margin:4px 0 8px}
+.pcs p.d{margin:0;font-size:15.5px;line-height:1.55;color:#f3e9e1;max-width:52ch}
+.pcs .els{display:grid;gap:6px;min-width:190px}
+.pcs .els span{display:flex;align-items:center;gap:8px;font:600 14px "Nunito Sans","Noto Sans Devanagari",sans-serif;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px 4px 6px;white-space:nowrap}
+.pcs .els i{width:14px;height:14px;border-radius:50%;flex:none}
+@media(max-width:640px){.pcs .pc{grid-template-columns:minmax(0,1fr)}.pcs .els{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}.pcs .els span{white-space:normal}}
+
+@media print{.pcs{display:none!important}}
+
+/* PLAYFUL LAYER: warm ivory base, earthy jewel accents, hand-drawn art, a handwritten accent. */
+:root{--bg:light-dark(#fff8ef,#1e1817)}
+header.top.fun{background:#fbeedb!important;background-image:radial-gradient(#f0d3a8 1.2px,transparent 1.4px)!important;background-size:22px 22px!important;position:relative;padding-bottom:58px!important}
+header.top.fun h1{color:#5c3a3f}
+.hd2{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center}
+.hand{font:600 24px/1 "Caveat",cursive;color:#d0603a;margin:0 0 4px;transform:rotate(-2deg);display:inline-block}
+.art{width:100%;max-width:290px;justify-self:center;filter:drop-shadow(0 14px 22px rgba(181,128,46,.25));overflow:visible}
+.art .spin{transform-origin:150px 150px;animation:fspin 60s linear infinite}
+.art .drift{animation:drift 7s ease-in-out infinite}.art .drift:nth-of-type(2n){animation-duration:9s;animation-delay:-3s}
+.art .glow{transform-origin:150px 150px;animation:glow 5s ease-in-out infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-10px) rotate(12deg)}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:40px;display:block}
+.fstripe{position:relative;overflow:hidden}
+.fstripe::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#6a55a0 0 20%,#3f86a0 20% 40%,#d0603a 40% 60%,#2e8077 60% 80%,#b5802e 80%);z-index:2}
+.btn.main,.btn.solid{background:#d0603a!important;border-color:#d0603a!important;color:#fff!important}
+.pcs .pc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(243,178,63,.35)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;top:-12px;left:var(--x);width:9px;height:9px;border-radius:50%;background:var(--c);opacity:0;animation:fall 2.6s ease-out var(--dl) forwards}
+.confetti i:nth-child(3n){border-radius:2px}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(260px) rotate(200deg)}}
+@media(max-width:640px){.hd2{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.art .spin,.art .drift,.art .glow{animation:none}.confetti{display:none}}
+.wrap{margin-top:26px!important}header.top.fun .in{max-width:760px}
+.card{border:1.5px solid #f0dfc4}.opt{background:#fff8ef;border-color:#f0dfc4}.opt:hover{transform:translateY(-2px)}
+.opt b{background:#f3b23f!important;color:#fff!important}.opt.sel b{background:#d0603a!important}
+.bar i{background:linear-gradient(90deg,#6a55a0,#3f86a0,#2e8077,#b5802e,#d0603a)!important}
+.kicker{font:600 24px/1 "Caveat",cursive!important;color:#d0603a!important;transform:rotate(-2deg);display:inline-block}
+.rhead svg{filter:drop-shadow(0 8px 14px rgba(0,0,0,.12))}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="vata" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e4f0f4"/><path d="M12 26c10-6 22 6 32-2 4-3 2-9-3-8M14 36c12-5 22 5 34-1M18 45c8-3 14 3 22 0 4-2 3-7-1-6" fill="none" stroke="#3f86a0" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="pitta" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fbe3e3"/><path d="M32 10c4 10 14 14 14 28a14 14 0 0 1-28 0c0-7 4-11 7-14 0 6 3 8 5 8-2-8 0-15 2-22z" fill="#d0603a"/><path d="M32 34c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z" fill="#f3b23f"/></symbol>
+  <symbol id="kapha" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e6f0e2"/><ellipse cx="32" cy="44" rx="18" ry="7" fill="#9cc79a"/><path d="M32 12c6 9 12 15 12 22a12 12 0 0 1-24 0c0-7 6-13 12-22z" fill="#4f8a5a"/><path d="M27 31a6 6 0 0 0 3 7" fill="none" stroke="#e6f0e2" stroke-width="2.5" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<header class="top fun">
+ <div class="in hd2">
+<div class="hcol">
+  <div>
+   <p class="hand">discover your nature</p>
+ <h1>What's your dosha?</h1>
+   <p>Twelve quick questions about how you eat, sleep, move and feel. Pick the answer that has been true for you most of your life, not just this week.</p>
+  </div>
+ </div>
+<svg class="art" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="140" fill="#fff4e2"/><g class="spin"><circle cx="150" cy="150" r="108" fill="none" stroke="#e3c59a" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="282.0" cy="150.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="274.0" cy="195.1" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="251.1" cy="234.8" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="216.0" cy="264.3" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="172.9" cy="280.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="127.1" cy="280.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="84.0" cy="264.3" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="48.9" cy="234.8" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="26.0" cy="195.1" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="18.0" cy="150.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="26.0" cy="104.9" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="48.9" cy="65.2" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="84.0" cy="35.7" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="127.1" cy="20.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="172.9" cy="20.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="216.0" cy="35.7" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="251.1" cy="65.2" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="274.0" cy="104.9" r="2.6" fill="#e3a53a" opacity=".7"/></g><g class="glow"><ellipse cx="150" cy="116" rx="12" ry="34" fill="#d9867e" opacity=".92" transform="rotate(0.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#f3b23f" opacity=".92" transform="rotate(30.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#d9867e" opacity=".92" transform="rotate(60.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#f3b23f" opacity=".92" transform="rotate(90.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#d9867e" opacity=".92" transform="rotate(120.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#f3b23f" opacity=".92" transform="rotate(150.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#d9867e" opacity=".92" transform="rotate(180.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#f3b23f" opacity=".92" transform="rotate(210.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#d9867e" opacity=".92" transform="rotate(240.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#f3b23f" opacity=".92" transform="rotate(270.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#d9867e" opacity=".92" transform="rotate(300.0 150 150)"/><ellipse cx="150" cy="116" rx="12" ry="34" fill="#f3b23f" opacity=".92" transform="rotate(330.0 150 150)"/></g><circle cx="150" cy="150" r="22" fill="#5c3a3f"/><circle cx="150" cy="150" r="9" fill="#f3b23f"/><circle cx="150.0" cy="42.0" r="31" fill="#e4f0f4" stroke="#3f86a0" stroke-width="2"/><use href="#vata" x="126.0" y="18.0" width="48" height="48"/><circle cx="243.5" cy="204.0" r="31" fill="#fce6da" stroke="#d0603a" stroke-width="2"/><use href="#pitta" x="219.5" y="180.0" width="48" height="48"/><circle cx="56.5" cy="204.0" r="31" fill="#e6f0e2" stroke="#4f8a5a" stroke-width="2"/><use href="#kapha" x="32.5" y="180.0" width="48" height="48"/></svg>
+</div>
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 40 300 0 450 18 S750 38 900 16 S1100 2 1200 20 V40 H0Z" fill="#fff8ef"/></svg>
+</header>
+
+<main class="wrap">
+ <section class="card quiz fstripe" id="quiz" aria-live="polite">
+  <div class="prog"><span id="count">Question 1 of 12</span><span id="pct">0%</span></div>
+  <div class="bar"><i id="fill" style="width:0%"></i></div>
+  <h2 id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="nav">
+   <button class="btn" id="back" type="button">Back</button>
+   <button class="btn solid" id="next" type="button" disabled>Next</button>
+  </div>
+  <p class="note screen">Just for fun and self-reflection. It isn't a medical assessment.</p>
+ </section>
+
+ <section class="card res fstripe" id="res"><div class="confetti" aria-hidden="true"><i style="--x:6%;--dl:0s;--c:#f3b23f"></i><i style="--x:14%;--dl:0.2s;--c:#d9867e"></i><i style="--x:24%;--dl:0.1s;--c:#2e8077"></i><i style="--x:35%;--dl:0.35s;--c:#6a55a0"></i><i style="--x:47%;--dl:0.05s;--c:#d0603a"></i><i style="--x:58%;--dl:0.25s;--c:#3f86a0"></i><i style="--x:68%;--dl:0.15s;--c:#b5802e"></i><i style="--x:78%;--dl:0.3s;--c:#f3b23f"></i><i style="--x:88%;--dl:0.1s;--c:#d9867e"></i><i style="--x:95%;--dl:0.4s;--c:#2e8077"></i></div>
+  <div class="rhead">
+   <svg id="ricon"><use href="#vata"/></svg>
+   <div><p class="kicker">Your dosha is</p><p class="rname" id="rname"></p><p class="elem" id="relem"></p></div>
+  </div>
+  <p class="lede" id="rlede"></p>
+  <div class="mix" id="mix"></div>
+  <div class="cols">
+   <div><h3>You might notice</h3><ul id="traits"></ul></div>
+   <div><h3>Everyday ways to feel balanced</h3><ul id="tips"></ul></div>
+  </div>
+  <p class="quote">Life is simple; why complicate?</p>
+  <p class="sign">With warmth, Dr. Monika Chugh · Mindful Seeker</p>
+  <p class="note">Just for fun and self-reflection. It isn't a medical assessment. For a full picture, see an Ayurvedic practitioner.</p>
+  <div class="actions">
+   <button class="btn solid" id="print" type="button">Print my card</button>
+   <button class="btn" id="copy" type="button">Copy my results</button>
+   <button class="btn" id="again" type="button">Take it again</button>
+  </div>
+  <p class="msg" id="msg"></p>
+ </section>
+ <section id="dina" hidden aria-live="polite">
+  <div class="dh">
+   <h2>Your Dinacharya</h2>
+   <p class="sub" id="dsub">A daily routine for your dosha</p>
+   <p>Dinacharya means "daily routine" in Ayurveda: living in rhythm with the sun and with nature's clock. I've started your routine with rituals that suit your dosha. Tick or untick anything, set your own times, and your routine will build on the card.</p>
+  </div>
+  <div class="dg">
+   <div class="bands" id="dbands"></div>
+   <aside class="mine">
+    <h3>My Dinacharya</h3>
+    <p class="k" id="dk">My daily rhythm, one ritual at a time</p>
+    <ol class="rows" id="drows"></ol>
+    <p class="line">Life is simple; why complicate?</p>
+    <div class="acts">
+     <button class="btn solid" id="dcopy" type="button">Copy my routine</button>
+     <button class="btn" id="dprint" type="button">Print my routine</button>
+    </div>
+    <p class="msg" id="dmsg"></p>
+   </aside>
+  </div>
+  <div class="care"><p>Pick two or three rituals to start, and add more only when they feel easy. A routine you enjoy will last longer than a perfect one.</p><p>This is a general wellness guide, not medical advice. If you have a health condition, are pregnant, or take medication, check with your doctor or an Ayurvedic practitioner before changing your routine.</p></div>
+ </section>
+</main>
+<aside class="pcs" style="--pcw:760px" aria-label="Coming soon: Pañcha"><div class="pc">
+ <div>
+  <span class="lbl">Coming soon · my next book</span>
+  <h2>Pañcha</h2>
+  <p class="st">Five Elements | One Breath</p>
+  <p class="d">A book of short poems shaped by Ayurveda and the five great elements: space, air, fire, water and earth. Twenty-five poems, five for each element, written from the heart long before I knew the elements were already living inside them.</p>
+ </div>
+ <div class="els" aria-hidden="true">
+  <span><i style="background:#b9a8e0"></i>Akasha · Khamoshi</span>
+  <span><i style="background:#9cc9da"></i>Vayu · Saans</span>
+  <span><i style="background:#f0a070"></i>Agni · Chingari</span>
+  <span><i style="background:#8fc9bd"></i>Jala · Behta Paani</span>
+  <span><i style="background:#d9a05a"></i>Prithvi · Mitti</span>
+ </div>
+</div></aside>
+
+<script>
+{
+const Q=[
+ ["Your natural body frame is…",["Slim and light; I find it hard to gain weight","Medium and athletic","Sturdy and solid; I gain weight easily"]],
+ ["Your skin tends to be…",["Dry, and cool to the touch","Warm, sensitive, and quick to flush","Smooth, soft, and a little oily"]],
+ ["Your appetite is…",["All over the place; sometimes I forget to eat","Strong; I get hangry if I skip a meal","Steady; I can skip a meal without fuss"]],
+ ["Your sleep is usually…",["Light; I wake up easily","Sound, but not too long","Deep and long; I love to sleep in"]],
+ ["When life gets stressful, you…",["Worry and overthink","Get irritable and impatient","Withdraw and keep to myself"]],
+ ["The weather you like least is…",["Cold, dry and windy","Hot and sunny","Cold and damp"]],
+ ["When you talk, you…",["Talk fast and jump between ideas","Are sharp, clear and to the point","Speak slowly and calmly"]],
+ ["Your energy through the day comes…",["In bursts, then I crash","Focused and driven","Steady and unhurried"]],
+ ["Your memory works like this:",["Quick to learn, quick to forget","Sharp and precise","Slow to learn, but I never forget"]],
+ ["A free Sunday looks like…",["Trying something new and spontaneous","Ticking off a project or goal","Staying cosy at home with my people"]],
+ ["Your hair is mostly…",["Dry, thin or frizzy","Fine, and greyed or thinned early","Thick, wavy and lustrous"]],
+ ["When you make decisions, you…",["Change your mind often","Decide quickly and firmly","Take your time and stay put"]]
+];
+const D={
+ V:{name:"Vata",sym:"vata",col:"var(--v)",elem:"Air + Space · the Breeze",
+  lede:"You are creative, curious and quick, full of ideas and movement. Like the wind, you bring fresh energy wherever you go. You thrive on warmth, rhythm and a little grounding.",
+  traits:["Lots of ideas and a love of change","Cold hands and feet, dry skin","Energy that comes in waves","A busy mind at bedtime"],
+  tips:["Keep a steady rhythm: meals and bedtime at the same times","Choose warm, cooked, slightly oily meals like soups and stews","Try abhyanga: a warm sesame-oil self-massage before your shower","Sip warm water or ginger tea through the day","Slow, grounding yoga and long exhales calm the breeze"]},
+ P:{name:"Pitta",sym:"pitta",col:"var(--p)",elem:"Fire + Water · the Flame",
+  lede:"You are focused, warm-hearted and determined, a natural leader who gets things done. Like a flame, you light the way. You thrive on cooling, play and permission to slow down.",
+  traits:["A strong appetite and sharp focus","Feeling the heat more than others","High standards for yourself","Impatience when things run late"],
+  tips:["Never skip meals, and keep cooling snacks nearby","Favour cooling foods: cucumber, coconut, mint and sweet fruit","Avoid the midday sun and cool off with an evening walk","Make time for play that has no goal at all","Try a long, slow exhale whenever you feel the heat rising"]},
+ K:{name:"Kapha",sym:"kapha",col:"var(--k)",elem:"Earth + Water · the Stone",
+  lede:"You are calm, loyal and nurturing, the steady heart people lean on. Like the earth, you hold everyone together. You thrive on movement, lightness and a spark of something new.",
+  traits:["Steady energy and great stamina","Deep sleep and a love of comfort","Patience and a forgiving nature","Feeling sluggish when routines get too cosy"],
+  tips:["Move first thing in the morning, even a brisk 10-minute walk","Rise early, ideally before sunrise","Choose lighter, warm meals with ginger, black pepper and cumin","Try something new each week: a route, a recipe, a class","Lively music and dry brushing help wake up the body"]}
+};
+const keys=["V","P","K"],letters=["A","B","C"];
+let i=0,ans=Array(Q.length).fill(null),order=Q.map(()=>[0,1,2].sort(()=>Math.random()-.5));
+const $=id=>document.getElementById(id);
+const render=()=>{
+ const [q,o]=Q[i];
+ $("count").textContent=`Question ${i+1} of ${Q.length}`;
+ const done=ans.filter(a=>a!==null).length,p=Math.round(done/Q.length*100);
+ $("pct").textContent=p+"%";$("fill").style.width=p+"%";
+ $("q").textContent=q;
+ $("opts").innerHTML=order[i].map((k,n)=>`<button type="button" class="opt${ans[i]===k?" sel":""}" data-k="${k}"><b>${letters[n]}</b><span>${o[k]}</span></button>`).join("");
+ $("back").disabled=i===0;
+ $("next").disabled=ans[i]===null;
+ $("next").textContent=i===Q.length-1?"See my dosha":"Next";
+};
+$("opts").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b)return;
+ ans[i]=+b.dataset.k;render();
+ setTimeout(()=>{if(i<Q.length-1){i++;render();}},260);
+});
+$("back").addEventListener("click",()=>{if(i>0){i--;render();}});
+$("next").addEventListener("click",()=>{if(ans[i]===null)return;if(i<Q.length-1){i++;render();}else show();});
+let summary="";
+const show=()=>{
+ const c=[0,0,0];ans.forEach(a=>c[a]++);
+ const rank=[0,1,2].sort((a,b)=>c[b]-c[a]);
+ const top=D[keys[rank[0]]],sec=D[keys[rank[1]]];
+ const dual=c[rank[0]]-c[rank[1]]<=1;
+ $("rname").textContent=dual?`${top.name}-${sec.name}`:top.name;
+ $("relem").textContent=dual?`${top.elem.split(" · ")[1]}, with a touch of ${sec.elem.split(" · ")[1].replace("the ","")}`:top.elem;
+ $("ricon").innerHTML=`<use href="#${top.sym}"/>`;
+ $("rlede").textContent=top.lede+(dual?` You also carry a lot of ${sec.name}, so the ${sec.name} tips may speak to you too.`:"");
+ $("mix").innerHTML=[0,1,2].map(n=>{const pc=Math.round(c[n]/Q.length*100);return `<div class="mrow"><span>${D[keys[n]].name}</span><span class="t"><i style="width:${pc}%;background:${D[keys[n]].col}"></i></span><span>${pc}%</span></div>`}).join("");
+ $("traits").innerHTML=top.traits.map(t=>`<li>${t}</li>`).join("");
+ const tips=dual?[...top.tips.slice(0,4),sec.tips[0]]:top.tips;
+ $("tips").innerHTML=tips.map(t=>`<li>${t}</li>`).join("");
+ summary=`My dosha: ${$("rname").textContent} (${$("relem").textContent})\n`+[0,1,2].map(n=>`${D[keys[n]].name} ${Math.round(c[n]/Q.length*100)}%`).join(" · ")+"\n\nEveryday ways to feel balanced:\n"+tips.map(t=>"• "+t).join("\n")+"\n\nFrom Dr. Monika Chugh · Mindful Seeker";
+ $("quiz").style.display="none";$("res").classList.add("on");$("res").querySelectorAll(".confetti i").forEach(c=>{c.style.animation="none";c.offsetWidth;c.style.animation=""});$("msg").textContent="";
+ if(window.dinaFor)window.dinaFor(keys[rank[0]],$("rname").textContent);
+ $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+};
+$("print").addEventListener("click",()=>{try{window.print();$("msg").textContent="If no print window opened, use your browser's Print menu.";}catch(e){$("msg").textContent="Printing isn't available here. Use your browser's Print menu.";}});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);$("msg").textContent="Copied. Paste it anywhere you like.";}catch(e){$("msg").textContent="Copy isn't available here.";}});
+$("again").addEventListener("click",()=>{i=0;ans=Array(Q.length).fill(null);order=Q.map(()=>[0,1,2].sort(()=>Math.random()-.5));$("res").classList.remove("on");$("quiz").style.display="";render();window.scrollTo(0,0);});
+render();
+}
+</script>
+<script>
+{
+const B=[
+ {n:"Morning",t:"6 to 10 am · Kapha time",w:"#f7ebd3",d:"#b5802e",why:"The morning is steady and a little heavy. Rise early and get moving to feel light all day.",
+  it:[["wake","Rise with the sun","Wake around sunrise, when the air feels fresh and light.","06:00"],
+      ["tongue","Tongue scraping","Scrape your tongue lightly to start the day fresh.","06:10"],
+      ["water","Warm water","Sip a glass of warm water to wake up digestion.","06:15"],
+      ["oil","Abhyanga","A warm oil self-massage before your shower.","06:30"],
+      ["move","Move your body","Yoga, a brisk walk or easy stretching.","07:00"],
+      ["breath","Breath and stillness","A few minutes of pranayama or sitting in stillness.","07:30"],
+      ["bfast","A warm breakfast","Something warm, simple and nourishing.","08:00"]]},
+ {n:"Midday",t:"10 am to 2 pm · Pitta time",w:"#fce6da",d:"#d0603a",why:"The sun is high and digestion is at its strongest. This is the best time for your main meal and focused work.",
+  it:[["focus","Focused work","Save your most demanding tasks for this bright window.","10:00"],
+      ["lunch","Your main meal","Make lunch your biggest meal of the day, eaten calmly.","12:30"],
+      ["walk","A short walk","An easy hundred steps after eating helps digestion.","13:15"]]},
+ {n:"Afternoon",t:"2 to 6 pm · Vata time",w:"#e4f0f4",d:"#3f86a0",why:"Air and movement rise. Energy can scatter, so ground yourself and make room for creativity.",
+  it:[["pause","An afternoon break","Warm tea and a few slow breaths when your energy dips.","15:30"],
+      ["create","Creative time or play","Write, paint, play music or do something just for fun.","16:00"]]},
+ {n:"Evening and night",t:"6 pm onward · Kapha, then Pitta",w:"#eee9f7",d:"#6a55a0",why:"Slow down as the light fades. Eat lighter, soften your senses and prepare for deep rest.",
+  it:[["dinner","A light, early dinner","Eat lighter, a few hours before bed.","18:30"],
+      ["screens","Screens off","Let your eyes and mind wind down.","20:30"],
+      ["wind","Wind-down ritual","Warm milk with a pinch of nutmeg, a foot rub or a few lines in a journal.","21:00"],
+      ["sleep","Sleep","Aim to be asleep by around 10 pm.","22:00"]]}
+];
+const BASE=["wake","water","move","lunch","dinner","sleep"];
+const FOR={
+ V:{name:"Vata",on:["oil","breath","bfast","pause","wind"],t:{}},
+ P:{name:"Pitta",on:["breath","walk","create","screens"],t:{}},
+ K:{name:"Kapha",on:["tongue","focus","walk","create"],t:{wake:"05:45",move:"06:15"}}
+};
+const $=id=>document.getElementById(id);
+const all=B.flatMap(b=>b.it.map(x=>({id:x[0],n:x[1],d:x[2],t:x[3],col:b.d})));
+let st={},rec=[];
+const fmt=t=>{let[h,m]=t.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`};
+const mine=()=>all.filter(x=>st[x.id].on).sort((a,b)=>st[a.id].t.localeCompare(st[b.id].t));
+const build=(name)=>{
+ $("dbands").innerHTML=B.map(b=>`<section class="band" style="--w:${b.w};--d:${b.d}">
+  <div class="h"><h3>${b.n}</h3><span class="t">${b.t}</span></div><p class="why">${b.why}</p>
+  ${b.it.map(x=>`<label class="item" id="dit-${x[0]}"><input type="checkbox" data-id="${x[0]}"><div><b>${x[1]}${rec.includes(x[0])?`<em class="tag" style="font-style:normal">for ${name}</em>`:""}</b><span>${x[2]}</span></div><input type="time" data-t="${x[0]}" aria-label="Time for ${x[1]}"></label>`).join("")}
+ </section>`).join("");
+};
+const render=()=>{
+ all.forEach(x=>{const c=document.querySelector(`#dina [data-id="${x.id}"]`),t=document.querySelector(`#dina [data-t="${x.id}"]`);c.checked=st[x.id].on;t.value=st[x.id].t;$("dit-"+x.id).classList.toggle("off",!st[x.id].on);});
+ const m=mine();
+ $("drows").innerHTML=m.length?m.map(x=>`<li style="--d:${x.col}"><time>${fmt(st[x.id].t)}</time><span>${x.n}</span></li>`).join(""):'<li><time></time><span class="e">Tick a ritual to begin your routine.</span></li>';
+};
+window.dinaFor=(k,label)=>{
+ const f=FOR[k]||FOR.V;rec=f.on;
+ st={};all.forEach(x=>st[x.id]={on:BASE.includes(x.id)||f.on.includes(x.id),t:f.t[x.id]||x.t});
+ $("dsub").textContent=`A daily routine for ${label}`;
+ $("dk").textContent=`My daily rhythm · ${label}`;
+ build(f.name);render();$("dmsg").textContent="";$("dina").hidden=false;
+};
+$("dbands").addEventListener("change",e=>{const id=e.target.dataset.id,tid=e.target.dataset.t;
+ if(id){st[id].on=e.target.checked;}else if(tid&&e.target.value){st[tid].t=e.target.value;st[tid].on=true;}render();});
+$("dcopy").addEventListener("click",async()=>{const m=mine();if(!m.length){$("dmsg").textContent="Tick a ritual or two first.";return;}
+ const t=$("dk").textContent.replace("My daily rhythm · ","My Dinacharya · ")+"\n\n"+m.map(x=>`${fmt(st[x.id].t)}  ${x.n}`).join("\n")+"\n\nLife is simple; why complicate?\nDr. Monika Chugh · Mindful Seeker";
+ try{await navigator.clipboard.writeText(t);$("dmsg").textContent="Copied. Put it somewhere you'll see it each morning.";}catch(e){$("dmsg").textContent="Copy isn't available here.";}});
+$("dprint").addEventListener("click",()=>{document.body.classList.add("pd");try{window.print();$("dmsg").textContent="If no print window opened, use your browser's Print menu.";}catch(e){$("dmsg").textContent="Printing isn't available here. Use your browser's Print menu.";}setTimeout(()=>document.body.classList.remove("pd"),800);});
+$("again").addEventListener("click",()=>{$("dina").hidden=true;});
+}
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "/my-story/page": "app/my-story/page.js",
-  "/page": "app/page.js",
-  "/press-room/page": "app/press-room/page.js"
+  "/little-pauses/page": "app/little-pauses/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/api/kit/dosha-quiz/route": "app/api/kit/dosha-quiz/route.js"
 }
