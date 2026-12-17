@@ -1,5 +1,5 @@
 import './globals.css';
-import KitFormPopup from '../components/KitFormPopup';
+import MindfulnessPopup from '../components/MindfulnessPopup';
 
 export const metadata = {
   title: 'Monika Chugh — Official Website',
@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
-        <KitFormPopup />
+        <MindfulnessPopup />
       </body>
     </html>
   );

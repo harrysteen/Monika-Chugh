@@ -11,10 +11,10 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
-    "/little-pauses/page": [
+    "/mindfulness-challenge-confirmed/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/little-pauses/page.js"
+      "static/chunks/app/mindfulness-challenge-confirmed/page.js"
     ]
   }
 }

@@ -1,15 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { KIT_FORMS, kitSubscribe } from './kitSubscribe';
 
 // Popup for the "What's your dosha?" card on the Little Pauses page. The visitor enters
-// their email and the browser sends it straight to the Kit form "Dosha Quiz", the same way
-// Kit's own embedded forms do (Kit blocks these requests when they come from a server).
-// Kit then emails a "confirm your subscription" button, and after confirming Kit sends them
-// to /little-pauses/dosha-quiz-confirmed (set in Kit > Dosha Quiz > Settings > Incentive),
-// which links to the quiz. The form id is public: every Kit embed shows it.
-const KIT_FORM_ID = '10313389';
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// their email and it is sent to the Kit form "Dosha Quiz". Kit emails a "confirm your
+// subscription" button, and after confirming Kit sends them to
+// /little-pauses/dosha-quiz-confirmed (set in Kit), which links to the quiz.
 
 export default function DoshaQuizPopup({ open, onClose }) {
   const [email, setEmail] = useState('');
@@ -51,26 +48,10 @@ export default function DoshaQuizPopup({ open, onClose }) {
         setStatus('done');
         return;
       }
-      const address = email.trim();
-      if (!EMAIL_RE.test(address)) throw new Error('Please enter a valid email address.');
-      const res = await fetch(`https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new URLSearchParams({ email_address: address, referrer: window.location.href })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.status !== 'success') {
-        const message = data?.errors?.messages?.[0];
-        throw new Error(
-          message && /email/i.test(message)
-            ? 'Please enter a valid email address.'
-            : 'Sorry, something went wrong. Please try again in a moment.'
-        );
-      }
+      await kitSubscribe(KIT_FORMS.doshaQuiz, email);
       setStatus('done');
     } catch (err) {
-      // fetch() itself fails with a TypeError when the visitor is offline or Kit can't be reached
-      setError(err instanceof TypeError ? 'Sorry, something went wrong. Please try again in a moment.' : err.message);
+      setError(err.message);
       setStatus('error');
     }
   };
