@@ -10,9 +10,11 @@ import { KIT_FORMS, kitSubscribe } from './kitSubscribe';
 // after confirming Kit sends them to /mindfulness-challenge-confirmed (set in Kit), where
 // they download the PDF.
 
-const STORAGE_KEY = 'mindfulness_popup_dismissed_at';
-const HIDE_FOR_MS = 15 * 24 * 60 * 60 * 1000; // after closing or signing up, show again in 15 days
-const SHOW_AFTER_MS = 8000; // wait 8 seconds on the site before showing it
+// The popup shows 4 seconds after every page load (refreshing shows it again). Only people
+// who have signed up stop seeing it, for 15 days, on that browser.
+const STORAGE_KEY = 'mindfulness_signed_up_at';
+const HIDE_FOR_MS = 15 * 24 * 60 * 60 * 1000;
+const SHOW_AFTER_MS = 4000;
 
 // ?challenge=mindfulness in the address opens the popup at once (see the effect below)
 const OPEN_PARAM = 'challenge';
@@ -21,13 +23,13 @@ const OPEN_VALUE = 'mindfulness';
 // Pages where the popup never appears
 const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed', '/little-pauses/dosha-quiz-confirmed'];
 
-const rememberDismissed = () => {
+const rememberSignedUp = () => {
   try {
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
   } catch {}
 };
 
-const recentlyDismissed = () => {
+const recentlySignedUp = () => {
   try {
     const at = Number(localStorage.getItem(STORAGE_KEY));
     return at > 0 && Date.now() - at < HIDE_FOR_MS;
@@ -48,25 +50,24 @@ export default function MindfulnessPopup() {
 
   const skip = SKIP_PATHS.some((p) => pathname.startsWith(p));
 
-  // Show once, a few seconds after arriving, unless closed or signed up recently.
+  // Show a few seconds after the page loads, unless they signed up recently.
   // Links from YouTube etc. (www.monikachugh.com/free-mindfulness-challenge, which goes to
-  // /?challenge=mindfulness) open it straight away, even if it was closed before.
+  // /?challenge=mindfulness) open it straight away, even for people who signed up.
   useEffect(() => {
     if (skip) return;
     if (new URLSearchParams(window.location.search).get(OPEN_PARAM) === OPEN_VALUE) {
       setOpen(true);
       return;
     }
-    if (recentlyDismissed()) return;
+    if (recentlySignedUp()) return;
     const timer = setTimeout(() => {
       // Don't cover another popup that is already open (e.g. the dosha quiz)
       if (!document.querySelector('[role="dialog"][aria-modal="true"]')) setOpen(true);
     }, SHOW_AFTER_MS);
     return () => clearTimeout(timer);
-  }, [skip]);
+  }, [skip, pathname]);
 
   const close = useCallback(() => {
-    rememberDismissed();
     setOpen(false);
     // Drop ?challenge=mindfulness from the address so a reload doesn't open it again
     const url = new URL(window.location.href);
@@ -110,7 +111,7 @@ export default function MindfulnessPopup() {
     setError('');
     try {
       await kitSubscribe(KIT_FORMS.mindfulnessChallenge, email);
-      rememberDismissed();
+      rememberSignedUp();
       setStep('done');
     } catch (err) {
       setError(err.message);

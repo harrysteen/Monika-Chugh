@@ -1,5 +1,5 @@
 {
+  "/free-mindfulness-challenge/route": "app/free-mindfulness-challenge/route.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/free-mindfulness-challenge/page": "app/free-mindfulness-challenge/page.js",
   "/page": "app/page.js"
 }
