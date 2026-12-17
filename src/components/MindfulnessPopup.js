@@ -14,6 +14,10 @@ const STORAGE_KEY = 'mindfulness_popup_dismissed_at';
 const HIDE_FOR_MS = 15 * 24 * 60 * 60 * 1000; // after closing or signing up, show again in 15 days
 const SHOW_AFTER_MS = 8000; // wait 8 seconds on the site before showing it
 
+// ?challenge=mindfulness in the address opens the popup at once (see the effect below)
+const OPEN_PARAM = 'challenge';
+const OPEN_VALUE = 'mindfulness';
+
 // Pages where the popup never appears
 const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed', '/little-pauses/dosha-quiz-confirmed'];
 
@@ -44,9 +48,16 @@ export default function MindfulnessPopup() {
 
   const skip = SKIP_PATHS.some((p) => pathname.startsWith(p));
 
-  // Show once, a few seconds after arriving, unless closed or signed up recently
+  // Show once, a few seconds after arriving, unless closed or signed up recently.
+  // Links from YouTube etc. (www.monikachugh.com/free-mindfulness-challenge, which goes to
+  // /?challenge=mindfulness) open it straight away, even if it was closed before.
   useEffect(() => {
-    if (skip || recentlyDismissed()) return;
+    if (skip) return;
+    if (new URLSearchParams(window.location.search).get(OPEN_PARAM) === OPEN_VALUE) {
+      setOpen(true);
+      return;
+    }
+    if (recentlyDismissed()) return;
     const timer = setTimeout(() => {
       // Don't cover another popup that is already open (e.g. the dosha quiz)
       if (!document.querySelector('[role="dialog"][aria-modal="true"]')) setOpen(true);
@@ -57,6 +68,12 @@ export default function MindfulnessPopup() {
   const close = useCallback(() => {
     rememberDismissed();
     setOpen(false);
+    // Drop ?challenge=mindfulness from the address so a reload doesn't open it again
+    const url = new URL(window.location.href);
+    if (url.searchParams.get(OPEN_PARAM) === OPEN_VALUE) {
+      url.searchParams.delete(OPEN_PARAM);
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    }
   }, []);
 
   // Escape closes; the page behind does not scroll while open
