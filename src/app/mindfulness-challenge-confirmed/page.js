@@ -4,8 +4,8 @@ import Footer from '../../components/Footer';
 // Kit sends people here after they click "Confirm your subscription" in the Mindfulness
 // Challenge email (Kit > 5 DAY FREE MINDFULNESS CHALLENGE > Settings > redirect URL).
 export const metadata = {
-  title: 'Subscription confirmed | Free 5-Day Mindfulness Challenge | Monika Chugh',
-  description: 'Your subscription is confirmed. Download your free 5-Day Mindfulness Challenge.',
+  title: 'Your PDF is ready | Free 5-Day Mindfulness Challenge | Monika Chugh',
+  description: 'Your free 5-Day Mindfulness Challenge PDF is ready to download.',
   robots: { index: false, follow: false }
 };
 
@@ -26,14 +26,14 @@ export default function MindfulnessConfirmedPage() {
           />
           <p className="mindful-kicker">FREE 5-DAY</p>
           <h1 className="mindful-title">MINDFULNESS CHALLENGE</h1>
-          <p className="mindful-sub">Subscription confirmed. Thank you!</p>
+          <p className="mindful-sub">Your PDF is ready!</p>
           <p className="mindful-lines">
             Five simple practices to connect with yourself.
             <br />
             Use one page each day. Keep it simple. Notice what changes.
           </p>
           <a href={PDF} className="mindful-cta" download>
-            Download Now
+            Download Your PDF
           </a>
           <p className="mindful-back">
             <a href={PDF} target="_blank" rel="noopener">
