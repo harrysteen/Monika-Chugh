@@ -1892,6 +1892,18 @@ body {
     width: 170px;
   }
 }
+.quiz-confirmed-explore {
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: #804112;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[3]!./node_modules/bootstrap/dist/css/bootstrap.min.css ***!

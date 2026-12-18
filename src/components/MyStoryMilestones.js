@@ -40,7 +40,8 @@ export default function MyStoryMilestones() {
       items: [
         {
           id: 'voice-2017',
-          image: '/images/mystory/milestones/milestone_2017_voice.png',
+          image: '/images/mystory/milestones/milestone_2017_voice_v2.webp',
+          imagePosition: 'center 12%', // keep the head inside the frame
           title: '2017 — Finding My Voice',
           text: 'A life-changing accident slowed me down and led me toward writing.'
         },
@@ -74,8 +75,8 @@ export default function MyStoryMilestones() {
       items: [
         {
           id: 'ayurveda-2025',
-          image: '/images/mystory/milestones/milestone_2025_ayurveda.png',
-          imagePosition: 'center top', // keep the head inside the frame
+          image: '/images/mystory/milestones/milestone_2025_ayurveda_v2.webp',
+          imagePosition: 'center top', // keep the "Kerala Ayurveda" sign and her face inside the frame
           title: '2025 — Ayurveda — Seeing the Whole Person',
           text: 'My curiosity about healing grew beyond medicine into mindfulness and Ayurveda.'
         },
