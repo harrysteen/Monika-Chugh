@@ -10,9 +10,11 @@ import { KIT_FORMS, kitSubscribe } from './kitSubscribe';
 // after confirming Kit sends them to /mindfulness-challenge-confirmed (set in Kit), where
 // they download the PDF.
 
-// The popup shows 4 seconds after every page load (refreshing shows it again). Only people
-// who have signed up stop seeing it, for 15 days, on that browser.
+// The popup shows once per visit, 4 seconds after the first page loads. Moving to other
+// pages from the navbar does not show it again; a new visit (new tab or browser session)
+// does. People who have signed up stop seeing it, for 15 days, on that browser.
 const STORAGE_KEY = 'mindfulness_signed_up_at';
+const SHOWN_THIS_VISIT_KEY = 'mindfulness_popup_shown';
 const HIDE_FOR_MS = 15 * 24 * 60 * 60 * 1000;
 const SHOW_AFTER_MS = 4000;
 
@@ -26,6 +28,20 @@ const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed', '/little-paus
 const rememberSignedUp = () => {
   try {
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
+  } catch {}
+};
+
+const shownThisVisit = () => {
+  try {
+    return sessionStorage.getItem(SHOWN_THIS_VISIT_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+const rememberShownThisVisit = () => {
+  try {
+    sessionStorage.setItem(SHOWN_THIS_VISIT_KEY, '1');
   } catch {}
 };
 
@@ -59,10 +75,13 @@ export default function MindfulnessPopup() {
       setOpen(true);
       return;
     }
-    if (recentlySignedUp()) return;
+    if (recentlySignedUp() || shownThisVisit()) return;
     const timer = setTimeout(() => {
       // Don't cover another popup that is already open (e.g. the dosha quiz)
-      if (!document.querySelector('[role="dialog"][aria-modal="true"]')) setOpen(true);
+      if (!document.querySelector('[role="dialog"][aria-modal="true"]')) {
+        rememberShownThisVisit();
+        setOpen(true);
+      }
     }, SHOW_AFTER_MS);
     return () => clearTimeout(timer);
   }, [skip, pathname]);
