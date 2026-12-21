@@ -63,22 +63,30 @@ export default function FifthSection({ quote }) {
           background-position: center;
           background-repeat: no-repeat;
           width: 100%;
-          max-width: 420px;
-          aspect-ratio: 400 / 485;
+          max-width: 520px;
+          aspect-ratio: 400 / 375;
           border-radius: 4px;
-          padding: 24px 20px 36px 20px;
+          padding: 0;
         }
 
+        /* Mobile: photos sit on the left of the background, so the quote
+           fills the right-hand column of the paper (top 92% = card, rest = seal overhang) */
         .quote-content {
-          max-width: 310px;
-          width: 100%;
+          position: absolute;
+          top: 0;
+          bottom: 8%;
+          left: 38%;
+          right: 3%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
           z-index: 2;
-          transform: translateY(-8px);
         }
 
         .quote-header {
           font-family: 'Italianno', cursive;
-          font-size: clamp(24px, 5.5vw, 28px);
+          font-size: clamp(20px, 6vw, 28px);
           color: #A44E0E;
           font-weight: 400;
           line-height: 1.1;
@@ -100,9 +108,9 @@ export default function FifthSection({ quote }) {
 
         .quote-body {
           font-family: 'Larken-Light', 'Larken-Thin', 'Larken', 'Lora', serif;
-          font-size: clamp(12.5px, 3.2vw, 14.5px);
+          font-size: clamp(11px, 3.3vw, 15px);
           color: #422207;
-          line-height: 1.55;
+          line-height: 1.5;
           font-weight: 300;
           margin-bottom: 8px;
         }
@@ -125,7 +133,7 @@ export default function FifthSection({ quote }) {
 
         .quote-author {
           font-family: 'Italianno', cursive;
-          font-size: clamp(20px, 4.5vw, 25px);
+          font-size: clamp(18px, 5vw, 25px);
           color: #422207;
           font-weight: 400;
           line-height: 1;
@@ -140,7 +148,10 @@ export default function FifthSection({ quote }) {
           }
 
           .quote-content {
+            position: static;
+            display: block;
             max-width: 400px;
+            width: 100%;
             transform: translateY(-10px);
           }
 

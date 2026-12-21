@@ -11,6 +11,38 @@ export default function SecondSection() {
         >
           <div className="d-flex flex-column flex-lg-row align-items-center justify-content-center gap-4 gap-xl-5 w-100 second-section-inner">
 
+            {/* Mobile/Tablet Heading (shown above image, hidden on desktop) */}
+            <div className="text-center mb-2 d-lg-none w-100">
+              {/* Script Header: Our Etsy Collection */}
+              <span
+                className="d-block mb-1"
+                style={{
+                  fontFamily: "'Italianno', cursive",
+                  fontSize: 'clamp(24px, 2.5vw, 28px)',
+                  color: '#A44E0E',
+                  fontWeight: 400,
+                  lineHeight: '1.1'
+                }}
+              >
+                Our Etsy Collection
+              </span>
+
+              {/* Title: More than just a journal */}
+              <p role="heading" aria-level="2"
+                className="mb-0"
+                style={{
+                  fontFamily: "'Beautique Display', 'Cormorant Garamond', 'Playfair Display', serif",
+                  fontSize: 'clamp(21px, 2.2vw, 26px)',
+                  color: '#422207',
+                  fontWeight: 400,
+                  lineHeight: '1.2',
+                  letterSpacing: '0.02em'
+                }}
+              >
+                More than just a journal
+              </p>
+            </div>
+
             {/* Left Side: Lotus Whispers Framed Artwork Image */}
             <div className="second-section-img-box d-flex justify-content-center align-items-center flex-shrink-0">
               <img
@@ -31,7 +63,7 @@ export default function SecondSection() {
             <div className="second-section-text-box d-flex flex-column justify-content-center">
 
               {/* Centered Heading Block matching design with balanced spacing */}
-              <div className="text-center mb-3">
+              <div className="text-center mb-3 d-none d-lg-block">
                 {/* Script Header: Our Etsy Collection */}
                 <span
                   className="d-block mb-1"
@@ -81,9 +113,9 @@ export default function SecondSection() {
               </p>
 
               {/* Paragraph & Arrow */}
-              <div className="d-flex flex-column flex-md-row align-items-end justify-content-between gap-3 text-start">
+              <div className="d-flex flex-column flex-lg-row align-items-center align-items-lg-end justify-content-between gap-3 text-start">
                 <p
-                  className="mb-0 flex-grow-1 text-start"
+                  className="mb-0 flex-grow-1 text-start w-100"
                   style={{
                     fontFamily: "'Larken-Light', 'Larken-Thin', 'Lora', serif",
                     fontSize: 'clamp(12.5px, 1.02vw, 13.8px)',
@@ -103,7 +135,7 @@ export default function SecondSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View Lotus Whispers journal on Etsy"
-                  className="second-section-arrow-btn text-decoration-none flex-shrink-0 d-inline-flex align-items-center justify-content-center mt-2 mt-md-0 ms-auto ms-md-3"
+                  className="second-section-arrow-btn text-decoration-none flex-shrink-0 d-inline-flex align-items-center justify-content-center mx-auto mt-1 mt-lg-0 ms-lg-3 me-lg-0"
                   style={{
                     color: '#A44E0E',
                     minWidth: '40px',

@@ -41,16 +41,16 @@ export default function MyStoryMoreRoles() {
   ];
 
   return (
-    <section className="py-5 bg-cream position-relative" id="story-more-roles">
+    <section className="pt-2 pb-5 py-lg-5 bg-cream position-relative" id="story-more-roles">
       <div className="container-fluid px-3 px-md-4 px-xl-5 text-center" style={{ maxWidth: '1280px' }}>
         
         {/* Section Header */}
-        <div className="mb-5 pb-2">
+        <div className="mb-3 mb-lg-5 pb-lg-2">
           <h2 
-            className="fw-normal" 
+            className="fw-normal mb-0" 
             style={{ 
               fontFamily: "'Beautique Display', 'BeautiqueDisplay-Regular', 'Cormorant Garamond', 'Playfair Display', serif", 
-              fontSize: 'clamp(21px, 2.2vw, 26px)',
+              fontSize: 'clamp(18px, 2.2vw, 26px)',
               color: '#422207',
               letterSpacing: '0.01em',
               lineHeight: 1.25

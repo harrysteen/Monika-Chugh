@@ -28,13 +28,14 @@ export default function MyStoryTimeline() {
             className="fw-normal"
             style={{
               fontFamily: "'Beautique Display', 'BeautiqueDisplay-Regular', 'Cormorant Garamond', 'Playfair Display', serif",
-              fontSize: 'clamp(21px, 2.2vw, 26px)',
+              fontSize: 'clamp(18px, 2.2vw, 26px)',
               color: '#422207',
               letterSpacing: '0.01em',
               lineHeight: 1.25
             }}
           >
-            Before it all, there was a girl who felt<br />
+            {/* line break only on wider screens; on mobile the line wraps naturally */}
+            Before it all, there was a girl who felt<br className="d-none d-md-inline" />{' '}
             everything but said nothing
           </h2>
         </div>

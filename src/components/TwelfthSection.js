@@ -4,7 +4,7 @@ export default function TwelfthSection() {
   return (
     <section 
       id="podcast" 
-      className="position-relative overflow-hidden w-100 d-flex align-items-center podcast-section py-5 py-lg-0"
+      className="position-relative overflow-hidden w-100 d-flex align-items-end align-items-lg-center podcast-section py-5 py-lg-0"
     >
       
       {/* Full-Bleed Studio Microphone / Podcast Video Background */}
@@ -16,7 +16,7 @@ export default function TwelfthSection() {
           loop 
           muted 
           playsInline 
-          className="w-100 h-100 object-fit-cover d-block"
+          className="w-100 h-100 object-fit-cover d-block podcast-video"
         />
         {/* Subtle Warm Overlay */}
         <div 
@@ -25,7 +25,7 @@ export default function TwelfthSection() {
         />
       </div>
 
-      {/* Content Container */}
+      {/* Content Container (card sits at the bottom on mobile/tablet so the face in the video stays visible) */}
       <div className="container-fluid px-3 px-sm-4 px-md-4 px-lg-5 position-relative z-1 d-flex align-items-center h-100 w-100">
         <div className="max-w-1400 mx-auto w-100 d-flex justify-content-center justify-content-lg-start">
           
@@ -106,6 +106,17 @@ export default function TwelfthSection() {
           .podcast-section {
             height: 100vh;
             min-height: 650px;
+          }
+        }
+
+        /* Monika sits right of centre in the footage (~65% across), so on narrow
+           portrait screens shift the crop to keep her in the middle */
+        .podcast-video {
+          object-position: 68% center;
+        }
+        @media (min-width: 992px) {
+          .podcast-video {
+            object-position: center center;
           }
         }
 

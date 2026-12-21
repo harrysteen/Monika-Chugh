@@ -1,4 +1,4 @@
 {
-  "/little-pauses/dosha-quiz-confirmed/page": "app/little-pauses/dosha-quiz-confirmed/page.js",
-  "/favicon.ico/route": "app/favicon.ico/route.js"
+  "/my-story/page": "app/my-story/page.js",
+  "/page": "app/page.js"
 }

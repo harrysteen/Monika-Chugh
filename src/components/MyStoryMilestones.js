@@ -97,7 +97,7 @@ export default function MyStoryMilestones() {
       <div className="container-fluid px-3 px-md-4 px-xl-5 text-center" style={{ maxWidth: '1440px' }}>
         
         {/* Section Header */}
-        <div className="mb-5 pb-2">
+        <div className="mb-3 mb-lg-5 pb-lg-2">
           <span 
             className="d-block mb-1" 
             style={{ 
@@ -110,23 +110,23 @@ export default function MyStoryMilestones() {
             milestones along the way
           </span>
           <h2 
-            className="fw-normal mx-auto" 
+            className="fw-normal mx-auto mb-0" 
             style={{ 
               fontFamily: "'Beautique Display', 'BeautiqueDisplay-Regular', 'Cormorant Garamond', 'Playfair Display', serif", 
-              fontSize: 'clamp(21px, 2.2vw, 26px)',
+              fontSize: 'clamp(18px, 2.2vw, 26px)',
               color: '#422207',
               letterSpacing: '0.01em',
               lineHeight: 1.3,
               maxWidth: '850px'
             }}
           >
-            The moments, choices, and humble beginnings<br />
+            The moments, choices, and humble beginnings<br className="d-none d-md-inline" />{' '}
             that shaped who I am today
           </h2>
         </div>
 
         {/* 5-Column Staggered Timeline Grid (Desktop) / Scrollable Grid (Mobile) */}
-        <div className="position-relative py-3">
+        <div className="position-relative py-lg-3">
           
           <div className="row g-4 g-xl-0 justify-content-center align-items-stretch text-start">
             {milestoneColumns.map((col, colIdx) => (
@@ -140,8 +140,7 @@ export default function MyStoryMilestones() {
                 }}
               >
                 <div 
-                  className={`h-100 d-flex flex-column ${col.alignClass} px-2 px-xl-3 position-relative`}
-                  style={{ minHeight: '520px' }}
+                  className={`h-100 d-flex flex-column ${col.alignClass} px-2 px-xl-3 position-relative milestone-col`}
                 >
                   
                   {/* Vertical Divider Line to the right (except last column) */}
@@ -162,7 +161,7 @@ export default function MyStoryMilestones() {
                   {col.items.map((item, itemIdx) => (
                     <div 
                       key={item.id} 
-                      className={`milestone-card ${col.items.length > 1 && itemIdx === 0 ? 'mb-4 pb-2' : ''}`}
+                      className={`milestone-card ${col.items.length > 1 && itemIdx === 0 ? 'mb-4 pb-lg-2' : ''}`}
                     >
                       {/* Milestone Image */}
                       <div 
@@ -221,6 +220,16 @@ export default function MyStoryMilestones() {
         </div>
 
       </div>
+
+      <style jsx>{`
+        /* Mobile/tablet: cards simply stack, with the same 24px gap between every card
+           (matches the row gutter, so cards in the same column are spaced like the rest) */
+        @media (min-width: 992px) {
+          .milestone-col {
+            min-height: 520px;
+          }
+        }
+      `}</style>
     </section>
   );
 }

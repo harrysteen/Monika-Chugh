@@ -6,6 +6,7 @@ export default function FourthSection() {
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [mobileIndex, setMobileIndex] = useState(0);
 
   const books = [
     {
@@ -37,6 +38,36 @@ export default function FourthSection() {
   // Every cover is scaled so the book itself (not its SVG canvas) is exactly this tall
   const COVER_HEIGHT = 325;
   const COLUMN_WIDTH = 233;
+  const MOBILE_COVER_HEIGHT = 250;
+
+  // Renders a cover cropped to the book itself, scaled to the given height
+  const renderCover = (book, height) => {
+    const { svgW, svgH, x, y, w, h } = book.frame;
+    const scale = height / h;
+    return (
+      <div className="position-relative" style={{ width: `${w * scale}px`, height: `${height}px` }}>
+        <img
+          src={book.cover}
+          alt={book.title}
+          className="d-block position-absolute"
+          style={{ left: `${-x * scale}px`, top: `${-y * scale}px`, width: `${svgW * scale}px`, height: `${svgH * scale}px`, maxWidth: 'none' }}
+        />
+      </div>
+    );
+  };
+
+  const prevMobile = () => setMobileIndex((i) => (i === 0 ? books.length - 1 : i - 1));
+  const nextMobile = () => setMobileIndex((i) => (i === books.length - 1 ? 0 : i + 1));
+  const mobileBook = books[mobileIndex];
+
+  const arrowBtnStyle = {
+    width: '42px',
+    height: '42px',
+    border: '1px solid #A44E0E',
+    color: '#422207',
+    backgroundColor: 'transparent',
+    transition: 'all 0.3s ease'
+  };
 
   const updateScrollState = () => {
     if (scrollContainerRef.current) {
@@ -70,7 +101,7 @@ export default function FourthSection() {
       <div className="container-fluid px-3 px-md-5 px-xl-5">
         
         {/* Section Header with Top Right Navigation Buttons */}
-        <div className="position-relative mb-5 mx-auto" style={{ maxWidth: '1380px' }}>
+        <div className="position-relative mb-4 mb-md-5 mx-auto" style={{ maxWidth: '1380px' }}>
           {/* Centered Title */}
           <div className="text-center">
             <span 
@@ -101,7 +132,7 @@ export default function FourthSection() {
           </div>
 
           {/* Top Right Arrow Buttons */}
-          <div className="position-absolute end-0 bottom-0 d-flex align-items-center gap-2 pe-2 pe-md-3">
+          <div className="position-absolute end-0 bottom-0 d-none d-md-flex align-items-center gap-2 pe-2 pe-md-3">
             <button
               type="button"
               onClick={() => handleScroll('left')}
@@ -144,10 +175,89 @@ export default function FourthSection() {
           </div>
         </div>
 
-        {/* Books Scroll Track (Hidden Bottom Scrollbar) */}
+        {/* Mobile Carousel: arrows beside cover, centered title, text and CTA */}
+        <div className="d-md-none d-flex flex-column align-items-center text-center">
+          <div className="d-flex align-items-center justify-content-center gap-3 w-100 mb-3">
+            <button
+              type="button"
+              onClick={prevMobile}
+              className="circle-arrow-btn btn rounded-circle p-0 d-flex align-items-center justify-content-center top-scroll-btn flex-shrink-0"
+              style={arrowBtnStyle}
+              aria-label="Previous book"
+            >
+              <i className="bi bi-chevron-left" style={{ fontSize: '14px' }}></i>
+            </button>
+
+            <div key={mobileBook.id} className="d-flex justify-content-center">
+              {renderCover(mobileBook, MOBILE_COVER_HEIGHT)}
+            </div>
+
+            <button
+              type="button"
+              onClick={nextMobile}
+              className="circle-arrow-btn btn rounded-circle p-0 d-flex align-items-center justify-content-center top-scroll-btn flex-shrink-0"
+              style={arrowBtnStyle}
+              aria-label="Next book"
+            >
+              <i className="bi bi-chevron-right" style={{ fontSize: '14px' }}></i>
+            </button>
+          </div>
+
+          <h3
+            className="mb-2"
+            style={{
+              fontFamily: "'Beautique Display', 'Cormorant Garamond', 'Playfair Display', serif",
+              fontSize: '18px',
+              color: '#7B380E',
+              fontWeight: 400,
+              lineHeight: '1.25',
+              letterSpacing: '0.01em'
+            }}
+          >
+            {mobileBook.title}
+          </h3>
+
+          <p
+            className="mb-3 px-2"
+            style={{
+              fontFamily: "'Larken-Light', 'Larken-Thin', 'Lora', serif",
+              fontSize: '14px',
+              color: '#4A423B',
+              lineHeight: '1.55',
+              fontWeight: 300,
+              maxWidth: '360px',
+              WebkitFontSmoothing: 'antialiased',
+              MozOsxFontSmoothing: 'grayscale'
+            }}
+          >
+            {mobileBook.description}
+          </p>
+
+          <a
+            href={mobileBook.shopLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-decoration-none d-inline-flex align-items-center justify-content-center px-4 py-2 transition-all section4-shop-btn"
+            style={{
+              fontFamily: "'Larken-Light', 'Larken-Thin', 'Lora', serif",
+              fontSize: '15px',
+              fontWeight: 300,
+              color: '#7B380E',
+              border: '1px solid #C4A57B',
+              borderRadius: '2px',
+              backgroundColor: '#FFFDF9',
+              minWidth: '180px',
+              transition: 'all 0.3s ease'
+            }}
+          >
+            Shop Now
+          </a>
+        </div>
+
+        {/* Books Scroll Track (Hidden Bottom Scrollbar) - tablet & desktop */}
         <div 
           ref={scrollContainerRef}
-          className="fourth-section-scroll-track d-flex align-items-start gap-4 gap-lg-5 pb-2 ps-2 ps-lg-4"
+          className="fourth-section-scroll-track d-none d-md-flex align-items-start gap-4 gap-lg-5 pb-2 ps-2 ps-lg-4"
         >
           {books.map((book) => (
             <div key={book.id} className="fourth-section-unit flex-shrink-0 d-flex align-items-start gap-3 gap-xl-4">

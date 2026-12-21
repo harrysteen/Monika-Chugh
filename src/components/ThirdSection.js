@@ -86,7 +86,7 @@ export default function ThirdSection() {
           <div className="col-12 col-lg-6">
             <div className="w-100 mx-auto" style={{ maxWidth: '590px' }}>
               <div
-                className="mb-2 ps-1 text-start"
+                className="mb-0 mb-lg-2 ps-lg-1 text-center text-lg-start"
                 style={{
                   fontFamily: "'Beautique Display', 'Cormorant Garamond', 'Playfair Display', serif",
                   fontSize: 'clamp(17px, 2vw, 20px)',
@@ -97,7 +97,8 @@ export default function ThirdSection() {
               >
                 launching soon
               </div>
-              <div className="w-100 overflow-hidden text-center">
+              {/* Big book image: desktop only (hidden on mobile/tablet) */}
+              <div className="w-100 overflow-hidden text-center d-none d-lg-block">
                 <img
                   key={currentBook.id + '-big'}
                   src={currentBook.bigBook}

@@ -90,7 +90,7 @@ export default function MyStoryExpressions() {
   });
 
   return (
-    <section className="py-5 bg-cream position-relative" id="story-expressions">
+    <section className="pt-5 pb-3 py-lg-5 bg-cream position-relative" id="story-expressions">
       <div className="container-fluid px-3 px-md-4 px-xl-5 text-center" style={{ maxWidth: '1380px' }}>
 
         {/* Section Header */}
@@ -110,7 +110,7 @@ export default function MyStoryExpressions() {
             className="fw-normal"
             style={{
               fontFamily: "'Beautique Display', 'BeautiqueDisplay-Regular', 'Cormorant Garamond', 'Playfair Display', serif",
-              fontSize: 'clamp(21px, 2.2vw, 26px)',
+              fontSize: 'clamp(18px, 2.2vw, 26px)',
               color: '#422207',
               letterSpacing: '0.01em',
               lineHeight: 1.25

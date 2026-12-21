@@ -87,6 +87,8 @@ export default function ThirteenthSection() {
       // portrait frame in the photo's own 744x890 shape so the whole photo shows; same height
       // as the old landscape frame, centred in the same spot
       aspect: '744 / 890',
+      // mobile tiles are all square: keep the face in the crop of this tall photo
+      mobileObjectPosition: 'center 25%',
       alt: 'Writer',
       link: '/blogs',
       photoLeft: '34.7%',
@@ -270,16 +272,16 @@ export default function ThirteenthSection() {
                   />
                 </div>
 
-                {/* Photo Frame */}
+                {/* Photo Frame: same square size for every tile on mobile/tablet */}
                 <div 
                   className="overflow-hidden shadow-sm rounded-1 border border-cream"
-                  style={{ width: '100%', aspectRatio: item.aspect || '1 / 1', transform: item.flip ? 'scaleX(-1)' : undefined }}
+                  style={{ width: '100%', aspectRatio: '1 / 1', transform: item.flip ? 'scaleX(-1)' : undefined }}
                 >
                   <img
                     src={item.src}
                     alt={item.alt}
                     className="w-100 h-100 object-fit-cover d-block"
-                    style={{ objectPosition: item.objectPosition || 'center' }}
+                    style={{ objectPosition: item.mobileObjectPosition || item.objectPosition || 'center' }}
                   />
                 </div>
               </a>

@@ -41,6 +41,41 @@ const socialLinks = [
   }
 ];
 
+// Mobile footer shows the links as one centred column, in this order
+const mobileNavLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'My Story', href: '/my-story' },
+  { label: 'Books', href: '/books' },
+  { label: 'Canvas & Quotations', href: 'https://www.etsy.com/in-en/shop/CanvasandQuotations?etsrc=sdt', external: true },
+  { label: 'Poems & Articles', href: '/poems-articles' },
+  { label: 'Blogs', href: '/blogs' },
+  { label: 'Freebies', href: '/little-pauses' },
+  { label: 'Press Room', href: '/press-room' },
+  { label: 'Events', href: '/events' },
+  { label: 'Ārogini', href: 'https://www.aarogini.com/arogini-in-action/', external: true },
+  { label: 'Contact Us', href: '/contact' }
+];
+
+const lotusEmblem = (
+  <img
+    src="/images/lotus_emblem.svg"
+    alt="Monika Chugh Lotus Emblem"
+    style={{ width: '34px', height: '32px' }}
+  />
+);
+
+const mindfulnessCard = (
+  <img
+    src="/images/footer card.png"
+    alt="Free 5-Day Mindfulness Challenge"
+    className="w-100 d-block"
+    style={{
+      imageRendering: '-webkit-optimize-contrast',
+      WebkitBackfaceVisibility: 'hidden'
+    }}
+  />
+);
+
 export default function Footer() {
   return (
     <footer 
@@ -67,6 +102,11 @@ export default function Footer() {
 
             {/* Left Column: Newsletter Subscribe + Small Card Below */}
             <div className="col-12 col-lg-3">
+              {/* Mobile/tablet: emblem leads the footer */}
+              <div className="d-flex justify-content-center mb-4 d-lg-none">
+                {lotusEmblem}
+              </div>
+
               <span
                 className="d-block mb-2"
                 style={{
@@ -80,7 +120,7 @@ export default function Footer() {
               </span>
 
               {/* Inline Email Subscribe Box */}
-              <form onSubmit={(e) => e.preventDefault()} className="w-100" style={{ maxWidth: '284px' }}>
+              <form onSubmit={(e) => e.preventDefault()} className="w-100 footer-subscribe-form">
                 <div
                   className="d-flex align-items-center justify-content-between px-3"
                   style={{
@@ -117,17 +157,9 @@ export default function Footer() {
                 </div>
               </form>
 
-              {/* Mindfulness Challenge Card */}
-              <div className="footer-card" style={{ maxWidth: '168px' }}>
-                <img
-                  src="/images/footer card.png"
-                  alt="Free 5-Day Mindfulness Challenge"
-                  className="w-100 d-block"
-                  style={{
-                    imageRendering: '-webkit-optimize-contrast',
-                    WebkitBackfaceVisibility: 'hidden'
-                  }}
-                />
+              {/* Mindfulness Challenge Card (desktop position; mobile copy sits below the links) */}
+              <div className="footer-card d-none d-lg-block" style={{ maxWidth: '168px' }}>
+                {mindfulnessCard}
               </div>
             </div>
 
@@ -135,16 +167,29 @@ export default function Footer() {
             <div className="col-12 col-lg-6 text-center px-lg-2 footer-center">
 
               {/* Central Lotus Emblem Logo Icon */}
-              <div className="d-flex justify-content-center mb-4">
-                <img
-                  src="/images/lotus_emblem.svg"
-                  alt="Monika Chugh Lotus Emblem"
-                  style={{ width: '34px', height: '32px' }}
-                />
+              <div className="d-none d-lg-flex justify-content-center mb-4">
+                {lotusEmblem}
+              </div>
+
+              {/* Mobile/tablet: one link per line, then the card */}
+              <nav className="d-flex d-lg-none flex-column align-items-center footer-nav-mobile" aria-label="Footer">
+                {mobileNavLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="footer-nav-link"
+                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="footer-card-mobile mx-auto d-lg-none">
+                {mindfulnessCard}
               </div>
 
               {/* Navigation Links (Row 1 & Row 2) */}
-              <div className="d-flex flex-column align-items-center footer-nav-rows">
+              <div className="d-none d-lg-flex flex-column align-items-center footer-nav-rows">
                 <div className="d-flex flex-wrap justify-content-center footer-nav-row">
                   <a href="/" className="footer-nav-link">Home</a>
                   <a href="/my-story" className="footer-nav-link">My Story</a>
@@ -174,12 +219,13 @@ export default function Footer() {
               >
                 Living . Learning . Creating<br />
                 Finding meaning along the way.<br />
-                The journey continues. Stay with us for what&apos;s yet to unfold.
+                The journey continues.<br className="d-lg-none" />{' '}
+                Stay with us for what&apos;s yet to unfold.
               </p>
             </div>
 
             {/* Right Column: Social Media Icons + Underline */}
-            <div className="col-12 col-lg-3 d-flex justify-content-start justify-content-lg-end">
+            <div className="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-end">
               <div style={{ width: '196px' }}>
                 <div className="d-flex align-items-center justify-content-between pb-2 mb-1">
                   {socialLinks.map((social) => (
@@ -260,6 +306,17 @@ export default function Footer() {
         .footer-card {
           margin-top: 33px;
         }
+        .footer-subscribe-form {
+          max-width: 100%;
+        }
+        .footer-nav-mobile {
+          margin-top: 24px;
+          row-gap: 6px;
+        }
+        .footer-card-mobile {
+          max-width: 300px;
+          margin-top: 24px;
+        }
         .footer-nav-rows {
           row-gap: 14px;
         }
@@ -268,12 +325,15 @@ export default function Footer() {
           row-gap: 8px;
         }
         .footer-tagline {
-          margin-top: 48px;
+          margin-top: 28px;
         }
         .footer-email-input::placeholder {
           color: #B99466;
         }
         @media (min-width: 992px) {
+          .footer-subscribe-form {
+            max-width: 284px;
+          }
           /* Emblem sits just below the subscribe box, as in the design */
           .footer-center {
             padding-top: 64px;

@@ -6,7 +6,7 @@ export default function MyStoryAbout() {
       <div className="container-fluid px-3 px-md-4 px-xl-5 text-center" style={{ maxWidth: '1380px' }}>
         
         {/* Section Header */}
-        <div className="mb-5 pb-2">
+        <div className="mb-3 mb-lg-5 pb-lg-2">
           <span 
             className="d-block mb-1" 
             style={{ 
@@ -19,10 +19,10 @@ export default function MyStoryAbout() {
             a little about me
           </span>
           <h2 
-            className="fw-normal" 
+            className="fw-normal mb-0" 
             style={{ 
               fontFamily: "'Beautique Display', 'BeautiqueDisplay-Regular', 'Cormorant Garamond', 'Playfair Display', serif", 
-              fontSize: 'clamp(21px, 2.2vw, 26px)',
+              fontSize: 'clamp(18px, 2.2vw, 26px)',
               color: '#422207',
               letterSpacing: '0.01em',
               lineHeight: 1.25
@@ -33,22 +33,18 @@ export default function MyStoryAbout() {
         </div>
 
         {/* 2-Column Content with Botanical Illustration in Center */}
-        <div className="row g-4 text-start story-about-grid">
+        <div className="row g-4 text-start story-about-grid position-relative">
           
           {/* Column 1 */}
           <div className="col-12">
             <p 
-              className="mb-0" 
+              className="mb-0 story-about-text" 
               style={{ 
                 fontFamily: "'Larken-Light', 'Larken-Thin', 'Larken', 'Lora', serif", 
                 fontSize: '16px', 
                 color: '#4A423B', 
                 lineHeight: '1.6',
                 fontWeight: 300,
-                textAlign: 'justify',
-                // Split long words at line ends so justified lines don't get wide gaps
-                hyphens: 'auto',
-                WebkitHyphens: 'auto',
                 textWrap: 'pretty'
               }}
             >
@@ -56,13 +52,13 @@ export default function MyStoryAbout() {
             </p>
           </div>
 
-          {/* Center Line Illustration (Botanical Flower Icon) */}
-          <div className="col-12 text-center py-3 py-lg-0 d-flex justify-content-center align-items-center">
+          {/* Center Line Illustration (Botanical Flower Icon) - faded watermark behind the text on mobile/tablet */}
+          <div className="col-12 text-center d-flex justify-content-center align-items-center story-about-lotus" aria-hidden="true">
             <img 
               src="/images/mystory/my_story_section2_icon.png" 
-              alt="Botanical ornament"
+              alt=""
+              className="story-about-lotus-img"
               style={{ 
-                width: '75px', 
                 height: 'auto',
                 display: 'inline-block'
               }}
@@ -72,17 +68,13 @@ export default function MyStoryAbout() {
           {/* Column 2 */}
           <div className="col-12">
             <p 
-              className="mb-0" 
+              className="mb-0 story-about-text" 
               style={{ 
                 fontFamily: "'Larken-Light', 'Larken-Thin', 'Larken', 'Lora', serif", 
                 fontSize: '16px', 
                 color: '#4A423B', 
                 lineHeight: '1.6',
                 fontWeight: 300,
-                textAlign: 'justify',
-                // Split long words at line ends so justified lines don't get wide gaps
-                hyphens: 'auto',
-                WebkitHyphens: 'auto',
                 textWrap: 'pretty'
               }}
             >
@@ -95,7 +87,42 @@ export default function MyStoryAbout() {
       </div>
 
       <style jsx>{`
+        /* Mobile/tablet: centred text with the lotus as a soft watermark behind it */
+        .story-about-text {
+          position: relative;
+          z-index: 1;
+          text-align: center;
+        }
+        .story-about-lotus {
+          position: absolute;
+          top: 40%; /* sits behind the first paragraph, as in Figma */
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: auto !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          z-index: 0;
+          pointer-events: none;
+        }
+        .story-about-lotus-img {
+          width: 130px;
+          opacity: 0.35;
+        }
         @media (min-width: 992px) {
+          .story-about-text {
+            text-align: justify;
+            /* Split long words at line ends so justified lines don't get wide gaps */
+            hyphens: auto;
+            -webkit-hyphens: auto;
+          }
+          .story-about-lotus {
+            position: static;
+            transform: none;
+          }
+          .story-about-lotus-img {
+            width: 75px;
+            opacity: 1;
+          }
           /* Two equal text columns with the flower between, tops aligned */
           .story-about-grid {
             display: grid;

@@ -1,16 +1,20 @@
 'use client';
 
 export default function TenthSection() {
+  // Desktop shows the cards in array order (3x3 grid). On mobile they stack in
+  // `mobileOrder`: image, quote, image, image, quote, image, image, quote, image
   const cards = [
     // Row 1
     {
       id: 1,
+      mobileOrder: 1,
       type: 'image',
       src: '/images/home section 10 row1 img1.png',
       alt: 'Hand-painted floral scarf on mannequin'
     },
     {
       id: 2,
+      mobileOrder: 2,
       type: 'quote',
       bg: '#FBF3EA',
       title: 'Our Designs',
@@ -18,6 +22,7 @@ export default function TenthSection() {
     },
     {
       id: 3,
+      mobileOrder: 3,
       type: 'image',
       src: '/images/home section 10 row1 img2.png',
       alt: 'Person carrying tote bag'
@@ -26,18 +31,21 @@ export default function TenthSection() {
     // Row 2
     {
       id: 4,
+      mobileOrder: 4,
       type: 'image',
       src: '/images/home section 10 row2 img1.png',
       alt: 'Travel light let your soul float framed artwork'
     },
     {
       id: 5,
+      mobileOrder: 6,
       type: 'image',
       src: '/images/home section 10 row2 img2.png',
       alt: 'Hang out with yourself lotus calendar artwork'
     },
     {
       id: 6,
+      mobileOrder: 7,
       type: 'image',
       src: '/images/home section 10 row2 img3.png',
       alt: 'Chaos to Calm framed artwork'
@@ -46,6 +54,7 @@ export default function TenthSection() {
     // Row 3
     {
       id: 7,
+      mobileOrder: 5,
       type: 'quote',
       bg: '#FBE5A3',
       title: 'Art Meets Words',
@@ -53,12 +62,14 @@ export default function TenthSection() {
     },
     {
       id: 8,
+      mobileOrder: 9,
       type: 'image',
       src: '/images/home section 10 row3 img1.png',
       alt: 'Imperfectly perfect ceramic mug'
     },
     {
       id: 9,
+      mobileOrder: 8,
       type: 'quote',
       bg: '#FBE2CF',
       title: 'Our Philosophy',
@@ -132,7 +143,11 @@ export default function TenthSection() {
         <div className="max-w-1400 mx-auto">
           <div className="row g-0">
             {cards.map((card) => (
-              <div key={card.id} className="col-12 col-md-4">
+              <div
+                key={card.id}
+                className="col-12 col-md-4 section10-tile"
+                style={{ '--mobile-order': card.mobileOrder }}
+              >
                 {card.type === 'image' ? (
                   <div 
                     className="w-100 overflow-hidden" 
@@ -212,7 +227,14 @@ export default function TenthSection() {
       </div>
 
       <style jsx>{`
+        .section10-tile {
+          order: var(--mobile-order);
+        }
         @media (min-width: 768px) {
+          .section10-tile {
+            order: 0;
+          }
+
           /* One description line tall (15px x 1.65) and pinned to the paragraph's bottom,
              so the button centres on the last line of text */
           .section10-shop-wrap {
