@@ -7,9 +7,13 @@
 export const KIT_FORMS = {
   doshaQuiz: '10313389', // "Dosha Quiz"
   mindfulnessChallenge: '10016777', // "5 DAY FREE MINDFULNESS CHALLENGE"
-  // TODO: paste the id of the Kit form "A Poem for Your Mood" here. While it is empty, the
-  // Little Pauses card opens the poem page directly, without asking for an email.
-  poemMood: ''
+  // The other Little Pauses activities. If an id is ever left empty, that card opens its page
+  // directly without asking for an email.
+  poemMood: '10345562', // "A Poem for Your Mood"
+  seeingClearly: '10345608', // "Seeing Clearly"
+  elementToday: '10345614', // "What's Your Element?"
+  fiveBreaths: '10345628', // "Five Breaths: write your own poem"
+  mindfulEyes: '10345646' // "Mindful Eyes: a five-minute eye-rest ritual"
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

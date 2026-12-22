@@ -23,7 +23,9 @@ const OPEN_PARAM = 'challenge';
 const OPEN_VALUE = 'mindfulness';
 
 // Pages where the popup never appears
-const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed', '/little-pauses/dosha-quiz-confirmed', '/little-pauses/poem-mood-confirmed'];
+const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed'];
+// Every Little Pauses "subscription confirmed" page, e.g. /little-pauses/dosha-quiz-confirmed
+const LITTLE_PAUSES_CONFIRMED = /^\/little-pauses\/[^/]+-confirmed\/?$/;
 
 const rememberSignedUp = () => {
   try {
@@ -64,7 +66,7 @@ export default function MindfulnessPopup() {
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
 
-  const skip = SKIP_PATHS.some((p) => pathname.startsWith(p));
+  const skip = SKIP_PATHS.some((p) => pathname.startsWith(p)) || LITTLE_PAUSES_CONFIRMED.test(pathname);
 
   // Show a few seconds after the page loads, unless they signed up recently.
   // Links from YouTube etc. (www.monikachugh.com/free-mindfulness-challenge, which goes to

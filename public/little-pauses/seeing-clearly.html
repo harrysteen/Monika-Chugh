@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing Clearly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Caveat:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* VOICE: thoughtful, warm, a little searching; an eye doctor turning the lens inward.
+   IDEA: an eye exam for the soul; each question is one lens clicked into place.
+   PICTURE: a large soft question card with a drawn lens, one question at a time, with space to write.
+   COLOUR and TYPE: the same soft washes as A Poem for Your Mood, plum ink. Yeseva One + Nunito Sans. No italics.
+   LAYOUT: soft gradient header, lens tabs 1–7, the question card, then all reflections gathered at the end. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1e1817);--ink:light-dark(#3b2a2a,#f5ede6);--soft:light-dark(#7a6660,#c9b8ad);
+--plum:light-dark(#5c3a3f,#e6cfc2);--line:light-dark(#eee2d6,#433836);--w:#eee9f7;--d:#6a55a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(100deg,#eee9f7 0%,#e4f0f4 30%,#dff0eb 60%,#fce6da 100%);padding:clamp(32px,5vw,60px) max(4vw,14px) clamp(28px,4vw,44px)}
+.in{max-width:820px;margin:0 auto}
+h1{font:400 clamp(34px,6vw,50px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 4px;color:#5c3a3f}
+.sub{font:700 17px "Nunito Sans",sans-serif;color:#5c3a3f;margin:0 0 10px}
+.intro{margin:0;color:#665550;max-width:58ch}
+.wrap{max-width:820px;margin:0 auto;padding:28px max(4vw,14px) 48px}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.tab{min-height:62px;border-radius:14px;border:2px solid transparent;background:var(--tw);color:#3b2a2a;font:700 13.5px "Nunito Sans",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .15s,border-color .15s}
+.tab b{font:400 19px/1 "Yeseva One",Georgia,serif;color:var(--td)}
+.tab[aria-current=true]{border-color:var(--td);transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--td)}
+.tab.ans::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--td)}
+.tab:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid #d0603a;outline-offset:2px}
+.card{border-radius:24px;background:var(--w);color:#3b2a2a;padding:clamp(22px,4.5vw,44px);box-shadow:0 20px 44px -26px rgba(92,58,63,.45);position:relative;overflow:hidden;transition:background .5s ease}
+.lens{position:absolute;right:-30px;top:-30px;width:180px;height:180px;opacity:.5}
+.lab{font-weight:700;font-size:14.5px;color:var(--d);margin:0 0 6px;position:relative}
+.q{font:400 clamp(26px,4.4vw,36px)/1.15 "Yeseva One",Georgia,serif;margin:0 0 14px;color:var(--d);max-width:20ch;text-wrap:balance;position:relative}
+.note{margin:0 0 20px;font-size:16.5px;max-width:58ch;position:relative}
+.note span{display:block;font-weight:700;font-size:13.5px;color:#665550;margin-bottom:2px}
+.note span.ay{margin-top:12px;color:var(--d)}
+label.w{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+textarea{width:100%;min-height:130px;resize:vertical;border-radius:14px;border:1.5px solid rgba(59,42,42,.15);background:rgba(255,255,255,.8);color:#3b2a2a;font:16px/1.6 "Nunito Sans",sans-serif;padding:12px 14px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:1.5px solid #e3d3c4;background:#fff;color:#5c3a3f;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.btn.main{background:#5c3a3f;border-color:#5c3a3f;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.private{font-size:13.5px;color:var(--soft);text-align:center;margin:12px 0 0}
+.done{margin-top:30px;border-radius:24px;padding:clamp(22px,4vw,36px);background:linear-gradient(135deg,#f8f1ea,#faf1e9);color:#3b2a2a}
+.done[hidden]{display:none}
+.done h2{font:400 28px/1.15 "Yeseva One",Georgia,serif;color:#5c3a3f;margin:0 0 8px}
+.done>p{margin:0 0 18px;color:#665550}
+.r{border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.r b{display:block;font-size:14.5px}
+.r p{margin:4px 0 0;white-space:pre-line}
+.r p.e{color:#7a6660}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.msg{text-align:center;font-size:14px;color:#7a6660;min-height:20px;margin-top:8px}
+.close{text-align:center;font:400 22px/1.3 "Yeseva One",Georgia,serif;color:#5c3a3f;margin:22px 0 0}
+.sign{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.lens{width:130px;height:130px}}
+@media(prefers-reduced-motion:reduce){.card,.tab{transition:none}}
+
+.pcs{max-width:var(--pcw,820px);margin:22px auto 0;padding:0 max(4vw,14px)}
+.pcs .pc{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3.4vw,26px) clamp(20px,4vw,30px);background:#5c3a3f;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+.pcs .pc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 20%,rgba(215,170,140,.22),transparent 45%),radial-gradient(circle at 8% 110%,rgba(240,220,200,.12),transparent 45%);pointer-events:none}
+.pcs .pc>*{position:relative}
+.pcs .lbl{display:inline-block;font:700 13px "Nunito Sans",sans-serif;color:#5c3a3f;background:#fce6da;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.pcs h2{font:400 clamp(30px,5vw,40px)/1 "Yeseva One",Georgia,serif;margin:0;color:#fff}
+.pcs .st{font:700 15px "Nunito Sans",sans-serif;color:#ecd3c2;margin:4px 0 8px}
+.pcs p.d{margin:0;font-size:15.5px;line-height:1.55;color:#f3e9e1;max-width:52ch}
+.pcs .els{display:grid;gap:6px;min-width:190px}
+.pcs .els span{display:flex;align-items:center;gap:8px;font:600 14px "Nunito Sans","Noto Sans Devanagari",sans-serif;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px 4px 6px;white-space:nowrap}
+.pcs .els i{width:14px;height:14px;border-radius:50%;flex:none}
+@media(max-width:640px){.pcs .pc{grid-template-columns:minmax(0,1fr)}.pcs .els{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}.pcs .els span{white-space:normal}}
+
+
+/* PLAYFUL LAYER: warm ivory base, earthy jewel accents, hand-drawn art, a handwritten accent. */
+:root{--bg:light-dark(#fff8ef,#1e1817)}
+header.top.fun{background:#fbeedb!important;background-image:radial-gradient(#f0d3a8 1.2px,transparent 1.4px)!important;background-size:22px 22px!important;position:relative;padding-bottom:58px!important}
+header.top.fun h1{color:#5c3a3f}
+.hd2{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center}
+.hand{font:600 24px/1 "Caveat",cursive;color:#d0603a;margin:0 0 4px;transform:rotate(-2deg);display:inline-block}
+.art{width:100%;max-width:290px;justify-self:center;filter:drop-shadow(0 14px 22px rgba(181,128,46,.25));overflow:visible}
+.art .spin{transform-origin:150px 150px;animation:fspin 60s linear infinite}
+.art .drift{animation:drift 7s ease-in-out infinite}.art .drift:nth-of-type(2n){animation-duration:9s;animation-delay:-3s}
+.art .glow{transform-origin:150px 150px;animation:glow 5s ease-in-out infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-10px) rotate(12deg)}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:40px;display:block}
+.fstripe{position:relative;overflow:hidden}
+.fstripe::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#6a55a0 0 20%,#3f86a0 20% 40%,#d0603a 40% 60%,#2e8077 60% 80%,#b5802e 80%);z-index:2}
+.btn.main,.btn.solid{background:#d0603a!important;border-color:#d0603a!important;color:#fff!important}
+.pcs .pc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(243,178,63,.35)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;top:-12px;left:var(--x);width:9px;height:9px;border-radius:50%;background:var(--c);opacity:0;animation:fall 2.6s ease-out var(--dl) forwards}
+.confetti i:nth-child(3n){border-radius:2px}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(260px) rotate(200deg)}}
+@media(max-width:640px){.hd2{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.art .spin,.art .drift,.art .glow{animation:none}.confetti{display:none}}
+.card{border:1.5px solid rgba(240,223,196,.9)}.tab{box-shadow:0 6px 12px -10px rgba(92,58,63,.6)}.tab[aria-current=true]{transform:translateY(-3px) rotate(-1deg)}
+.note span.ay::before{content:"✦ ";color:#f3b23f}</style>
+</head>
+<body>
+<header class="top fun"><div class="in hd2">
+<div class="hcol">
+ <p class="hand">an eye exam for the soul</p>
+ <h1>Seeing Clearly</h1>
+ <p class="sub">7 questions to see your life anew</p>
+ <p class="intro">For over twenty years, I've helped people see through their eyes. These questions borrow a few lessons from the eye clinic to help you look at your own life with fresh, kind eyes. Take your time. There are no right answers.</p>
+ <p class="intro" style="margin-top:10px">Each question also carries a lesson from Ayurveda, where the eyes belong to Agni, the element of fire and light, and true seeing begins with knowing your own nature.</p>
+</div>
+<svg class="art" viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="lensL"><circle cx="100" cy="160" r="52"/></clipPath><clipPath id="lensR"><circle cx="200" cy="160" r="52"/></clipPath></defs><circle cx="150" cy="150" r="140" fill="#fff4e2"/><g class="spin"><circle cx="150" cy="150" r="108" fill="none" stroke="#e3c59a" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="282.0" cy="150.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="274.0" cy="195.1" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="251.1" cy="234.8" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="216.0" cy="264.3" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="172.9" cy="280.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="127.1" cy="280.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="84.0" cy="264.3" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="48.9" cy="234.8" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="26.0" cy="195.1" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="18.0" cy="150.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="26.0" cy="104.9" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="48.9" cy="65.2" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="84.0" cy="35.7" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="127.1" cy="20.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="172.9" cy="20.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="216.0" cy="35.7" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="251.1" cy="65.2" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="274.0" cy="104.9" r="2.6" fill="#e3a53a" opacity=".7"/></g>
+<g clip-path="url(#lensL)"><rect x="40" y="100" width="120" height="120" fill="#fbe3c8"/><circle cx="100" cy="168" r="20" fill="#f3b23f"/><path d="M40 190 Q70 166 100 186 T160 182 V220 H40Z" fill="#2e8077"/><path d="M40 204 Q80 190 120 206 T160 200 V220 H40Z" fill="#b5802e"/></g>
+<g clip-path="url(#lensR)"><rect x="140" y="100" width="120" height="120" fill="#eee9f7"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#d9867e" opacity=".92" transform="rotate(0.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#f3b23f" opacity=".92" transform="rotate(45.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#d9867e" opacity=".92" transform="rotate(90.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#f3b23f" opacity=".92" transform="rotate(135.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#d9867e" opacity=".92" transform="rotate(180.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#f3b23f" opacity=".92" transform="rotate(225.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#d9867e" opacity=".92" transform="rotate(270.0 200 172)"/><ellipse cx="200" cy="154" rx="8" ry="18" fill="#f3b23f" opacity=".92" transform="rotate(315.0 200 172)"/><circle cx="200" cy="172" r="8" fill="#5c3a3f"/></g>
+<circle cx="100" cy="160" r="52" fill="none" stroke="#5c3a3f" stroke-width="7"/><circle cx="200" cy="160" r="52" fill="none" stroke="#5c3a3f" stroke-width="7"/>
+<path d="M148 154 Q150 146 152 154" stroke="#5c3a3f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M48 150 L22 132 M252 150 L278 132" stroke="#5c3a3f" stroke-width="6" stroke-linecap="round"/>
+<path d="M78 132 a26 26 0 0 1 18 -10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><path d="M178 132 a26 26 0 0 1 18 -10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+<g class="drift"><path d="M232 72 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#f3b23f"/></g><g class="drift"><path d="M70 84 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#d9867e"/></g>
+</svg>
+</div><svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 40 300 0 450 18 S750 38 900 16 S1100 2 1200 20 V40 H0Z" fill="#fff8ef"/></svg>
+</header>
+<aside class="pcs" style="--pcw:820px" aria-label="Coming soon: Pañcha"><div class="pc">
+ <div>
+  <span class="lbl">Coming soon · my next book</span>
+  <h2>Pañcha</h2>
+  <p class="st">Five Elements | One Breath</p>
+  <p class="d">A book of short poems shaped by Ayurveda and the five great elements: space, air, fire, water and earth. Twenty-five poems, five for each element, written from the heart long before I knew the elements were already living inside them.</p>
+ </div>
+ <div class="els" aria-hidden="true">
+  <span><i style="background:#b9a8e0"></i>Akasha · Khamoshi</span>
+  <span><i style="background:#9cc9da"></i>Vayu · Saans</span>
+  <span><i style="background:#f0a070"></i>Agni · Chingari</span>
+  <span><i style="background:#8fc9bd"></i>Jala · Behta Paani</span>
+  <span><i style="background:#d9a05a"></i>Prithvi · Mitti</span>
+ </div>
+</div></aside>
+
+<main class="wrap">
+ <div class="tabs" id="tabs" role="tablist" aria-label="Questions"></div>
+
+ <section class="card fstripe" id="card" aria-live="polite">
+  <svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--d)" stroke-width="3" opacity=".4"/><circle cx="50" cy="50" r="30" fill="#fff" opacity=".6"/><path d="M30 38a24 24 0 0 1 20-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+  <p class="lab" id="lab"></p>
+  <h2 class="q" id="q"></h2>
+  <p class="note" id="note"></p>
+  <label class="w" for="ans">Your reflection</label>
+  <textarea id="ans" placeholder="Write whatever comes to you…"></textarea>
+  <div class="nav">
+   <button class="btn" id="prev" type="button">Previous</button>
+   <button class="btn main" id="next" type="button">Next question</button>
+  </div>
+ </section>
+ <p class="private">Your words stay on your own device. Nothing you write is sent anywhere.</p>
+
+ <section class="done" id="done" hidden>
+  <h2>What you saw today</h2>
+  <p>Read your reflections slowly. Is there one small thing you'd like to see differently this week?</p>
+  <div id="all"></div>
+  <div class="acts">
+   <button class="btn main" id="copy" type="button">Copy my reflections</button>
+   <button class="btn" id="print" type="button">Print my reflections</button>
+   <button class="btn" id="reset" type="button">Start fresh</button>
+  </div>
+  <p class="msg" id="msg"></p>
+  <p class="close">See clearly. Live consciously. Stay curious.</p>
+ </section>
+ <p class="sign">With warmth, Dr. Monika Chugh · Mindful Seeker</p>
+</main>
+
+<script>
+{
+const Q=[
+ {k:"Blur",w:"#eee9f7",d:"#6a55a0",q:"What feels blurry in your life right now?",n:"Blurry vision rarely means something is wrong with what we're looking at. Often we simply need a different lens, or a little rest.",a:"Ayurveda describes a clouded mind as heavy with tamas, the quality of dullness. Rest, fresh air, light meals and early mornings help the clouds lift."},
+ {k:"Blind spot",w:"#e4f0f4",d:"#3f86a0",q:"What might be sitting in your blind spot?",n:"Every eye has a natural blind spot, and the brain silently fills in the gap so we never notice it. What story might you be filling in?",a:"The Vedic traditions call the study of the self svadhyaya. Looking honestly at what we usually avoid is where real clarity begins."},
+ {k:"Lens",w:"#dff0eb",d:"#2e8077",q:"Whose lens are you seeing your life through?",n:"Glasses made for someone else never feel quite right. Are you looking at your choices through your own eyes, or through someone else's expectations?",a:"Ayurveda teaches that each of us is born with our own nature, our prakriti. The right lens fits your nature, not someone else's."},
+ {k:"Focus",w:"#e6f0e2",d:"#4f8a5a",q:"Where does your focus go each day, and where would you like it to go?",n:"Focusing up close takes effort. The eye truly relaxes when it looks into the distance. What are you straining at, and what might you look up to?",a:"In Ayurveda and yoga, it is said that where attention goes, prana, our life energy, follows. Choose carefully where you send it."},
+ {k:"Edges",w:"#fce6da",d:"#d0603a",q:"What is waiting at the edge of your vision?",n:"Our side vision notices movement long before we look at it directly. What has been softly asking for your attention?",a:"Ayurveda listens for the body's small signals early, long before they grow loud. Life speaks to us the same way, at the edges first."},
+ {k:"Light",w:"#f7ebd3",d:"#b5802e",q:"What brings more light into your days?",n:"The pupil opens wide in the dark to let in every bit of light it can. Where do you find light when things feel dim?",a:"In Ayurveda, the eyes belong to Agni, the element of fire and light. We need light to see, outside and within."},
+ {k:"Mirror",w:"#f8e4ea",d:"#b0506a",q:"If you saw yourself the way you see someone you love, what would you notice?",n:"We are often clear-sighted and loving with others, and blurry and harsh with ourselves. Look at yourself with that same kindness.",a:"Ayurveda begins with knowing your own nature and treating it with care. Seeing yourself kindly is where healing starts."}
+];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let A=Array(Q.length).fill(""),i=0;
+try{const s=JSON.parse(localStorage.getItem("seeingClearly")||"null");if(Array.isArray(s)&&s.length===Q.length)A=s.map(String)}catch(e){}
+const save=()=>{try{localStorage.setItem("seeingClearly",JSON.stringify(A))}catch(e){}};
+$("tabs").innerHTML=Q.map((x,n)=>`<button type="button" class="tab" role="tab" data-n="${n}" style="--tw:${x.w};--td:${x.d}"><b>${n+1}</b>${x.k}</button>`).join("");
+const paint=()=>{
+ const x=Q[i],c=$("card");
+ c.style.setProperty("--w",x.w);c.style.setProperty("--d",x.d);
+ $("lab").textContent=`Lens ${i+1} of ${Q.length} · ${x.k}`;
+ $("q").textContent=x.q;
+ $("note").innerHTML=`<span>From the eye clinic</span>${esc(x.n)}<span class="ay">An Ayurvedic lens</span>${esc(x.a)}`;
+ $("ans").value=A[i];
+ document.querySelectorAll(".tab").forEach((t,n)=>{t.setAttribute("aria-current",n===i);t.classList.toggle("ans",!!A[n].trim());});
+ $("prev").disabled=i===0;
+ $("next").textContent=i===Q.length-1?"See my reflections":"Next question";
+};
+const showAll=()=>{
+ $("all").innerHTML=Q.map((x,n)=>`<div class="r" style="background:${x.w}"><b style="color:${x.d}">${n+1}. ${esc(x.q)}</b>${A[n].trim()?`<p>${esc(A[n])}</p>`:'<p class="e">Left open for another day.</p>'}</div>`).join("");
+ $("done").hidden=false;$("msg").textContent="";
+ $("done").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+};
+$("ans").addEventListener("input",e=>{A[i]=e.target.value;save();document.querySelectorAll(".tab")[i].classList.toggle("ans",!!A[i].trim());});
+$("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;i=+t.dataset.n;paint();});
+$("prev").addEventListener("click",()=>{if(i>0){i--;paint();}});
+$("next").addEventListener("click",()=>{if(i<Q.length-1){i++;paint();$("ans").focus();}else showAll();});
+$("copy").addEventListener("click",async()=>{const t="Seeing Clearly · my reflections\n\n"+Q.map((x,n)=>`${n+1}. ${x.q}\n${A[n].trim()||"(left open)"}`).join("\n\n")+"\n\nSee clearly. Live consciously. Stay curious. ~ Dr. Monika Chugh";try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied. Keep it somewhere you'll find it again.";}catch(e){$("msg").textContent="Copy isn't available here.";}});
+$("print").addEventListener("click",()=>{try{window.print();}catch(e){$("msg").textContent="Printing isn't available here. Use your browser's Print menu.";}});
+$("reset").addEventListener("click",()=>{A=Array(Q.length).fill("");save();i=0;$("done").hidden=true;paint();window.scrollTo(0,0);$("msg").textContent="";});
+paint();
+}
+</script>
+</body>
+</html>

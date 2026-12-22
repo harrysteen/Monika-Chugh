@@ -8,7 +8,8 @@ import { KIT_FORMS, kitSubscribe } from './kitSubscribe';
 // subscription" button, and after confirming Kit sends them to the activity's
 // "-confirmed" page (set per form in Kit), which links to the activity itself.
 //   dosha      -> Kit form "Dosha Quiz"          -> /little-pauses/dosha-quiz-confirmed
-//   poem-mood  -> Kit form "A Poem for Your Mood" -> /little-pauses/poem-mood-confirmed
+//   poem-mood, seeing-clearly, element, five-breaths, mindful-eyes -> their own Kit forms
+//   -> /little-pauses/<page>-confirmed (see src/app/little-pauses)
 export const EMAIL_POPUPS = {
   dosha: {
     formId: KIT_FORMS.doshaQuiz,
@@ -20,11 +21,43 @@ export const EMAIL_POPUPS = {
   },
   'poem-mood': {
     formId: KIT_FORMS.poemMood,
-    kicker: 'words for how you feel',
-    title: 'A poem for your mood',
-    text: 'Enter your email and I’ll send you the link: tell me how you’re feeling, and I’ll open my book to the page meant for you.',
-    submit: 'Send Me My Poem',
-    doneThing: 'your poem'
+    kicker: "words for how you feel",
+    title: "A poem for your mood",
+    text: "Enter your email and I\u2019ll send you the link: tell me how you\u2019re feeling, and I\u2019ll open my book to the page meant for you.",
+    submit: "Send Me My Poem",
+    doneThing: "your poem"
+  },
+  'seeing-clearly': {
+    formId: KIT_FORMS.seeingClearly,
+    kicker: "an eye exam for the soul",
+    title: "Seeing Clearly",
+    text: "Enter your email and I\u2019ll send you the link: seven gentle questions that borrow lessons from the eye clinic.",
+    submit: "Send Me the Questions",
+    doneThing: "your reflection"
+  },
+  element: {
+    formId: KIT_FORMS.elementToday,
+    kicker: "a little game for today",
+    title: "What's your element?",
+    text: "Enter your email and I\u2019ll send you the link: five playful questions to find the element you\u2019re carrying today.",
+    submit: "Send Me the Game",
+    doneThing: "your game"
+  },
+  'five-breaths': {
+    formId: KIT_FORMS.fiveBreaths,
+    kicker: "a tiny poetry workshop",
+    title: "Five Breaths",
+    text: "Enter your email and I\u2019ll send you the link to this little poetry workshop: five breaths, five elements, one poem of your own.",
+    submit: "Send Me the Workshop",
+    doneThing: "your workshop"
+  },
+  'mindful-eyes': {
+    formId: KIT_FORMS.mindfulEyes,
+    kicker: "five minutes for your eyes",
+    title: "Mindful Eyes",
+    text: "Enter your email and I\u2019ll send you the link to a five-minute eye-rest ritual for screen-tired eyes and a busy mind.",
+    submit: "Send Me the Ritual",
+    doneThing: "your ritual"
   }
 };
 

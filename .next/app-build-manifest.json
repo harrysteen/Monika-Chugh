@@ -11,35 +11,40 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
-    "/my-story/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/my-story/page.js"
-    ],
-    "/poems-articles/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/poems-articles/page.js"
-    ],
-    "/press-room/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/press-room/page.js"
-    ],
-    "/events/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/events/page.js"
-    ],
-    "/books/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/books/page.js"
-    ],
     "/little-pauses/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/little-pauses/page.js"
+    ],
+    "/little-pauses/poem-mood-confirmed/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/little-pauses/poem-mood-confirmed/page.js"
+    ],
+    "/little-pauses/seeing-clearly-confirmed/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/little-pauses/seeing-clearly-confirmed/page.js"
+    ],
+    "/little-pauses/element-today-confirmed/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/little-pauses/element-today-confirmed/page.js"
+    ],
+    "/little-pauses/five-breaths-confirmed/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/little-pauses/five-breaths-confirmed/page.js"
+    ],
+    "/little-pauses/mindful-eyes-confirmed/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/little-pauses/mindful-eyes-confirmed/page.js"
+    ],
+    "/little-pauses/dosha-quiz-confirmed/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/little-pauses/dosha-quiz-confirmed/page.js"
     ]
   }
 }

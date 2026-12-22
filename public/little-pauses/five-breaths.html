@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Breaths Poem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Caveat:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* VOICE: gentle, encouraging; a poet sitting beside a first-time writer.
+   IDEA: a little writing workshop; five breaths, five elements, five lines that become one poem.
+   PICTURE: the poem itself, building line by line on a soft card as the visitor writes.
+   COLOUR and TYPE: the same soft washes as A Poem for Your Mood, plum ink. Yeseva One + Nunito Sans. No italics.
+   LAYOUT: soft gradient header, five element cards with prompts and word sparks, the live poem card, actions. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1e1817);--ink:light-dark(#3b2a2a,#f5ede6);--soft:light-dark(#7a6660,#c9b8ad);
+--plum:light-dark(#5c3a3f,#e6cfc2);--line:light-dark(#eee2d6,#433836)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(100deg,#eee9f7 0%,#e4f0f4 25%,#fce6da 50%,#dff0eb 75%,#f7ebd3 100%);padding:clamp(32px,5vw,60px) max(4vw,14px) clamp(28px,4vw,44px)}
+.in{max-width:900px;margin:0 auto}
+.hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center}
+.ex{margin:0;background:rgba(255,255,255,.72);border-radius:20px;padding:20px 22px;box-shadow:0 14px 32px -22px rgba(92,58,63,.5);color:#3b2a2a}
+.ex figcaption{font-weight:700;font-size:13px;color:#7a6660;margin-bottom:4px}
+.ex .ext{font:400 22px/1.2 "Yeseva One",Georgia,serif;color:#5c3a3f;margin:0 0 10px}
+.ex p:not(.ext){margin:0 0 6px;display:flex;gap:10px;align-items:baseline;font:400 17px/1.4 "Yeseva One",Georgia,serif}
+.ex i{flex:none;width:9px;height:9px;border-radius:50%;transform:translateY(-2px)}
+h1{font:400 clamp(34px,6vw,50px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 4px;color:#5c3a3f}
+.sub{font:700 17px "Nunito Sans",sans-serif;color:#5c3a3f;margin:0 0 10px}
+.intro{margin:0;color:#665550;max-width:60ch}
+.wrap{max-width:900px;margin:0 auto;padding:28px max(4vw,14px) 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.els{display:grid;gap:12px}
+.el{border-radius:18px;padding:16px 18px;background:var(--w);color:#3b2a2a}
+.el .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.el .h b{font:400 21px/1.1 "Yeseva One",Georgia,serif;color:var(--d)}
+.el .h span{font-size:13.5px;color:#665550}
+.el label{display:block;font-size:15px;margin-bottom:8px}
+.el input{width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(59,42,42,.15);background:rgba(255,255,255,.85);color:#3b2a2a;font:16px "Nunito Sans",sans-serif;padding:10px 12px}
+.sparks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.sparks small{font-size:13px;color:#665550;margin-right:2px}
+.sp{min-height:34px;padding:4px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);color:var(--d);font:700 13.5px "Nunito Sans",sans-serif;cursor:pointer}
+.sp:hover{background:#fff}
+input:focus-visible,.sp:focus-visible,.btn:focus-visible{outline:3px solid #d0603a;outline-offset:2px}
+.poemcol{position:sticky;top:16px}
+.poem{border-radius:24px;padding:clamp(22px,4vw,34px);background:linear-gradient(160deg,#f8f1ea,#faf1e9 60%,#f5efe8);color:#3b2a2a;box-shadow:0 20px 44px -26px rgba(92,58,63,.45)}
+.poem .k{font-weight:700;font-size:13.5px;color:#7a6660;margin:0 0 8px}
+.tin{width:100%;border:0;border-bottom:1.5px dashed rgba(92,58,63,.25);background:transparent;font:400 clamp(24px,3.4vw,30px)/1.2 "Yeseva One",Georgia,serif;color:#5c3a3f;padding:4px 0;margin-bottom:16px}
+.tin::placeholder{color:#a8968c}
+.tin:focus-visible{outline:none;border-bottom-color:#d0603a}
+.lines p{margin:0 0 8px;display:flex;gap:10px;align-items:baseline;font:400 clamp(18px,2.4vw,21px)/1.45 "Yeseva One",Georgia,serif}
+.lines i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--d);transform:translateY(-2px)}
+.lines p.e{color:#a8968c;font-family:"Nunito Sans",sans-serif;font-size:15px}
+.byl{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:15px;color:#665550}
+.byl input{flex:1;border:0;border-bottom:1.5px dashed rgba(92,58,63,.25);background:transparent;font:600 15px "Nunito Sans",sans-serif;color:#5c3a3f;padding:4px 0;min-height:36px}
+.byl input:focus-visible{outline:none;border-bottom-color:#d0603a}
+.made{font-size:12.5px;color:#7a6660;margin:14px 0 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid #e3d3c4;background:#fff;color:#5c3a3f;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.btn.main{background:#5c3a3f;border-color:#5c3a3f;color:#fff}
+.msg{font-size:14px;color:var(--soft);min-height:20px;margin-top:8px}
+.tips{margin-top:30px;border-radius:24px;padding:clamp(22px,4vw,32px);background:linear-gradient(135deg,#f8f1ea,#faf1e9);color:#3b2a2a}
+.tips h2{font:400 24px/1.2 "Yeseva One",Georgia,serif;color:#5c3a3f;margin:0 0 10px}
+.tips ul{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
+.sign{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
+@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.poemcol{position:static}.tips ul{grid-template-columns:minmax(0,1fr)}}
+@media print{.top,.els,.acts,.msg,.tips,.sign{display:none!important}.grid{display:block}.poem{box-shadow:none;border:2px solid #5c3a3f}.wrap{padding:0}}
+
+.pcs{max-width:var(--pcw,820px);margin:22px auto 0;padding:0 max(4vw,14px)}
+.pcs .pc{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3.4vw,26px) clamp(20px,4vw,30px);background:#5c3a3f;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+.pcs .pc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 20%,rgba(215,170,140,.22),transparent 45%),radial-gradient(circle at 8% 110%,rgba(240,220,200,.12),transparent 45%);pointer-events:none}
+.pcs .pc>*{position:relative}
+.pcs .lbl{display:inline-block;font:700 13px "Nunito Sans",sans-serif;color:#5c3a3f;background:#fce6da;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.pcs h2{font:400 clamp(30px,5vw,40px)/1 "Yeseva One",Georgia,serif;margin:0;color:#fff}
+.pcs .st{font:700 15px "Nunito Sans",sans-serif;color:#ecd3c2;margin:4px 0 8px}
+.pcs p.d{margin:0;font-size:15.5px;line-height:1.55;color:#f3e9e1;max-width:52ch}
+.pcs .els{display:grid;gap:6px;min-width:190px}
+.pcs .els span{display:flex;align-items:center;gap:8px;font:600 14px "Nunito Sans","Noto Sans Devanagari",sans-serif;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px 4px 6px;white-space:nowrap}
+.pcs .els i{width:14px;height:14px;border-radius:50%;flex:none}
+@media(max-width:640px){.pcs .pc{grid-template-columns:minmax(0,1fr)}.pcs .els{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}.pcs .els span{white-space:normal}}
+
+/* PLAYFUL LAYER: warm ivory base, earthy jewel accents, hand-drawn art, a handwritten accent. */
+:root{--bg:light-dark(#fff8ef,#1e1817)}
+header.top.fun{background:#fbeedb!important;background-image:radial-gradient(#f0d3a8 1.2px,transparent 1.4px)!important;background-size:22px 22px!important;position:relative;padding-bottom:58px!important}
+header.top.fun h1{color:#5c3a3f}
+.hd2{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center}
+.hand{font:600 24px/1 "Caveat",cursive;color:#d0603a;margin:0 0 4px;transform:rotate(-2deg);display:inline-block}
+.art{width:100%;max-width:290px;justify-self:center;filter:drop-shadow(0 14px 22px rgba(181,128,46,.25));overflow:visible}
+.art .spin{transform-origin:150px 150px;animation:fspin 60s linear infinite}
+.art .drift{animation:drift 7s ease-in-out infinite}.art .drift:nth-of-type(2n){animation-duration:9s;animation-delay:-3s}
+.art .glow{transform-origin:150px 150px;animation:glow 5s ease-in-out infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-10px) rotate(12deg)}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:40px;display:block}
+.fstripe{position:relative;overflow:hidden}
+.fstripe::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#6a55a0 0 20%,#3f86a0 20% 40%,#d0603a 40% 60%,#2e8077 60% 80%,#b5802e 80%);z-index:2}
+.btn.main,.btn.solid{background:#d0603a!important;border-color:#d0603a!important;color:#fff!important}
+.pcs .pc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(243,178,63,.35)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;top:-12px;left:var(--x);width:9px;height:9px;border-radius:50%;background:var(--c);opacity:0;animation:fall 2.6s ease-out var(--dl) forwards}
+.confetti i:nth-child(3n){border-radius:2px}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(260px) rotate(200deg)}}
+@media(max-width:640px){.hd2{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.art .spin,.art .drift,.art .glow{animation:none}.confetti{display:none}}
+.ex{border:1.5px solid #f0dfc4;transform:rotate(1.2deg)}.ex figcaption{font:600 22px/1 "Caveat",cursive!important;color:#d0603a!important}
+.el{box-shadow:0 6px 14px -12px rgba(92,58,63,.6);border:1.5px solid rgba(255,255,255,.8)}.sp{background:#fff!important}
+.poem .k{font:600 22px/1 "Caveat",cursive!important;color:#d0603a!important}</style>
+</head>
+<body>
+<header class="top fun"><div class="in hd">
+ <div>
+  <p class="hand">a tiny poetry workshop</p>
+ <h1>Five Breaths</h1>
+  <p class="sub">Write your own little poem</p>
+  <p class="intro">This little workshop is inspired by Ayurveda and the Pañchamahābhūtas, the five great elements of nature: space, air, fire, water and earth. They are the heart of Pañcha, the book of poems I am creating now.</p>
+  <p class="intro" style="margin-top:10px">You don't need to be a poet to write a poem. You only need to pay attention. Take five slow breaths, one for each element, and write a single line with each. By the fifth, you'll have a poem that is entirely yours.</p>
+ </div>
+ <figure class="ex fstripe" aria-label="An example of a five-breath poem">
+  <figcaption>An example</figcaption>
+  <p class="ext">Waking to Myself</p>
+  <p><i style="background:#6a55a0"></i>in the hush before morning, i hear myself</p>
+  <p><i style="background:#3f86a0"></i>a slow breath blows yesterday away</p>
+  <p><i style="background:#d0603a"></i>a small spark of courage ignites in my chest</p>
+  <p><i style="background:#2e8077"></i>what i held so tightly begins to flow</p>
+  <p><i style="background:#b5802e"></i>and my footsteps remember the way home</p>
+ </figure>
+</div><svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 40 300 0 450 18 S750 38 900 16 S1100 2 1200 20 V40 H0Z" fill="#fff8ef"/></svg>
+</header>
+<aside class="pcs" style="--pcw:900px" aria-label="Coming soon: Pañcha"><div class="pc">
+ <div>
+  <span class="lbl">Coming soon · my next book</span>
+  <h2>Pañcha</h2>
+  <p class="st">Five Elements | One Breath</p>
+  <p class="d">A book of short poems shaped by Ayurveda and the five great elements: space, air, fire, water and earth. Twenty-five poems, five for each element, written from the heart long before I knew the elements were already living inside them.</p>
+ </div>
+ <div class="els" aria-hidden="true">
+  <span><i style="background:#b9a8e0"></i>Akasha · Khamoshi</span>
+  <span><i style="background:#9cc9da"></i>Vayu · Saans</span>
+  <span><i style="background:#f0a070"></i>Agni · Chingari</span>
+  <span><i style="background:#8fc9bd"></i>Jala · Behta Paani</span>
+  <span><i style="background:#d9a05a"></i>Prithvi · Mitti</span>
+ </div>
+</div></aside>
+
+
+<main class="wrap">
+ <div class="grid">
+  <div class="els" id="els"></div>
+  <div class="poemcol">
+   <section class="poem fstripe" aria-label="Your poem">
+    <p class="k">Your poem</p>
+    <input class="tin" id="title" placeholder="Your Title" aria-label="Poem title">
+    <div class="lines" id="lines"></div>
+    <div class="byl">~ <input id="by" placeholder="your name" aria-label="Your name"></div>
+    <p class="made">Written with Five Breaths · Dr. Monika Chugh · Mindful Seeker</p>
+   </section>
+   <div class="acts">
+    <button class="btn main" id="copy" type="button">Copy my poem</button>
+    <button class="btn" id="print" type="button">Print</button>
+    <button class="btn" id="clear" type="button">Start fresh</button>
+   </div>
+   <p class="msg" id="msg" aria-live="polite"></p>
+  </div>
+ </div>
+
+ <section class="tips">
+  <h2>A few tips</h2>
+  <ul>
+   <li>Small words are powerful. "I miss you" can say more than a whole page.</li>
+   <li>Write what you see, hear, smell or touch. The senses make a poem come alive.</li>
+   <li>Don't worry about rhyme. Let the rhythm of your breath guide you.</li>
+   <li>Read your poem aloud, slowly. Change any word that doesn't feel like you.</li>
+   <li>It's okay if it feels unfinished. Most poems are.</li>
+   <li>Write another tomorrow. Your five breaths will be different each day.</li>
+  </ul>
+ </section>
+ <p class="sign">With heart, Dr. Monika Chugh · Mindful Seeker</p>
+</main>
+
+<script>
+{
+const E=[
+ {id:"space",n:"Space",s:"Akasha · Khamoshi · Silence",w:"#eee9f7",d:"#6a55a0",p:"Breathe in and begin with silence. What do you hear, or feel, when everything falls silent?",sp:["hush","stillness","sky","calm","night"]},
+ {id:"air",n:"Air",s:"Vayu · Saans · Breath",w:"#e4f0f4",d:"#3f86a0",p:"Take a second breath. What is moving through you today?",sp:["breeze","whisper","restless","wings","sigh"]},
+ {id:"fire",n:"Fire",s:"Agni · Chingari · Spark",w:"#fce6da",d:"#d0603a",p:"With your third breath, notice what lights you up, or what still burns.",sp:["spark","glow","ember","courage","sun"]},
+ {id:"water",n:"Water",s:"Jala · Behta Paani · Flow",w:"#dff0eb",d:"#2e8077",p:"Breathe a fourth time. What feeling is flowing through you, or what are you holding on to?",sp:["rain","river","tears","soften","tide"]},
+ {id:"earth",n:"Earth",s:"Prithvi · Mitti · Roots",w:"#f7ebd3",d:"#b5802e",p:"With your last breath, ask what grounds you. Where do you feel at home?",sp:["roots","soil","home","mother","stone"]}
+];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={title:"",by:"",l:["","","","",""]};
+try{const s=JSON.parse(localStorage.getItem("fiveBreaths")||"null");if(s&&Array.isArray(s.l)&&s.l.length===5)st={title:String(s.title||""),by:String(s.by||""),l:s.l.map(String)}}catch(e){}
+const save=()=>{try{localStorage.setItem("fiveBreaths",JSON.stringify(st))}catch(e){}};
+$("els").innerHTML=E.map((x,n)=>`<div class="el" style="--w:${x.w};--d:${x.d}">
+ <div class="h"><b>${n+1}. ${x.n}</b><span>${x.s}</span></div>
+ <label for="l${n}">${x.p}</label>
+ <input id="l${n}" data-n="${n}" maxlength="90" placeholder="Your ${x.n.toLowerCase()} line">
+ <div class="sparks"><small>Word sparks:</small>${x.sp.map(w=>`<button type="button" class="sp" data-n="${n}" data-w="${w}">${w}</button>`).join("")}</div></div>`).join("");
+const render=()=>{
+ $("lines").innerHTML=E.map((x,n)=>st.l[n].trim()
+  ?`<p style="--d:${x.d}"><i aria-hidden="true"></i><span>${esc(st.l[n])}</span></p>`
+  :`<p class="e" style="--d:${x.w}"><i aria-hidden="true"></i><span>your ${x.n.toLowerCase()} line will appear here</span></p>`).join("");
+};
+E.forEach((_,n)=>{$("l"+n).value=st.l[n];});
+$("title").value=st.title;$("by").value=st.by;
+$("els").addEventListener("input",e=>{const n=e.target.dataset.n;if(n===undefined)return;st.l[+n]=e.target.value;save();render();});
+$("els").addEventListener("click",e=>{const b=e.target.closest(".sp");if(!b)return;const n=+b.dataset.n,inp=$("l"+n);
+ const v=inp.value;inp.value=(v&&!/\s$/.test(v)?v+" ":v)+b.dataset.w;st.l[n]=inp.value;save();render();inp.focus();});
+$("title").addEventListener("input",e=>{st.title=e.target.value;save();});
+$("by").addEventListener("input",e=>{st.by=e.target.value;save();});
+$("copy").addEventListener("click",async()=>{
+ const lines=st.l.filter(l=>l.trim());
+ if(!lines.length){$("msg").textContent="Write a line or two first.";return;}
+ const t=(st.title.trim()?st.title.trim()+"\n\n":"")+lines.join("\n")+(st.by.trim()?"\n\n~ "+st.by.trim():"")+"\n\nWritten with Five Breaths · Dr. Monika Chugh";
+ try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied. Share it with someone, or keep it somewhere safe.";}catch(e){$("msg").textContent="Copy isn't available here.";}
+});
+$("print").addEventListener("click",()=>{try{window.print();}catch(e){$("msg").textContent="Printing isn't available here. Use your browser's Print menu.";}});
+$("clear").addEventListener("click",()=>{st={title:"",by:"",l:["","","","",""]};save();E.forEach((_,n)=>$("l"+n).value="");$("title").value="";$("by").value="";render();$("msg").textContent="A fresh page. Take a breath and begin again.";});
+render();
+}
+</script>
+</body>
+</html>

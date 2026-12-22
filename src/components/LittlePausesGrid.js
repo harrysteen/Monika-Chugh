@@ -51,7 +51,8 @@ const PAUSES = [
     title: 'Seeing Clearly',
     text: "For over twenty years, I've helped people see through their eyes. These questions borrow a few lessons from the eye clinic to help you look at your own life with fresh, kind eyes.",
     cta: 'Reflect Now',
-    href: '',
+    href: '/little-pauses/seeing-clearly.html',
+    popup: 'seeing-clearly',
     bg: '#FFF3EB',
     art: {
       halos: [{ src: 'halo-2.svg', top: 0 }],
@@ -65,7 +66,8 @@ const PAUSES = [
     title: "What's your element?",
     text: "Answer five playful questions to find the element you're carrying today, with its mood color, a tiny ritual and a word to hold on to.",
     cta: 'Find Your Element',
-    href: '',
+    href: '/little-pauses/element-today.html',
+    popup: 'element',
     bg: '#FFF3EB',
     art: {
       halos: [{ src: 'halo-2.svg', top: 0.79 }],
@@ -79,7 +81,8 @@ const PAUSES = [
     title: 'Five Breaths',
     text: 'This little workshop is inspired by Ayurveda and the Pañchamahābhūtas, the five great elements of nature: space, air, fire, water and earth.',
     cta: 'Write Your Poem',
-    href: '',
+    href: '/little-pauses/five-breaths.html',
+    popup: 'five-breaths',
     bg: '#FFF9F1',
     art: {
       halos: [
@@ -96,7 +99,8 @@ const PAUSES = [
     title: 'Mindful Eyes',
     text: 'A five-minute eye-rest ritual for screen-tired eyes and a busy mind. Like any flame, they glow brightest when we cool them, rest them and tend to them with care. Press start and follow along.',
     cta: 'Begin Ritual',
-    href: '',
+    href: '/little-pauses/mindful-eyes.html',
+    popup: 'mindful-eyes',
     bg: '#FDFCF2',
     art: {
       halos: [{ src: 'halo-3.svg', top: 0.8 }],
