@@ -3,17 +3,40 @@
 import { useEffect, useRef, useState } from 'react';
 import { KIT_FORMS, kitSubscribe } from './kitSubscribe';
 
-// Popup for the "What's your dosha?" card on the Little Pauses page. The visitor enters
-// their email and it is sent to the Kit form "Dosha Quiz". Kit emails a "confirm your
-// subscription" button, and after confirming Kit sends them to
-// /little-pauses/dosha-quiz-confirmed (set in Kit), which links to the quiz.
+// Email popup for the Little Pauses activities that are sent through Kit. The visitor
+// enters their email and it goes to that activity's Kit form. Kit emails a "confirm your
+// subscription" button, and after confirming Kit sends them to the activity's
+// "-confirmed" page (set per form in Kit), which links to the activity itself.
+//   dosha      -> Kit form "Dosha Quiz"          -> /little-pauses/dosha-quiz-confirmed
+//   poem-mood  -> Kit form "A Poem for Your Mood" -> /little-pauses/poem-mood-confirmed
+export const EMAIL_POPUPS = {
+  dosha: {
+    formId: KIT_FORMS.doshaQuiz,
+    kicker: 'discover your nature',
+    title: "What's your dosha?",
+    text: 'Enter your email and I’ll send you the link to the quiz: twelve quick questions to discover your nature.',
+    submit: 'Send Me the Quiz',
+    doneThing: 'your quiz'
+  },
+  'poem-mood': {
+    formId: KIT_FORMS.poemMood,
+    kicker: 'words for how you feel',
+    title: 'A poem for your mood',
+    text: 'Enter your email and I’ll send you the link: tell me how you’re feeling, and I’ll open my book to the page meant for you.',
+    submit: 'Send Me My Poem',
+    doneThing: 'your poem'
+  }
+};
 
-export default function DoshaQuizPopup({ open, onClose }) {
+export default function DoshaQuizPopup({ open, onClose, kind = 'dosha' }) {
+  const config = EMAIL_POPUPS[kind] || EMAIL_POPUPS.dosha;
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [error, setError] = useState('');
   const inputRef = useRef(null);
   const closeRef = useRef(null);
+  const titleId = `${kind}-popup-title`;
+  const inputId = `${kind}-popup-email`;
 
   // Focus the email field when the popup opens, close on Escape, and stop the page
   // behind it from scrolling.
@@ -48,7 +71,7 @@ export default function DoshaQuizPopup({ open, onClose }) {
         setStatus('done');
         return;
       }
-      await kitSubscribe(KIT_FORMS.doshaQuiz, email);
+      await kitSubscribe(config.formId, email);
       setStatus('done');
     } catch (err) {
       setError(err.message);
@@ -58,19 +81,19 @@ export default function DoshaQuizPopup({ open, onClose }) {
 
   return (
     <div className="quiz-popup-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="quiz-popup" role="dialog" aria-modal="true" aria-labelledby="quiz-popup-title">
+      <div className="quiz-popup" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <button ref={closeRef} type="button" className="quiz-popup-close" onClick={onClose} aria-label="Close">
           ×
         </button>
 
-        <p className="pause-kicker">discover your nature</p>
+        <p className="pause-kicker">{config.kicker}</p>
 
         {status === 'done' ? (
           <>
-            <h2 id="quiz-popup-title" className="quiz-popup-title">Check your inbox</h2>
+            <h2 id={titleId} className="quiz-popup-title">Check your inbox</h2>
             <p className="quiz-popup-text">
               Thank you! I&apos;ve sent an email to <strong>{email}</strong>. Click
-              &ldquo;Confirm your subscription&rdquo; in it and your quiz will open. If you don&apos;t see
+              &ldquo;Confirm your subscription&rdquo; in it and {config.doneThing} will open. If you don&apos;t see
               it in a few minutes, please look in your spam or promotions folder.
             </p>
             <button type="button" className="pause-cta" onClick={onClose}>
@@ -79,18 +102,15 @@ export default function DoshaQuizPopup({ open, onClose }) {
           </>
         ) : (
           <>
-            <h2 id="quiz-popup-title" className="quiz-popup-title">What&apos;s your dosha?</h2>
-            <p className="quiz-popup-text">
-              Enter your email and I&apos;ll send you the link to the quiz: twelve quick questions to
-              discover your nature.
-            </p>
+            <h2 id={titleId} className="quiz-popup-title">{config.title}</h2>
+            <p className="quiz-popup-text">{config.text}</p>
             <form onSubmit={submit} noValidate={false}>
-              <label htmlFor="quiz-popup-email" className="visually-hidden">
+              <label htmlFor={inputId} className="visually-hidden">
                 Email address
               </label>
               <input
                 ref={inputRef}
-                id="quiz-popup-email"
+                id={inputId}
                 type="email"
                 name="email"
                 required
@@ -110,7 +130,7 @@ export default function DoshaQuizPopup({ open, onClose }) {
                 className="quiz-popup-trap"
               />
               <button type="submit" className="pause-cta" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Send Me the Quiz'}
+                {status === 'sending' ? 'Sending…' : config.submit}
               </button>
               <p className="quiz-popup-error" role="alert">
                 {status === 'error' ? error : ''}

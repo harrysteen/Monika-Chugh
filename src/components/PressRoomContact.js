@@ -27,8 +27,15 @@ export default function PressRoomContact() {
           <img
             src="/images/press%20room/press_contact_bg.webp"
             alt="Press contact - For Features, Interviews & Collaborations"
-            className="w-100 h-auto d-block"
+            className="w-100 h-auto d-none d-md-block"
           />
+
+          {/* Mobile: wax seal + heading as live text on the plain paper (no flower) */}
+          <div className="d-md-none text-center press-contact-mobile-head">
+            <img src="/images/press%20room/press_contact_seal.webp" alt="" aria-hidden="true" className="press-contact-seal" />
+            <span className="d-block press-contact-eyebrow">press contact</span>
+            <h2 className="mb-0 press-contact-title">For Features, Interviews &amp; Collaborations</h2>
+          </div>
 
           <form onSubmit={handleSubmit} className="press-contact-form">
             {submitted ? (
@@ -77,12 +84,46 @@ export default function PressRoomContact() {
       </div>
 
       <style jsx>{`
-        /* Phones: the form sits below the image */
+        /* Phones: one paper card with the seal on its top edge, heading, then the form */
+        .press-contact {
+          background: #F7EDD6 url('/images/press%20room/press_contact_paper.webp') center / cover;
+          margin-top: 26px;
+          padding: 0 20px 28px;
+          border-radius: 2px;
+          box-shadow: 0 2px 10px rgba(66, 34, 7, 0.06);
+        }
+        .press-contact-mobile-head {
+          padding-top: 38px;
+          position: relative;
+        }
+        .press-contact-seal {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          width: 52px;
+          height: 52px;
+          transform: translate(-50%, -50%);
+          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+        }
+        .press-contact-eyebrow {
+          font-family: 'Italianno', cursive;
+          font-size: 26px;
+          color: #A44E0E;
+          line-height: 1;
+          margin-bottom: 4px;
+        }
+        .press-contact-title {
+          font-family: 'Beautique Display', 'Cormorant Garamond', 'Lora', serif;
+          font-size: 20px;
+          font-weight: 400;
+          line-height: 1.25;
+          color: #422207;
+        }
         .press-contact-form {
           display: flex;
           flex-direction: column;
-          gap: 20px;
-          padding: 20px 8px 0;
+          gap: 24px;
+          padding: 24px 0 0;
         }
         .press-contact-fields {
           display: flex;
@@ -96,7 +137,7 @@ export default function PressRoomContact() {
           border-radius: 0;
           padding: 8px 0;
           font-family: 'Larken-Light', 'Larken', 'Lora', serif;
-          font-size: 13px;
+          font-size: 15px;
           color: #422207;
           outline: none;
         }
@@ -112,8 +153,8 @@ export default function PressRoomContact() {
           border: 1px solid #A44E0E;
           color: #62350A;
           font-family: 'Larken', 'Lora', serif;
-          font-size: 14px;
-          padding: 8px 16px;
+          font-size: 15px;
+          padding: 10px 16px;
           transition: all 0.3s ease;
         }
         .press-contact-submit:hover {
@@ -132,6 +173,12 @@ export default function PressRoomContact() {
         /* Tablet and up: the form is laid over the paper, positioned as in the design
            (all values are percentages of the image, so it scales with the screen) */
         @media (min-width: 768px) {
+          .press-contact {
+            background: none;
+            margin-top: 0;
+            padding: 0;
+            box-shadow: none;
+          }
           .press-contact-form {
             position: absolute;
             left: 22.3%;

@@ -38,6 +38,54 @@ export default function PoemsVerseCarousel({ poems = [] }) {
     drag.current = null;
   };
 
+  // Mobile arrows: move one card at a time, wrapping around at either end
+  const step = (dir) => {
+    const el = trackRef.current;
+    const card = el?.querySelector('.poem-card');
+    if (!card) return;
+    const width = card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
+    const max = el.scrollWidth - el.clientWidth;
+    let left = el.scrollLeft + dir * width;
+    if (left > max + 2) left = 0;
+    else if (left < -2) left = max;
+    el.scrollTo({ left, behavior: 'smooth' });
+  };
+
+  const viewAllButton = (className) => (
+    <a
+      href="https://spillwords.com/author/monikachugh/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`btn-figma-outline align-items-center justify-content-center text-decoration-none ${className}`}
+      style={{
+        fontFamily: "'Larken', 'Lora', serif",
+        fontSize: '15px',
+        color: '#62350A',
+        border: '0.75px solid #A44E0E',
+        borderRadius: 0,
+        backgroundColor: 'transparent',
+        width: '165px',
+        height: '41px',
+        padding: '10px',
+        gap: '10px',
+        transition: 'all 0.3s ease'
+      }}
+    >
+      View All
+    </a>
+  );
+
+  const arrowButton = (dir) => (
+    <button
+      type="button"
+      onClick={() => step(dir)}
+      aria-label={dir < 0 ? 'Previous poem' : 'Next poem'}
+      className="circle-arrow-btn btn rounded-circle p-0 d-flex d-md-none align-items-center justify-content-center flex-shrink-0 poems-arrow"
+    >
+      <i className={`bi bi-chevron-${dir < 0 ? 'left' : 'right'}`} style={{ fontSize: '14px' }}></i>
+    </button>
+  );
+
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -60,7 +108,7 @@ export default function PoemsVerseCarousel({ poems = [] }) {
       <div className="container-fluid px-3 px-md-4 px-lg-5 max-w-1400 mx-auto">
 
         {/* Section Header */}
-        <div className="text-center mb-5">
+        <div className="text-center mb-3 mb-md-5">
           <span
             className="d-block mb-1"
             style={{
@@ -93,11 +141,10 @@ export default function PoemsVerseCarousel({ poems = [] }) {
           {/* Left: intro + View All */}
           <div className="poems-intro text-center text-xl-start">
             <p
-              className="mb-4"
+              className="mb-0 mb-md-4 poems-intro-text"
               style={{
                 fontFamily: "'Larken-Light', serif",
                 fontWeight: 400,
-                fontSize: '14px',
                 lineHeight: '145%',
                 letterSpacing: '-0.01em',
                 color: '#010101A3'
@@ -106,31 +153,14 @@ export default function PoemsVerseCarousel({ poems = [] }) {
               My poems come from lived experience. The moments I&apos;ve felt too deeply to stay silent about. Raw emotions. Untold truths. Nothing is polished before it&apos;s honest; I&apos;d rather a line feel true than perfect. Unspoken feelings - the grief, the healing, the tiny wins, so that others might recognize a piece of themselves in it too.
             </p>
 
-            <a
-              href="https://spillwords.com/author/monikachugh/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-figma-outline d-inline-flex align-items-center justify-content-center text-decoration-none"
-              style={{
-                fontFamily: "'Larken', 'Lora', serif",
-                fontSize: '15px',
-                color: '#62350A',
-                border: '0.75px solid #A44E0E',
-                borderRadius: 0,
-                backgroundColor: 'transparent',
-                width: '165px',
-                height: '41px',
-                padding: '10px',
-                gap: '10px',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              View All
-            </a>
+            {/* Tablet/desktop: View All sits under the intro; on mobile it moves below the cards */}
+            {viewAllButton('d-none d-md-inline-flex')}
           </div>
 
           {/* Right: scrolling row of poem cards + progress bar */}
           <div className="poems-carousel">
+            <div className="d-flex align-items-center gap-2 gap-sm-3">
+            {arrowButton(-1)}
             <div
               ref={trackRef}
               className="poems-track"
@@ -191,12 +221,17 @@ export default function PoemsVerseCarousel({ poems = [] }) {
                 </article>
               ))}
             </div>
+            {arrowButton(1)}
+            </div>
 
-            <div className="poems-progress" aria-hidden="true">
+            <div className="poems-progress d-none d-md-block" aria-hidden="true">
               <div
                 className="poems-progress-thumb"
                 style={{ width: `${bar.size * 100}%`, left: `${bar.offset * 100}%` }}
               ></div>
+            </div>
+            <div className="text-center mt-4 d-md-none">
+              {viewAllButton('d-inline-flex')}
             </div>
           </div>
 
@@ -210,8 +245,46 @@ export default function PoemsVerseCarousel({ poems = [] }) {
           gap: 32px;
         }
         .poems-intro {
-          max-width: 420px;
+          max-width: 560px;
           margin: 0 auto;
+        }
+        .poems-intro-text {
+          font-size: 15px;
+          color: #4A423B !important;
+        }
+        .poems-arrow {
+          width: 38px;
+          height: 38px;
+          border: 1px solid #A44E0E;
+          color: #422207;
+          background-color: transparent;
+        }
+        /* Mobile: one card at a time, centred between the arrows */
+        @media (max-width: 767.98px) {
+          .poems-track {
+            flex: 1 1 auto;
+            min-width: 0;
+            gap: 16px;
+            padding: 6px 6px 18px;
+            scroll-snap-type: x mandatory;
+          }
+          .poem-card {
+            width: 100%;
+            scroll-snap-align: center;
+          }
+        }
+        @media (min-width: 768px) {
+          .poems-intro {
+            max-width: 420px;
+          }
+          .poems-intro-text {
+            font-size: 14px;
+            color: #010101A3 !important;
+          }
+          .poems-track {
+            flex: 1 1 auto;
+            min-width: 0;
+          }
         }
         .poems-carousel {
           min-width: 0;

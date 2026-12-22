@@ -94,16 +94,22 @@ export default function PressRoomGallery() {
       </div>
 
       <style jsx>{`
+        /* Mobile: cards stack, so give each one clear air and a thin rule under its title,
+           making it obvious which title belongs to which photo */
         .press-gallery {
           display: grid;
           grid-template-columns: 1fr;
-          gap: 28px;
+          gap: 44px;
           max-width: 1000px;
         }
         .press-gallery-col {
           display: flex;
           flex-direction: column;
-          gap: 28px;
+          gap: 44px;
+        }
+        .featured-gallery-card {
+          padding-bottom: 18px;
+          border-bottom: 1px solid #E2D1BE;
         }
         /* Hover: arrow slides right (and loops back in), photo zooms in a touch */
         .gallery-img {
@@ -153,6 +159,13 @@ export default function PressRoomGallery() {
           }
           .press-gallery-col.is-offset {
             margin-top: 40px;
+          }
+          .press-gallery-col {
+            gap: 28px;
+          }
+          .featured-gallery-card {
+            padding-bottom: 0;
+            border-bottom: 0;
           }
         }
       `}</style>

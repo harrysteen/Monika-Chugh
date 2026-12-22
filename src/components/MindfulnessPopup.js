@@ -23,7 +23,7 @@ const OPEN_PARAM = 'challenge';
 const OPEN_VALUE = 'mindfulness';
 
 // Pages where the popup never appears
-const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed', '/little-pauses/dosha-quiz-confirmed'];
+const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed', '/little-pauses/dosha-quiz-confirmed', '/little-pauses/poem-mood-confirmed'];
 
 const rememberSignedUp = () => {
   try {

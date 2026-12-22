@@ -156,6 +156,12 @@ export default function PoemsPushcartSection() {
   const active = FEATURED.find((p) => p.id === activeId);
   const others = FEATURED.filter((p) => p.id !== activeId);
 
+  // Mobile arrows on the image step through the featured poems (wrapping around)
+  const showSibling = (dir) => {
+    const i = FEATURED.findIndex((p) => p.id === activeId);
+    setActiveId(FEATURED[(i + dir + FEATURED.length) % FEATURED.length].id);
+  };
+
   // Custom scrollbar for long poems (thin light track with a brown thumb, as in the design)
   const linesRef = useRef(null);
   const [thumb, setThumb] = useState({ show: false, size: 0, top: 0 });
@@ -222,14 +228,26 @@ export default function PoemsPushcartSection() {
           <div className="featured-grid">
 
             {/* Image */}
-            <div className="featured-image">
+            <div className="featured-image position-relative">
               <img src={active.image} alt={active.title} className="w-100 h-100 d-block" style={{ objectFit: 'cover' }} />
+              {/* Mobile/tablet: arrows over the image replace the thumbnails */}
+              {[-1, 1].map((dir) => (
+                <button
+                  key={dir}
+                  type="button"
+                  onClick={() => showSibling(dir)}
+                  aria-label={dir < 0 ? 'Previous featured poem' : 'Next featured poem'}
+                  className={`featured-arrow ${dir < 0 ? 'is-prev' : 'is-next'} d-flex d-lg-none align-items-center justify-content-center rounded-circle p-0`}
+                >
+                  <i className={`bi bi-chevron-${dir < 0 ? 'left' : 'right'}`} style={{ fontSize: '13px' }}></i>
+                </button>
+              ))}
             </div>
 
             {/* Poem (scrolls if it is taller than the image) */}
             <div className="featured-poem">
               <h3
-                className="mb-2"
+                className="mb-2 text-center text-lg-start"
                 style={{ fontFamily: "'Beautique Display', 'Cormorant Garamond', serif", fontSize: '28px', color: '#422207', fontWeight: 400 }}
               >
                 {active.title}
@@ -253,7 +271,7 @@ export default function PoemsPushcartSection() {
             </div>
 
             {/* Small covers - click to show that poem here */}
-            <div className="featured-thumbs">
+            <div className="featured-thumbs d-none d-lg-flex">
               {others.map((p) => (
                 <button key={p.id} type="button" className="featured-thumb" onClick={() => setActiveId(p.id)} aria-label={`Show ${p.title}`}>
                   <span className="d-block mb-1">{p.thumb.label}</span>
@@ -298,8 +316,38 @@ export default function PoemsPushcartSection() {
         .featured-image {
           aspect-ratio: 368 / 554;
           max-width: 420px;
-          width: 100%;
+          /* leave room for the arrows on both sides */
+          width: calc(100% - 96px);
           margin: 0 auto;
+        }
+        /* Mobile/tablet: arrows sit beside the image (outside it), as in Figma */
+        .featured-arrow {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 32px;
+          height: 32px;
+          border: 1px solid #A44E0E;
+          background: transparent;
+          color: #422207;
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .featured-arrow:hover {
+          background: #7B380E;
+          color: #FFFDF9;
+        }
+        .featured-arrow.is-prev {
+          left: -44px;
+        }
+        .featured-arrow.is-next {
+          right: -44px;
+        }
+        /* Mobile/tablet: poem centred under the image, story justified */
+        .featured-poem-lines {
+          text-align: center;
+        }
+        .featured-story p {
+          text-align: justify;
         }
         .featured-poem-lines {
           font-family: 'Dancing Script', cursive;
@@ -348,14 +396,19 @@ export default function PoemsPushcartSection() {
           }
           .featured-image {
             max-width: none;
+            width: 100%;
           }
           .featured-poem {
             align-self: stretch;
             position: relative;
             max-width: 440px;
           }
+          .featured-story p {
+            text-align: left;
+          }
           /* The poem never makes the card taller than the image: long poems scroll */
           .featured-poem-lines {
+            text-align: left;
             position: absolute;
             top: 44px;
             left: 0;

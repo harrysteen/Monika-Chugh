@@ -28,7 +28,7 @@ export default function EventsMoreMoments() {
           </span>
           <h2
             className="font-beautique fw-normal mb-0"
-            style={{ color: '#422207', fontSize: 'clamp(21px, 2.2vw, 26px)', letterSpacing: '0.01em' }}
+            style={{ color: '#422207', fontSize: 'clamp(18px, 2.2vw, 26px)', letterSpacing: '0.01em' }}
           >
             More moments are waiting to unfold
           </h2>
@@ -37,11 +37,15 @@ export default function EventsMoreMoments() {
         {/* Stamp card design (text, photos and "Let's Stay Connected" are part of the image);
             the email form sits on top of it */}
         <div className="events-form position-relative w-100">
-          <img
-            src="/images/events/events_form_bg.webp"
-            alt="New gatherings, conversations and creative experiences are coming soon. Be the first to know about them. Let's stay connected!"
-            className="w-100 h-auto d-block"
-          />
+          {/* Phones get the stamp cropped out of the wide design, so it fills the screen */}
+          <picture>
+            <source media="(min-width: 768px)" srcSet="/images/events/events_form_bg.webp" />
+            <img
+              src="/images/events/events_form_bg_mobile.webp"
+              alt="New gatherings, conversations and creative experiences are coming soon. Be the first to know about them. Let's stay connected!"
+              className="w-100 h-auto d-block"
+            />
+          </picture>
 
           <div className="events-form-overlay">
             {submitted ? (
@@ -65,18 +69,21 @@ export default function EventsMoreMoments() {
       </div>
 
       <style jsx>{`
-        /* Phones: the form sits below the image */
+        /* Phones: the form sits on the stamp under its text, as in Figma
+           (percentages of the cropped mobile image) */
         .events-form-overlay {
-          padding: 16px 8px 0;
-          display: flex;
-          justify-content: center;
+          position: absolute;
+          left: 10.1%;
+          width: 48.2%;
+          top: 63%;
+          height: 11.5%;
+          min-height: 28px;
         }
         .events-form-box {
           display: flex;
           align-items: stretch;
           width: 100%;
-          max-width: 380px;
-          height: 44px;
+          height: 100%;
           border: 1px solid #62350A;
         }
         .events-form-box input {
@@ -84,9 +91,9 @@ export default function EventsMoreMoments() {
           min-width: 0;
           border: 0;
           background: transparent;
-          padding: 0 14px;
+          padding: 0 10px;
           font-family: 'Larken', serif;
-          font-size: 14px;
+          font-size: 11px;
           color: #422207;
           outline: none;
         }
@@ -97,9 +104,9 @@ export default function EventsMoreMoments() {
           flex-shrink: 0;
           border: 0;
           background: transparent;
-          padding: 0 16px;
+          padding: 0 10px;
           font-family: 'Larken', serif;
-          font-size: 14px;
+          font-size: 11px;
           color: #422207;
           transition: all 0.3s ease;
         }
@@ -109,9 +116,13 @@ export default function EventsMoreMoments() {
         }
         .events-form-thanks {
           font-family: 'Larken', serif;
-          font-size: 15px;
+          font-size: 12px;
           color: #422207;
           text-align: center;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         /* Tablet and up: the form is laid over the stamp, where the design has it
@@ -123,8 +134,10 @@ export default function EventsMoreMoments() {
             width: 31.6%;
             top: 63.4%;
             height: 8.6%;
-            padding: 0;
-            display: block;
+            min-height: 0;
+          }
+          .events-form-thanks {
+            font-size: 15px;
           }
           .events-form-box {
             max-width: none;
@@ -134,12 +147,6 @@ export default function EventsMoreMoments() {
           .events-form-box input,
           .events-form-box button {
             font-size: clamp(11px, 1.1vw, 14px);
-          }
-          .events-form-thanks {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
           }
         }
       `}</style>

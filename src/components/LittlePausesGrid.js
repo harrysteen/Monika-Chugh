@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import DoshaQuizPopup from './DoshaQuizPopup';
+import DoshaQuizPopup, { EMAIL_POPUPS } from './DoshaQuizPopup';
 
 const IMG = '/images/little-pauses';
 
@@ -9,9 +9,10 @@ const IMG = '/images/little-pauses';
 // drawn slightly larger than the 174 x 171 circle (same insets as the Figma export).
 const HALO = { w: 174, h: 170.882, inset: '-8.78% -9.07% -9.69% -9.07%' };
 
-// The six activities. `href` is where the button goes; `popup: 'dosha'` opens the email
-// popup that sends the dosha quiz link through Kit. With neither, the button shows a
-// "coming soon" note instead.
+// The six activities. `popup` ('dosha', 'poem-mood') opens the email popup that sends the
+// activity's link through Kit (see EMAIL_POPUPS in DoshaQuizPopup). `href` is where the
+// button goes otherwise, including while a popup's Kit form id is not set yet. With
+// neither, the button shows a "coming soon" note instead.
 // Illustration sizes, positions and crops are taken from the Figma design (174 x 172 frame).
 const PAUSES = [
   {
@@ -35,7 +36,8 @@ const PAUSES = [
     title: 'A poem for your mood',
     text: "Sometimes the right words find us at the right time. Tell me how you're feeling today, and I'll open my book to the page meant for you.",
     cta: 'Find Your Poem',
-    href: '',
+    href: '/little-pauses/poem-mood.html',
+    popup: 'poem-mood',
     bg: '#FDFCF2',
     art: {
       halos: [],
@@ -146,6 +148,7 @@ function PauseCard({ pause }) {
   const [showSoon, setShowSoon] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
   const closePopup = useCallback(() => setPopupOpen(false), []);
+  const hasPopup = Boolean(pause.popup && EMAIL_POPUPS[pause.popup]?.formId);
 
   return (
     <article className="pause-card" style={{ backgroundColor: pause.bg }}>
@@ -157,12 +160,12 @@ function PauseCard({ pause }) {
       <p className="pause-text">{pause.text}</p>
 
       <div className="pause-cta-wrap">
-        {pause.href ? (
-          <a href={pause.href} className="pause-cta">{pause.cta}</a>
-        ) : pause.popup ? (
+        {hasPopup ? (
           <button type="button" className="pause-cta" aria-haspopup="dialog" onClick={() => setPopupOpen(true)}>
             {pause.cta}
           </button>
+        ) : pause.href ? (
+          <a href={pause.href} className="pause-cta">{pause.cta}</a>
         ) : (
           <button type="button" className="pause-cta" onClick={() => setShowSoon(true)}>
             {pause.cta}
@@ -170,7 +173,7 @@ function PauseCard({ pause }) {
         )}
         <p className="pause-soon" aria-live="polite">{showSoon ? 'Coming soon, stay tuned' : ''}</p>
       </div>
-      {pause.popup === 'dosha' && <DoshaQuizPopup open={popupOpen} onClose={closePopup} />}
+      {hasPopup && <DoshaQuizPopup kind={pause.popup} open={popupOpen} onClose={closePopup} />}
     </article>
   );
 }

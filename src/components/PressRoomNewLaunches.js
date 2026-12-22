@@ -125,13 +125,13 @@ export default function PressRoomNewLaunches() {
         </div>
 
         {/* Books Carousel: arrows either side of a horizontally scrolling track */}
-        <div className="d-flex align-items-center gap-2 gap-md-3">
+        <div className="d-flex align-items-start align-items-sm-center gap-2 gap-md-3">
           <button
             type="button"
             onClick={() => scrollByItem('left')}
             disabled={!canScrollLeft}
             aria-label="Previous books"
-            className="circle-arrow-btn btn rounded-circle p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+            className="circle-arrow-btn btn rounded-circle p-0 d-flex align-items-center justify-content-center flex-shrink-0 launches-arrow"
             style={arrowStyle(canScrollLeft)}
           >
             <i className="bi bi-chevron-left" style={{ fontSize: '14px' }}></i>
@@ -246,7 +246,7 @@ export default function PressRoomNewLaunches() {
             onClick={() => scrollByItem('right')}
             disabled={!canScrollRight}
             aria-label="Next books"
-            className="circle-arrow-btn btn rounded-circle p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+            className="circle-arrow-btn btn rounded-circle p-0 d-flex align-items-center justify-content-center flex-shrink-0 launches-arrow"
             style={arrowStyle(canScrollRight)}
           >
             <i className="bi bi-chevron-right" style={{ fontSize: '14px' }}></i>
@@ -267,6 +267,12 @@ export default function PressRoomNewLaunches() {
         }
         .launches-track::-webkit-scrollbar {
           display: none;
+        }
+        /* Phones: cover and text stack, so centre the arrows on the 320px cover, not the whole card */
+        @media (max-width: 575.98px) {
+          .launches-arrow {
+            margin-top: 139px; /* (320 - 42) / 2 */
+          }
         }
         /* 1 book per view on phones/tablets, 2 on desktop with the next one peeking in */
         .launch-item {

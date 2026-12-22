@@ -5,11 +5,10 @@ import React from 'react';
 // Torn-paper notes laid over the hero photo. Positions are % of the photo
 // (centre point), width is % of the photo width, rotate is in degrees.
 const heroNotes = [
-  { id: 'rotary', x: 18.4, y: 15, width: 33, rotate: -8, text: 'International Rotary\nPoet of the Year 2025', align: 'center' },
-  { id: 'publications', x: 82.2, y: 8.9, width: 23.4, rotate: 2, text: 'More than 30\npublications', align: 'center' },
-  { id: 'pushcart', x: 92.6, y: 38.6, width: 24.5, rotate: 90, text: 'Pushcart Poetry\nAward nominee', align: 'center' },
-  { id: 'mission', x: 16, y: 54.7, width: 26, rotate: -1, text: 'My Mission :\n\nTo heal someone, somewhere on this beautiful planet, through the magic of my words', align: 'left' },
-  { id: 'quote-cafe', x: 79, y: 79.2, width: 39.6, rotate: 1, text: 'In \u201cQuote Cafe \u2013 The Silent Soul\u201d, the author delicately explores the profound human experiences of loneliness, pain, and betrayal', align: 'left' }
+  { id: 'rotary', x: 7.1, y: 49.8, width: 59, rotate: -90, text: 'International Rotary Poet of the Year 2025', align: 'center' },
+  { id: 'mission', x: 82.3, y: 20.6, width: 27.5, rotate: 1, text: 'My Mission :\n\nTo heal someone, somewhere on this beautiful planet, through the magic of my words', align: 'left' },
+  { id: 'pushcart', x: 92.1, y: 61.6, width: 23.7, rotate: 90, text: 'Pushcart Poetry\nAward nominee', align: 'center' },
+  { id: 'publications', x: 85, y: 89.8, width: 22.8, rotate: -1, text: 'More than 30\npublications', align: 'center' }
 ];
 
 // Jagged outline for a torn paper edge (fixed pattern so it never changes between renders)
@@ -61,8 +60,8 @@ export default function PressRoomHero() {
         {/* Hero photo with torn-paper notes on top */}
         <div className="w-100 mb-5 overflow-hidden shadow-sm position-relative press-hero" style={{ borderRadius: '2px' }}>
           <img 
-            src="/images/press%20room/press_room_hero_v2.webp" 
-            alt="Monika Chugh seated by a fireplace" 
+            src="/images/press%20room/press_room_hero_v3.webp" 
+            alt="Monika Chugh in her kitchen beside two of her art canvases" 
             className="w-100 h-auto d-block" 
             style={{ width: '100%', height: 'auto' }}
           />

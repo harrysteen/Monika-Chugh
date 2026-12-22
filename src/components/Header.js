@@ -79,10 +79,10 @@ export default function Header({ activePage = 'home' }) {
               <a href="/" className={`figma-nav-item py-1 ${activePage === 'home' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Home</a>
               <a href="/my-story" className={`figma-nav-item py-1 ${activePage === 'my-story' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>My Story</a>
               <a href="/books" className={`figma-nav-item py-1 ${activePage === 'books' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Books</a>
-              <a href="/blogs" className={`figma-nav-item py-1 ${activePage === 'blogs' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Blogs</a>
-              <a href="/little-pauses" className={`figma-nav-item py-1 ${activePage === 'little-pauses' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Freebies</a>
               <a href="https://www.etsy.com/in-en/shop/CanvasandQuotations?etsrc=sdt" target="_blank" rel="noopener noreferrer" className="figma-nav-item py-1" onClick={() => setMobileMenuOpen(false)}>Canvas & Quotations</a>
               <a href="/poems-articles" className={`figma-nav-item py-1 ${activePage === 'poems-articles' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Poems & Articles</a>
+              <a href="/blogs" className={`figma-nav-item py-1 ${activePage === 'blogs' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Blogs</a>
+              <a href="/little-pauses" className={`figma-nav-item py-1 ${activePage === 'little-pauses' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Freebies</a>
               <a href="/press-room" className={`figma-nav-item py-1 ${activePage === 'press-room' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Press Room</a>
               <a href="/events" className={`figma-nav-item py-1 ${activePage === 'events' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Events</a>
               <a href="https://www.aarogini.com/arogini-in-action/" target="_blank" rel="noopener noreferrer" className="figma-nav-item py-1" onClick={() => setMobileMenuOpen(false)}>Ārogini</a>

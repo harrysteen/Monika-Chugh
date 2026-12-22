@@ -11,6 +11,59 @@ const QUOTE_CAFE_CARDS = {
   }
 };
 
+// Each card's alt text is 'Words from Name: “quote” date'; on phones the card is rebuilt
+// from it as live text (the design images' handwriting is too small to read there).
+const parseCard = (alt) => {
+  const m = alt.match(/^Words from ([^:]+):\s*“([\s\S]*)”\s*(\S+)$/);
+  return m ? { name: m[1], quote: m[2], date: m[3] } : { name: '', quote: alt, date: '' };
+};
+
+function MobileCard({ card }) {
+  const { name, quote, date } = parseCard(card.alt);
+  return (
+    <figure className="praise-mobile-card mb-0">
+      <span className="d-block praise-mobile-from">words from</span>
+      {name && <span className="d-block praise-mobile-name">~{name.toLowerCase()}</span>}
+      <blockquote className="praise-mobile-quote mb-0">{quote}</blockquote>
+      {date && <figcaption className="praise-mobile-date">{date}</figcaption>}
+      <style jsx>{`
+        .praise-mobile-card {
+          background: #F6EAD2 url('/images/books/praise_card_blank.webp') center / 100% 100% no-repeat;
+          padding: 26px 24px 18px;
+          text-align: center;
+          box-shadow: 0 4px 14px rgba(66, 34, 7, 0.12);
+        }
+        .praise-mobile-from {
+          font-family: 'Beautique Display', 'Cormorant Garamond', serif;
+          font-size: 22px;
+          color: #422207;
+          line-height: 1.1;
+        }
+        .praise-mobile-name {
+          font-family: 'Italianno', cursive;
+          font-size: 24px;
+          color: #8B4715;
+          line-height: 1;
+          margin-bottom: 14px;
+        }
+        .praise-mobile-quote {
+          font-family: 'Dancing Script', cursive;
+          font-size: 18px;
+          line-height: 1.45;
+          color: #6B3A14;
+        }
+        .praise-mobile-date {
+          font-family: 'Larken', 'Lora', serif;
+          font-size: 13px;
+          color: #8B4715;
+          text-align: right;
+          margin-top: 14px;
+        }
+      `}</style>
+    </figure>
+  );
+}
+
 // Two review cards (finished design images). Defaults are Quote Cafè's.
 export default function BookPraiseTestimonials({
   title = 'Praise for Quote Cafè - Thoughts In a Cup',
@@ -24,7 +77,7 @@ export default function BookPraiseTestimonials({
       <div className="container-fluid px-3 px-md-4 px-lg-5 max-w-1400 mx-auto">
 
         {/* Header */}
-        <div className="text-center mb-5 pb-2">
+        <div className="text-center mb-4 mb-md-5 pb-md-2">
           <span
             className="d-block mb-1"
             style={{
@@ -52,7 +105,14 @@ export default function BookPraiseTestimonials({
         </div>
 
         {/* Two vintage cards (finished design images); the larger one overlaps the first slightly */}
-        <div className={`praise-cards mx-auto pt-2 pb-4 ${align === 'center' ? 'is-centered' : ''}`}>
+        {/* Phones: readable text cards */}
+        <div className="d-flex d-md-none flex-column gap-4 mx-auto pb-3" style={{ maxWidth: '440px' }}>
+          <MobileCard card={small} />
+          <MobileCard card={large} />
+        </div>
+
+        {/* Tablet and up: the finished design images */}
+        <div className={`praise-cards mx-auto pt-2 pb-4 d-none d-md-flex ${align === 'center' ? 'is-centered' : ''}`}>
           <img src={small.src} alt={small.alt} className="praise-card praise-card-small" />
           <img src={large.src} alt={large.alt} className="praise-card praise-card-large" />
         </div>

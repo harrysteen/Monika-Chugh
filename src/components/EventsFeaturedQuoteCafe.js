@@ -222,14 +222,14 @@ export default function EventsFeaturedQuoteCafe({ activeTab = 'quote-cafe' }) {
         <div className="text-center max-w-4xl mx-auto mb-5">
           <h2
             className="mb-2"
-            style={{ fontFamily: "'Larken-Medium', serif", fontWeight: 400, fontStyle: 'normal', fontSize: '35px', lineHeight: '140%', letterSpacing: '0', color: '#502C0A' }}
+            style={{ fontFamily: "'Larken-Medium', serif", fontWeight: 400, fontStyle: 'normal', fontSize: 'clamp(22px, 3.2vw, 35px)', lineHeight: '130%', letterSpacing: '0', color: '#502C0A' }}
           >
             {event.title}
           </h2>
 
           <h4
             className="mb-3"
-            style={{ fontFamily: "'Larken-Medium', serif", fontWeight: 400, fontStyle: 'normal', fontSize: '17px', lineHeight: '145%', letterSpacing: '0', color: '#010101B2' }}
+            style={{ fontFamily: "'Larken-Medium', serif", fontWeight: 400, fontStyle: 'normal', fontSize: 'clamp(14px, 1.6vw, 17px)', lineHeight: '145%', letterSpacing: '0', color: '#010101B2' }}
           >
             {event.meta}
           </h4>

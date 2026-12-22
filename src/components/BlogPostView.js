@@ -125,8 +125,8 @@ export default function BlogPostView({ post, latestPosts = [], relatedPosts = []
         {/* Article Body: 2 Columns (Sidebar on Left + Content on Right) */}
         <div className="row g-4 g-lg-5 mx-auto mb-5 pb-4" style={{ maxWidth: '1200px' }}>
 
-          {/* Left Sidebar: Latest Blogs */}
-          <div className="col-12 col-lg-4 col-xl-3">
+          {/* Left Sidebar: Latest Blogs (on mobile/tablet it comes after the article, before Related Blogs) */}
+          <div className="col-12 col-lg-4 col-xl-3 order-2 order-lg-1">
             {latestPosts.length > 0 && (
               <div className="blog-sidebar-box">
                 <h3
@@ -188,7 +188,7 @@ export default function BlogPostView({ post, latestPosts = [], relatedPosts = []
           </div>
 
           {/* Right Column: Article Text (first letter shown as a drop cap) */}
-          <div className="col-12 col-lg-8 col-xl-9 ps-lg-4 blog-article-col">
+          <div className="col-12 col-lg-8 col-xl-9 ps-lg-4 blog-article-col order-1 order-lg-2">
             <div
               className="blog-portable-body"
               style={{

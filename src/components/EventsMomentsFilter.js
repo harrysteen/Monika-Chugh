@@ -33,7 +33,7 @@ export default function EventsMomentsFilter({ activeTab = 'quote-cafe', onTabCha
           </span>
           <h2 
             className="font-beautique fw-normal mb-0" 
-            style={{ color: '#422207', fontSize: 'clamp(21px, 2.2vw, 26px)', letterSpacing: '0.01em' }}
+            style={{ color: '#422207', fontSize: 'clamp(18px, 2.2vw, 26px)', letterSpacing: '0.01em' }}
           >
             Where stories become shared experiences
           </h2>
@@ -82,7 +82,8 @@ export default function EventsMomentsFilter({ activeTab = 'quote-cafe', onTabCha
                     className="btn p-0 bg-transparent border-0 text-nowrap transition-all"
                     style={{
                       fontFamily: "'Larken', 'Lora', serif",
-                      fontSize: '16px',
+                      // smaller on phones so the long "…Book launch" tab isn't cut off
+                      fontSize: 'clamp(12.5px, 1.7vw, 16px)',
                       fontWeight: isActive ? 600 : 400,
                       color: isActive ? '#A44E0E' : '#502C0A',
                       borderBottom: isActive ? '2px solid #A44E0E' : '2px solid transparent',

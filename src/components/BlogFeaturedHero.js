@@ -3,6 +3,25 @@
 export default function BlogFeaturedHero({ post, onSearch, searchQuery }) {
   const href = post ? `/blogs/${post.slug}` : '/blogs';
 
+  const readBlogButton = (
+    <a
+      href={href}
+      className="book-action-btn px-5 py-2 text-decoration-none d-inline-block"
+      style={{
+        border: '1px solid #A44E0E',
+        backgroundColor: 'transparent',
+        color: '#422207',
+        borderRadius: '2px',
+        fontFamily: "'Larken-Thin', 'Larken-Light', 'Lora', serif",
+        fontWeight: 300,
+        fontSize: '15px',
+        letterSpacing: '0.03em'
+      }}
+    >
+      Read Blog
+    </a>
+  );
+
   return (
     <section className="pt-5 pb-0 bg-cream" style={{ backgroundColor: '#FFFDF9' }}>
       <div className="container-fluid px-3 px-md-4 px-lg-5 max-w-1400 mx-auto">
@@ -46,7 +65,7 @@ export default function BlogFeaturedHero({ post, onSearch, searchQuery }) {
               </h2>
 
               <p
-                className="mb-4 text-center mx-auto"
+                className="mb-0 mb-lg-4 text-center mx-auto"
                 style={{
                   fontFamily: "'Larken-Light', 'Larken', 'Lora', serif",
                   fontSize: '15px',
@@ -61,23 +80,9 @@ export default function BlogFeaturedHero({ post, onSearch, searchQuery }) {
                 {post.excerpt}
               </p>
 
-              <div className="text-center w-100">
-                <a
-                  href={href}
-                  className="book-action-btn px-5 py-2 text-decoration-none d-inline-block"
-                  style={{
-                    border: '1px solid #A44E0E',
-                    backgroundColor: 'transparent',
-                    color: '#422207',
-                    borderRadius: '2px',
-                    fontFamily: "'Larken-Thin', 'Larken-Light', 'Lora', serif",
-                    fontWeight: 300,
-                    fontSize: '15px',
-                    letterSpacing: '0.03em'
-                  }}
-                >
-                  Read Blog
-                </a>
+              {/* Desktop: Read Blog under the text; on mobile it moves below the image */}
+              <div className="text-center w-100 d-none d-lg-block">
+                {readBlogButton}
               </div>
             </div>
 
@@ -101,6 +106,9 @@ export default function BlogFeaturedHero({ post, onSearch, searchQuery }) {
                   }}
                 />
               </a>
+              <div className="text-center w-100 mt-4 d-lg-none">
+                {readBlogButton}
+              </div>
             </div>
 
           </div>

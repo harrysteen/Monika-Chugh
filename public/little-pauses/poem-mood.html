@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Poem for Your Mood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Caveat:wght@600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap">
+<style>
+/* VOICE: tender, quiet, unhurried. A poet handing you the right page.
+   IDEA: a poetry book that falls open to the page you need; five moods, five elements (Pañcha).
+   PICTURE: the open poem card, washed in the colour of its element, with a breathing circle.
+   COLOUR and TYPE: each element brings its own wash; plum ink, lotus pink accent. Yeseva One + Nunito Sans.
+   LAYOUT: modest title, mood buttons, then the poem card with the pause prompt and breath beneath. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1e1817);--ink:light-dark(#3b2a2a,#f5ede6);--soft:light-dark(#7a6660,#c9b8ad);
+--plum:light-dark(#5c3a3f,#e6cfc2);--pink:#d0603a;--card:light-dark(#fffcf8,#2a2220);--line:light-dark(#eee2d6,#433836);
+--wash:#eee9f7;--deep:#3f86a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(100deg,#eee9f7 0%,#e4f0f4 25%,#fce6da 50%,#dff0eb 75%,#f7ebd3 100%);padding:clamp(32px,5vw,60px) max(4vw,14px) clamp(28px,4vw,44px)}
+.top .in{max-width:820px;margin:0 auto}
+.top h1{color:#5c3a3f}.top .intro{color:#665550;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:28px max(4vw,14px) 48px}
+h1{font:400 clamp(34px,6vw,50px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 8px;color:var(--plum)}
+.intro{margin:0 0 22px;color:var(--soft);max-width:52ch}
+.ask{font:700 17px "Nunito Sans",sans-serif;margin:0 0 10px}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mood{min-height:76px;padding:10px 8px;border-radius:16px;border:2px solid transparent;background:var(--w,#f5eee8);color:#3b2a2a;font:700 15.5px "Nunito Sans",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.mood small{font-weight:600;font-size:13px;color:var(--d,#7a6660)}
+.mood:hover{border-color:var(--d)}
+.mood[aria-pressed=true]{border-color:var(--d);color:var(--d);box-shadow:0 8px 18px -10px var(--d);transform:translateY(-2px)}
+.mood:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.page{margin-top:24px;border-radius:24px;background:var(--wash);color:#3b2a2a;padding:clamp(24px,5vw,48px);box-shadow:0 20px 44px -26px rgba(92,58,63,.5);transition:background .5s ease}
+.empty{text-align:center;padding:40px 10px;color:#7a6660;font-size:17px}
+.el{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:14.5px;color:var(--deep);font-weight:700;margin:0 0 14px}
+.el span{font-weight:400;color:#7a6660}
+.ptitle{font:400 clamp(26px,4.4vw,36px)/1.15 "Yeseva One",Georgia,serif;margin:0 0 16px;color:var(--deep)}
+.poem{-webkit-user-select:none;user-select:none;font:400 clamp(18px,2.4vw,21px)/1.5 "Yeseva One",Georgia,serif;white-space:pre-line;margin:0;color:#3b2a2a}
+.by{margin:16px 0 0;font-size:14.5px;color:#7a6660}
+.mark{display:inline-block;margin-top:12px;font-size:13px;color:#7a6660;background:rgba(255,255,255,.6);padding:3px 10px;border-radius:999px}
+.pause{margin-top:28px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;background:rgba(255,255,255,.65);border-radius:18px;padding:18px 20px}
+.breath{width:110px;height:110px;display:grid;place-items:center;position:relative}
+.breath i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:var(--deep);opacity:.28;animation:br 10s ease-in-out infinite}
+.breath b{position:relative;font-size:12.5px;color:#3b2a2a;font-weight:700}
+@keyframes br{0%{transform:scale(1)}40%{transform:scale(2.3)}100%{transform:scale(1)}}
+.pause h2{font:400 21px/1.2 "Yeseva One",Georgia,serif;margin:0 0 6px;color:var(--deep)}
+.pause p{margin:0}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.btn.solid{background:#eee9f7;border-color:#e3d3c4;color:#5c3a3f}
+.actions[hidden]{display:none}
+.msg{text-align:center;font-size:14px;color:var(--soft);min-height:20px;margin-top:10px}
+.books{margin-top:36px;padding:clamp(24px,4vw,36px);border-radius:24px;background:linear-gradient(135deg,#f8f1ea 0%,#faf1e9 100%);text-align:center}
+.books h2{font:400 24px/1.2 "Yeseva One",Georgia,serif;color:var(--plum);margin:0 0 6px}
+.books p{margin:0 auto;max-width:54ch;color:#665550}
+.books h2{color:#5c3a3f}
+.titles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.titles span{padding:9px 18px;border-radius:999px;font-weight:700;color:#5c3a3f;background:#eee9f7;border:1.5px solid #fff}
+.titles span:nth-child(2){background:#fce6da;color:#b0604a}.titles span:nth-child(3){background:#dff0eb;color:#2e6a62}
+.sign{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
+@media(max-width:640px){.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.pause{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.breath i{animation:none;transform:scale(1.8)}.page{transition:none}}
+
+.pcs{max-width:var(--pcw,820px);margin:22px auto 0;padding:0 max(4vw,14px)}
+.pcs .pc{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3.4vw,26px) clamp(20px,4vw,30px);background:#5c3a3f;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+.pcs .pc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 20%,rgba(215,170,140,.22),transparent 45%),radial-gradient(circle at 8% 110%,rgba(240,220,200,.12),transparent 45%);pointer-events:none}
+.pcs .pc>*{position:relative}
+.pcs .lbl{display:inline-block;font:700 13px "Nunito Sans",sans-serif;color:#5c3a3f;background:#fce6da;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.pcs h2{font:400 clamp(30px,5vw,40px)/1 "Yeseva One",Georgia,serif;margin:0;color:#fff}
+.pcs .st{font:700 15px "Nunito Sans",sans-serif;color:#ecd3c2;margin:4px 0 8px}
+.pcs p.d{margin:0;font-size:15.5px;line-height:1.55;color:#f3e9e1;max-width:52ch}
+.pcs .els{display:grid;gap:6px;min-width:190px}
+.pcs .els span{display:flex;align-items:center;gap:8px;font:600 14px "Nunito Sans","Noto Sans Devanagari",sans-serif;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px 4px 6px;white-space:nowrap}
+.pcs .els i{width:14px;height:14px;border-radius:50%;flex:none}
+@media(max-width:640px){.pcs .pc{grid-template-columns:minmax(0,1fr)}.pcs .els{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}.pcs .els span{white-space:normal}}
+
+/* PLAYFUL LAYER: warm ivory base, earthy jewel accents, hand-drawn art, a handwritten accent. */
+:root{--bg:light-dark(#fff8ef,#1e1817)}
+header.top.fun{background:#fbeedb!important;background-image:radial-gradient(#f0d3a8 1.2px,transparent 1.4px)!important;background-size:22px 22px!important;position:relative;padding-bottom:58px!important}
+header.top.fun h1{color:#5c3a3f}
+.hd2{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center}
+.hand{font:600 24px/1 "Caveat",cursive;color:#d0603a;margin:0 0 4px;transform:rotate(-2deg);display:inline-block}
+.art{width:100%;max-width:290px;justify-self:center;filter:drop-shadow(0 14px 22px rgba(181,128,46,.25));overflow:visible}
+.art .spin{transform-origin:150px 150px;animation:fspin 60s linear infinite}
+.art .drift{animation:drift 7s ease-in-out infinite}.art .drift:nth-of-type(2n){animation-duration:9s;animation-delay:-3s}
+.art .glow{transform-origin:150px 150px;animation:glow 5s ease-in-out infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-10px) rotate(12deg)}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:40px;display:block}
+.fstripe{position:relative;overflow:hidden}
+.fstripe::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#6a55a0 0 20%,#3f86a0 20% 40%,#d0603a 40% 60%,#2e8077 60% 80%,#b5802e 80%);z-index:2}
+.btn.main,.btn.solid{background:#d0603a!important;border-color:#d0603a!important;color:#fff!important}
+.pcs .pc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(243,178,63,.35)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;top:-12px;left:var(--x);width:9px;height:9px;border-radius:50%;background:var(--c);opacity:0;animation:fall 2.6s ease-out var(--dl) forwards}
+.confetti i:nth-child(3n){border-radius:2px}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(260px) rotate(200deg)}}
+@media(max-width:640px){.hd2{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.art .spin,.art .drift,.art .glow{animation:none}.confetti{display:none}}
+.page{border:1.5px solid rgba(240,223,196,.9)}.mood{box-shadow:0 6px 14px -12px rgba(92,58,63,.6)}.mood[aria-pressed=true]{transform:translateY(-3px) rotate(-1deg)}
+.books .titles span{box-shadow:0 6px 12px -10px rgba(92,58,63,.6)}</style>
+</head>
+<body>
+<header class="top fun"><div class="in hd2">
+<div class="hcol">
+ <p class="hand">words for how you feel</p>
+ <h1>A poem for your mood</h1>
+ <p class="intro">Sometimes the right words find us at the right time. Tell me how you're feeling today, and I'll open my book to the page meant for you.</p>
+</div>
+<svg class="art" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="140" fill="#fff4e2"/><g class="spin"><circle cx="150" cy="150" r="108" fill="none" stroke="#e3c59a" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="282.0" cy="150.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="274.0" cy="195.1" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="251.1" cy="234.8" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="216.0" cy="264.3" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="172.9" cy="280.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="127.1" cy="280.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="84.0" cy="264.3" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="48.9" cy="234.8" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="26.0" cy="195.1" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="18.0" cy="150.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="26.0" cy="104.9" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="48.9" cy="65.2" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="84.0" cy="35.7" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="127.1" cy="20.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="172.9" cy="20.0" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="216.0" cy="35.7" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="251.1" cy="65.2" r="2.6" fill="#e3a53a" opacity=".7"/><circle cx="274.0" cy="104.9" r="2.6" fill="#e3a53a" opacity=".7"/></g>
+<path d="M58 118 Q104 96 150 116 V226 Q104 206 58 228Z" fill="#fffdf8" stroke="#d9b98a" stroke-width="2"/>
+<path d="M242 118 Q196 96 150 116 V226 Q196 206 242 228Z" fill="#fffdf8" stroke="#d9b98a" stroke-width="2"/>
+<path d="M150 116 V226" stroke="#c8a070" stroke-width="2"/>
+<path d="M72 136 Q103 124 138 134" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M162 134 Q197 124 228 136" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M72 152 Q103 140 138 150" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M162 150 Q197 140 228 152" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M72 168 Q103 156 138 166" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M162 166 Q197 156 228 168" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M72 184 Q103 172 138 182" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M162 182 Q197 172 228 184" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M72 200 Q103 188 138 198" stroke="#e8d3b4" stroke-width="2" fill="none"/><path d="M162 198 Q197 188 228 200" stroke="#e8d3b4" stroke-width="2" fill="none"/>
+<g class="drift"><ellipse cx="96" cy="72" rx="9" ry="16" fill="#d9867e" transform="rotate(-30 96 72)"/></g>
+<g class="drift"><ellipse cx="150" cy="58" rx="9" ry="16" fill="#f3b23f" transform="rotate(10 150 58)"/></g>
+<g class="drift"><ellipse cx="206" cy="78" rx="9" ry="16" fill="#d9867e" transform="rotate(35 206 78)"/></g>
+<g class="drift"><ellipse cx="124" cy="92" rx="6" ry="11" fill="#b9a8e0" transform="rotate(-10 124 92)"/></g>
+<g class="drift"><ellipse cx="182" cy="96" rx="6" ry="11" fill="#8fc9bd" transform="rotate(20 182 96)"/></g>
+</svg>
+</div><svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 40 300 0 450 18 S750 38 900 16 S1100 2 1200 20 V40 H0Z" fill="#fff8ef"/></svg>
+</header>
+<aside class="pcs" style="--pcw:820px" aria-label="Coming soon: Pañcha"><div class="pc">
+ <div>
+  <span class="lbl">Coming soon · my next book</span>
+  <h2>Pañcha</h2>
+  <p class="st">Five Elements | One Breath</p>
+  <p class="d">A book of short poems shaped by Ayurveda and the five great elements: space, air, fire, water and earth. Twenty-five poems, five for each element, written from the heart long before I knew the elements were already living inside them.</p>
+ </div>
+ <div class="els" aria-hidden="true">
+  <span><i style="background:#b9a8e0"></i>Akasha · Khamoshi</span>
+  <span><i style="background:#9cc9da"></i>Vayu · Saans</span>
+  <span><i style="background:#f0a070"></i>Agni · Chingari</span>
+  <span><i style="background:#8fc9bd"></i>Jala · Behta Paani</span>
+  <span><i style="background:#d9a05a"></i>Prithvi · Mitti</span>
+ </div>
+</div></aside>
+
+<main class="wrap">
+ <p class="ask">How are you feeling right now?</p>
+ <div class="moods" id="moods" role="group" aria-label="Choose your mood"></div>
+
+ <article class="page fstripe" id="page" aria-live="polite">
+  <p class="empty">Choose a feeling above, and a poem will open here.</p>
+ </article>
+
+ <div class="actions" id="actions" hidden>
+  <button class="btn solid" id="other" type="button">Choose another feeling</button>
+ </div>
+ <p class="msg" id="msg"></p>
+
+ <section class="books">
+  <h2>Stay a little longer</h2>
+  <p>These poems come from my book Quote Café: Thoughts in a Cup, a collection of poems, quotes and affirmations about healing, self-love and finding your way back to yourself. You'll find many more in my books:</p>
+  <div class="titles"><span>Quote Café: The Silent Soul</span><span>It's 12:01 AM</span><span>Rebirth</span></div>
+ </section>
+ <p class="sign">With heart, Monika Chugh · Mindful Seeker</p>
+ <p class="sign" style="margin-top:6px;font-size:12.5px">All poems © Monika Chugh. Please don't reproduce them without permission.</p>
+</main>
+
+<script>
+{
+/* The five poems, from Quote Café: Thoughts in a Cup (The Silent Soul) by Monika Chugh. */
+const M=[
+ {"id": "overwhelmed", "mood": "Overwhelmed", "el": "Akasha · Space", "hi": "Khamoshi · खामोशी · Silence", "wash": "#eee9f7", "deep": "#6a55a0", "title": "The Silent Soul", "poem": "stripping my soul\nshattering the illusions\ngrasping the rainbow hues\ntraveling to a utopian land\nshimmering in golden light\n\ni am sailing inwards\ni am creating space within\nbrimming with nectarous love\nplaying the flute of tenderness\nhumming the melody of playful music\n\nvivifying my soul\nfilling my empty cup\n\nconnecting the cords to my ethereal self\na place where my heart can be dreamy\na place where my heart can be waveless\na place where my heart can be unruffled\na place where my heart can be harmonious\na place where my heart\ncan rest and sleep\n\nmy silent soul knows it all", "prompt": "Close your eyes. Notice the small space between two breaths, and rest there for a moment. You don't have to hold everything at once."},
+ {"id": "restless", "mood": "Restless", "el": "Vayu · Air", "hi": "Saans · साँस · Breath", "wash": "#e4f0f4", "deep": "#3f86a0", "title": "Thirsty Mind", "poem": "doused in vacuum\ninnocent and bare\nfrantic with flustered lyrics\ni gazed around\nthe lens of my eye all fogged up\nslow down will you\nencounter your archetype\nmy inner sanctum\nmy holy shrine\nyes\nthe tired\nand\nthe thirsty mind\nwas mine", "prompt": "Place a hand on your belly. Breathe in for four and out for six, and let your breath be the only thing that moves."},
+ {"id": "hopeful", "mood": "Hopeful", "el": "Agni · Fire", "hi": "Chingari · चिंगारी · Spark", "wash": "#fce6da", "deep": "#d0603a", "title": "Hope", "poem": "i hope i pray\nthat you choose\nyourself over others\nis it selfish wit\nno\nyour needs your wants your desires\nyour longings\nyour hunger to learn your hunger to grow\nyour hunger to blossom\ni hope you show courage\ni hope you cheer yourself\ni hope you root for yourself\ni hope you pat yourself\ni hope you radiate light\nand be\na bit poetic a bit lyrical a bit idyllic\na bit rustic\ni hope you know you are so worth it\nevery little bit of it\nwhen the rest of the world is not with you\nstay with yourself\nand\ni hope you\nmake yourself count\nstamp your worth\ncreate magic in you\nyou matter", "prompt": "Write down one small thing you're looking forward to. Keep it somewhere you'll see it, and let the spark stay lit."},
+ {"id": "tender", "mood": "Tender", "el": "Jala · Water", "hi": "Behta Paani · बहता पानी · Flow", "wash": "#dff0eb", "deep": "#2e8077", "title": "Me Again", "poem": "let the glorious sunlight\nfilter through your shadow\nlet the silver moonlight\npurify your veneer\nlet the sparkling dewdrops\ndrizzle on your soul\npouring all the grace\nall the tenderness\nall the goodness\nto a bountiful heart\nready to accept\nthe surreal feeling\nof being me’", "prompt": "Let what you feel move through you without fixing it. Name it softly, once, and let it flow."},
+ {"id": "tired", "mood": "Tired", "el": "Prithvi · Earth", "hi": "Mitti · मिट्टी · Roots", "wash": "#f7ebd3", "deep": "#b5802e", "title": "Homebound", "poem": "my pain my tears and my hurt\ni was all knotted up\nintertwined with toughness in my veins\nthe stings and pricks corroding my skin\nwarm heavy breaths\n\nuntil i grabbed the turbulence\nthe calmness and doldrums prevailed\nthe odyssey to myself filled with moments\n\ni was homebound\ni am homebound\ni promise you that", "prompt": "Feel your feet on the ground, or your back against the chair. Let the earth hold you for one slow minute."}
+];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur=null;
+$("moods").innerHTML=M.map(m=>`<button type="button" class="mood" data-id="${m.id}" aria-pressed="false" style="--w:${m.wash};--d:${m.deep}">${m.mood}<small>${m.el.split(" · ")[1]}</small></button>`).join("");
+const open=id=>{
+ cur=M.find(m=>m.id===id);if(!cur)return;
+ document.querySelectorAll(".mood").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+ const p=$("page");p.style.setProperty("--wash",cur.wash);p.style.setProperty("--deep",cur.deep);
+ p.innerHTML=`<p class="el">${esc(cur.el)} <span>${esc(cur.hi)}</span></p>
+  <h2 class="ptitle">${esc(cur.title)}</h2><p class="poem">${esc(cur.poem)}</p>
+  <p class="by">~ Monika Chugh · from Quote Café: Thoughts in a Cup · © Monika Chugh. All rights reserved.</p>
+  <div class="pause"><div class="breath" aria-hidden="true"><i></i><b>breathe</b></div>
+  <div><h2>A moment for you</h2><p>${esc(cur.prompt)}</p></div></div>`;
+ $("actions").hidden=false;$("msg").textContent="";
+ try{localStorage.setItem("moodPoem",id)}catch(e){}
+};
+$("moods").addEventListener("click",e=>{const b=e.target.closest(".mood");if(b)open(b.dataset.id);});
+$("other").addEventListener("click",()=>{$("moods").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});document.querySelector(".mood")?.focus();});
+let last=null;try{last=localStorage.getItem("moodPoem")}catch(e){}
+if(last&&M.some(m=>m.id===last))open(last);
+}
+</script>
+</body>
+</html>

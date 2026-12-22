@@ -6,6 +6,26 @@ import { BOOKS } from '../data/books';
 export default function BookExploreMore({ currentSlug }) {
   const books = BOOKS.filter((b) => b.slug !== currentSlug).slice(0, 2);
 
+  const moreBooksButton = (
+    <a
+      href="/books"
+      className="btn-figma-outline d-inline-block text-center text-decoration-none py-2"
+      style={{
+        fontFamily: "'Larken', 'Lora', serif",
+        fontSize: '15px',
+        color: '#A44E0E',
+        border: '1px solid #A44E0E',
+        borderRadius: 0,
+        backgroundColor: 'transparent',
+        width: '100%',
+        maxWidth: '280px',
+        transition: 'all 0.3s ease'
+      }}
+    >
+      More Books
+    </a>
+  );
+
   return (
     <section className="py-5 bg-cream" style={{ backgroundColor: '#FFFDF9' }}>
       <div className="container-fluid px-3 px-md-4 px-lg-5 max-w-1400 mx-auto">
@@ -31,7 +51,7 @@ export default function BookExploreMore({ currentSlug }) {
               </h2>
 
               <p
-                className="mb-5"
+                className="mb-0 mb-lg-5"
                 style={{
                   fontFamily: "'Larken-Light', 'Larken', 'Lora', serif",
                   fontSize: '15px',
@@ -45,23 +65,8 @@ export default function BookExploreMore({ currentSlug }) {
                 Every book begins with a thought, a feeling, or a moment worth holding on to. My books and journals explore life, self-discovery, and transformation through everyday experiences. Blending poetry, affirmations, and reflections, each offers a different perspective for self-reflection and reconnection, one word at a time.
               </p>
 
-              <a
-                href="/books"
-                className="btn-figma-outline d-inline-block text-center text-decoration-none py-2"
-                style={{
-                  fontFamily: "'Larken', 'Lora', serif",
-                  fontSize: '15px',
-                  color: '#A44E0E',
-                  border: '1px solid #A44E0E',
-                  borderRadius: 0,
-                  backgroundColor: 'transparent',
-                  width: '100%',
-                  maxWidth: '280px',
-                  transition: 'all 0.3s ease'
-                }}
-              >
-                More Books
-              </a>
+              {/* Desktop: button under the text; on mobile/tablet it moves below the covers */}
+              <div className="d-none d-lg-block w-100 text-center">{moreBooksButton}</div>
             </div>
 
             {/* Right Column: two book covers */}
@@ -78,6 +83,7 @@ export default function BookExploreMore({ currentSlug }) {
                   </a>
                 ))}
               </div>
+              <div className="d-lg-none text-center mt-5">{moreBooksButton}</div>
             </div>
 
           </div>
