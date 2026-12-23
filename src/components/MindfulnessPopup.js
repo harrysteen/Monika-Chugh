@@ -22,6 +22,12 @@ const SHOW_AFTER_MS = 4000;
 const OPEN_PARAM = 'challenge';
 const OPEN_VALUE = 'mindfulness';
 
+// Other parts of the site (the footer card) open the popup straight at the email step,
+// as if "Download Now" had been clicked. This works on every page, even where the popup
+// never appears on its own.
+const OPEN_EVENT = 'mindfulness-challenge:open';
+export const openMindfulnessChallenge = () => window.dispatchEvent(new Event(OPEN_EVENT));
+
 // Pages where the popup never appears
 const SKIP_PATHS = ['/studio', '/mindfulness-challenge-confirmed'];
 // Every Little Pauses "subscription confirmed" page, e.g. /little-pauses/dosha-quiz-confirmed
@@ -87,6 +93,16 @@ export default function MindfulnessPopup() {
     }, SHOW_AFTER_MS);
     return () => clearTimeout(timer);
   }, [skip, pathname]);
+
+  useEffect(() => {
+    const onOpen = () => {
+      setError('');
+      setStep('email');
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, []);
 
   const close = useCallback(() => {
     setOpen(false);

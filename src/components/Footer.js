@@ -1,5 +1,7 @@
 'use client';
 
+import { openMindfulnessChallenge } from './MindfulnessPopup';
+
 // Social icon paths share a 16x16 viewBox so every icon renders at the same size.
 // `circled` icons draw their glyph in cream on a filled brown circle.
 // Etsy has no Bootstrap Icon, so its "E" mark is drawn on the same grid.
@@ -64,7 +66,14 @@ const lotusEmblem = (
   />
 );
 
+// Clicking the card opens the mindfulness popup at its email step (see MindfulnessPopup)
 const mindfulnessCard = (
+  <button
+    type="button"
+    className="footer-card-button"
+    aria-haspopup="dialog"
+    onClick={openMindfulnessChallenge}
+  >
   <img
     src="/images/footer card.png"
     alt="Free 5-Day Mindfulness Challenge"
@@ -74,6 +83,7 @@ const mindfulnessCard = (
       WebkitBackfaceVisibility: 'hidden'
     }}
   />
+  </button>
 );
 
 export default function Footer() {
@@ -305,6 +315,22 @@ export default function Footer() {
       <style jsx>{`
         .footer-card {
           margin-top: 33px;
+        }
+        :global(.footer-card-button) {
+          display: block;
+          width: 100%;
+          padding: 0;
+          border: 0;
+          background: none;
+          cursor: pointer;
+          transition: transform 0.2s ease;
+        }
+        :global(.footer-card-button:hover) {
+          transform: translateY(-2px);
+        }
+        :global(.footer-card-button:focus-visible) {
+          outline: 2px solid #5c3a3f;
+          outline-offset: 3px;
         }
         .footer-subscribe-form {
           max-width: 100%;

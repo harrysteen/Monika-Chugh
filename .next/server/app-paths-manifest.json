@@ -1,11 +1,4 @@
 {
-  "/little-pauses/page": "app/little-pauses/page.js",
-  "/little-pauses/poem-mood-confirmed/page": "app/little-pauses/poem-mood-confirmed/page.js",
-  "/favicon.ico/route": "app/favicon.ico/route.js",
   "/page": "app/page.js",
-  "/little-pauses/seeing-clearly-confirmed/page": "app/little-pauses/seeing-clearly-confirmed/page.js",
-  "/little-pauses/element-today-confirmed/page": "app/little-pauses/element-today-confirmed/page.js",
-  "/little-pauses/five-breaths-confirmed/page": "app/little-pauses/five-breaths-confirmed/page.js",
-  "/little-pauses/mindful-eyes-confirmed/page": "app/little-pauses/mindful-eyes-confirmed/page.js",
-  "/little-pauses/dosha-quiz-confirmed/page": "app/little-pauses/dosha-quiz-confirmed/page.js"
+  "/press-room/page": "app/press-room/page.js"
 }
