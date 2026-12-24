@@ -18,7 +18,7 @@ export default function ThirteenthSection() {
       label: 'podcasts',
       src: '/images/section_13_podcast.png',
       alt: 'Podcasts',
-      link: '/podcasts',
+      link: 'https://www.youtube.com/@monikachugh23',
       photoLeft: '41.215%',
       photoTop: '8.711%',
       photoWidth: '21.839%',
@@ -30,7 +30,7 @@ export default function ThirteenthSection() {
       src: '/images/section_13_poet.png',
       flip: true, // mirrored horizontally
       alt: 'Poet',
-      link: '#poet',
+      link: '/poems-articles',
       photoLeft: '69.294%',
       photoTop: '9.408%',
       photoWidth: '30.706%',
@@ -41,7 +41,7 @@ export default function ThirteenthSection() {
       label: 'shop',
       src: '/images/section_13_shop.png',
       alt: 'Shop',
-      link: '/shop',
+      link: 'https://www.etsy.com/in-en/shop/CanvasandQuotations?etsrc=sdt',
       photoLeft: '0%',
       photoTop: '35.192%',
       photoWidth: '27.422%',
@@ -63,7 +63,7 @@ export default function ThirteenthSection() {
       label: 'youtube',
       src: '/images/section_13_youtube.png',
       alt: 'YouTube',
-      link: 'https://youtube.com',
+      link: 'https://www.youtube.com/@monikachugh23',
       photoLeft: '31.856%',
       photoTop: '48.258%',
       photoWidth: '43.350%',
@@ -183,7 +183,8 @@ export default function ThirteenthSection() {
               }}
             >
               <a 
-                href={item.link} 
+                href={item.link}
+                {...(item.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="text-decoration-none d-block w-100 h-100 position-relative group"
               >
                 {/* Header label & thin divider line anchored directly above the photo box */}
@@ -244,7 +245,8 @@ export default function ThirteenthSection() {
           {items.map((item) => (
             <div key={`mob-${item.id}`} className="col-6 col-sm-6 col-md-4">
               <a 
-                href={item.link} 
+                href={item.link}
+                {...(item.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="text-decoration-none d-block"
               >
                 {/* Header line & script label */}

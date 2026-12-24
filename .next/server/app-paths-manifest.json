@@ -1,4 +1,7 @@
 {
   "/page": "app/page.js",
-  "/press-room/page": "app/press-room/page.js"
+  "/books/page": "app/books/page.js",
+  "/blogs/page": "app/blogs/page.js",
+  "/my-story/page": "app/my-story/page.js",
+  "/poems-articles/page": "app/poems-articles/page.js"
 }
